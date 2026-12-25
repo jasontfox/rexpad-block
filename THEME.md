@@ -1,35 +1,35 @@
 # Research and initial implementation
 
-**Native rexpad for Rex.** Research is underway. The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
+**Native rexpad for Rex.** The [research](docs/research.md), [design](docs/design.md) and [live block](docs/plan.md) are complete. Graphical client verification is a release gate. The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
 
-**First choice to test:** let the existing rexpad CLI own the list. Bind one native viewer to that same list and read it directly. This would let agents write before the pane opens, keep working while it is closed, and resume without a new service or migration.
+**Selected feed.** Let the existing rexpad CLI own the list. Bind one native viewer to that same list and read it directly. This lets agents write before the pane opens, keep working while it is closed, and resume without a new service or migration.
 
 ## Evidence and limits
 
 - Upstream [storage and progress](https://github.com/almonk/rexpad/blob/c05f969063fa369add44462d4f515a8e0bbd44bd/model.go) and [commands](https://github.com/almonk/rexpad/blob/c05f969063fa369add44462d4f515a8e0bbd44bd/main.go) save a complete JSON list by renaming a fixed temporary file. Clear writes an empty list. A single writer can replace the file cleanly for readers. Concurrent read-modify-write commands can lose changes or collide on the temporary file.
 - The [viewer](https://github.com/almonk/rexpad/blob/c05f969063fa369add44462d4f515a8e0bbd44bd/view.go) sends Kitty upload, placement and deletion commands to a terminal. The [user guide](https://github.com/almonk/rexpad/blob/c05f969063fa369add44462d4f515a8e0bbd44bd/README.md) defines scrolling, follow and find behavior.
-- [Local Rex probes](../../research/rex-blocks-api/README.md) verified Lua block methods, cell drawing, timers, reload state and RGB half blocks on preview.2, API 64. The tested image bindings were absent. The local CLI reports preview.4, API 69. Verify the actual server and client separately. Terminal Kitty support alone proves nothing about a Lua frame.
-- Minions [reader](../rex-minions/activity.lua) and [block](../rex-minions/minions.lua) demonstrate protected file reads, JSON decoding, keeping the last good data and redrawing from cache. Its [watcher](../rex-minions/watch.py) derives activity from other databases. Rexpad already writes the desired data. An unchanged checklist can be valid indefinitely.
+- Local Rex probes (rex-blocks-api/README.md) verified Lua block methods, cell drawing, timers, reload state and RGB half blocks on preview.2, API 64. The tested image bindings were absent. The test server and CLI report preview.4, API 69. Verify the actual server and client separately. Terminal Kitty support alone proves nothing about a Lua frame.
+- Minions [reader](https://github.com/jasontfox/rex-minions/blob/153e59561a6f0937756e35d7b527084662780d8d/activity.lua) and [block](https://github.com/jasontfox/rex-minions/blob/153e59561a6f0937756e35d7b527084662780d8d/minions.lua) demonstrate protected file reads, JSON decoding, keeping the last good data and redrawing from cache. Its [watcher](https://github.com/jasontfox/rex-minions/blob/153e59561a6f0937756e35d7b527084662780d8d/watch.py) derives activity from other databases. Rexpad already writes the desired data. An unchanged checklist can be valid indefinitely.
 
 ## Order and gates
 
 | Increment | Depends on | Completion evidence |
 | --- | --- | --- |
-| 1. Prove graphics | Execution requested | Client evidence and a viable rendering route |
-| 2. Prove the feed | Same as 1, run alongside it | Isolation, recovery, cost and lifetime results |
-| 3. Decide the design | Both trials | Recorded choices and any required approvals |
-| 4. Build the live block | Accepted design in 3 | CLI changes appear correctly in a native pane |
+| 1. Prove graphics | Execution requested | Styled cells approved. Client evidence due before release |
+| 2. Prove the feed | Same as 1, run alongside it | Verified through isolated trials |
+| 3. Decide the design | Both trials | Approved styled cells and existing JSON feed |
+| 4. Build the live block | Accepted design in 3 | Verified through the isolated smoke suite |
 | 5. Integrate the viewer | Passing 4 | Opening, navigation and restoration verified |
 | 6. Validate and deliver | Passing 5 | Reproducible install, compatibility report and verified release |
 
 ### 1. Prove graphics
 
-Use the [isolated smoke harness](../../research/rex-blocks-api/smoke.sh) as a pattern for both trials. Use temporary home, config, socket and synthetic lists. Record versions, commands, client observations, timings and cleanup. Leave live configuration and personal lists alone.
+Use the isolated smoke harness (rex-blocks-api/smoke.sh) as a pattern for both trials. Use temporary home, config, socket and synthetic lists. Record versions, commands, client observations, timings and cleanup. Leave live configuration and personal lists alone.
 
 1. Compare a known small color pattern and a representative rexpad list in the terminal viewer against the same fixtures in a real Lua block. Confirm its flavor and absence of a terminal process. Inspect available frame, image and supported protocol interfaces on the target build.
 2. Test actual Kitty upload, placement, replacement and deletion if exposed. Test a native image surface separately with a PNG from rexpad render. Establish how the block obtains size, scale and theme, and how a fresh image reaches it after changes. A static PNG alone fails the live viewer test. Measure render latency and process launches before proposing any external renderer.
 3. Check the graphical client directly at narrow and wide sizes, light and dark themes, after repeated updates, scroll, resize, reconnect, reload and close. Run two panes with different fixtures. Require legible rows, correct clipping, no stray escapes, stale pixels or interference between panes. Save client screenshots alongside logs. Text capture alone cannot establish success.
-4. If images fail, demonstrate styled text with status glyphs and small progress marks using [widgets](../../research/rex-blocks-api/widgets.lua) as a reference. Record lost fidelity and accessibility differences. Label each result Kitty, other native image, cell drawing or unverified. Missing client access leaves the test open.
+4. If images fail, demonstrate styled text with status glyphs and small progress marks using rex-blocks-api/widgets.lua as a reference. Record lost fidelity and accessibility differences. Label each result Kitty, other native image, cell drawing or unverified. Missing client access leaves the test open.
 
 ### 2. Prove the feed
 
