@@ -31,3 +31,5 @@ For the three full layouts measure five sequential atomic short-list edits each.
 The image trials did not qualify a native pixel or hybrid route. Exclude pixel and hybrid variants from the Rex 1.1.0-preview.4 API 69 comparison. A future build with verified shell-free placement would use the identical input, viewport, timing and behavior checks. Restrained cells avoid dependence on unfamiliar glyphs or a fixed background. Richer cells provide more shape contrast but could lose legibility across themes and fonts. Both spend a row on group separation. Report that cost against the shorter task indent.
 
 Colors are an optional experiment. Both combined treatments must retain their meaning if the client ignores every style.
+
+Rich retains the restrained spacing, right alignment, dim completed rows and indent. Its active text uses #ffcc33 over #204060. Use the [fixture rules](treatments-plan.md#fixture-oracles) for the precise narrow-heading budget, circle omission and percentage clipping.
