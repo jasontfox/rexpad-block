@@ -98,3 +98,5 @@ Plan round 1 on cba50ee requested explicit raw reads, the source of the styled c
 Plan round 2 required a stable map schema, concrete callback signatures, one config context, deterministic static verification and explicit integration checks. Added the acceptance schema and coordinator duties.
 
 Plan round 3 requested an explicit module copy, resize failure cases and independence of the static verification. Specified the copy, failure conditions and manual objdump check.
+
+Plan round 4 confirmed the module copy and requested precise error classes and an independent verification record. Defined the single lowest-address call, fresh copy, digest and commands for static.md. Made a native 409 conflict the only accepted failed request.
