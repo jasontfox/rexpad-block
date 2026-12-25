@@ -128,3 +128,7 @@ See [the call map and reproduction commands](static.md) and [Go scanner](../../t
 | File viewer | Internal decoder creates a Go image and the frame calls ImageClipped. Screen rendering includes image encoding. | Test PNG replacement and pane ownership. No Lua embedding demonstrated. |
 
 The smallest missing capability observed here is a Lua-accessible handoff from an image payload to a clipped frame placement with defined lifetime. The internal viewer demonstrates a similar Go operation. A public binding and compatible helper transport would need verification. This evidence does not exclude an indirect or differently named facility.
+
+## 3 · Cell grid
+
+See the [gallery, timings and style verdicts](cells-results.md) and [machine-readable samples](cells.json). The captured server grid was 80 × 24. Other widths used instrumented drawing frames. Client appearance remains open.
