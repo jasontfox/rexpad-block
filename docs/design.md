@@ -4,7 +4,13 @@
 
 Agents already maintain rexpad lists. A person following work in Rex needs to see current tasks without a terminal process running a second viewer. Increment 4 provides a read-only native Lua block on Linux Rex preview.4 API 69. Increment 5 adds navigation and lifecycle commands after this block passes. The existing CLI and its Kitty viewer remain independently usable.
 
-## Decisions
+## Goals and non-goals
+
+Deliver a live, grouped, theme-compatible view with visible recovery states. Editing, history, account sharing, automatic cleanup, navigation and viewer management are outside the live block increment.
+
+## Architecture and alternatives
+
+Resolve the key to rexpad/<key>.json under the state home. A timer checks the file, reads bounded bytes, validates changed snapshots and replaces the per-pane cache. Draw wraps the cached rows to the frame width without disk access.
 
 The [trials](research.md) support reading the current JSON file every half second. No service runs between writer and reader. A direct method push would require modifying every writer and replaying missed updates. SQLite would introduce migrations and a new writer while leaving existing CLI races unresolved. One coordinator serializes writes per list. The block never writes, prunes or copies tasks to durable state.
 
@@ -19,6 +25,12 @@ Each pane binds once to one explicit canonical list key. The writer uses the sam
 Show waiting before the first file, an explicit empty state on clear, and an unavailable warning on unreadable, oversized or malformed data. Keep last good rows under the warning. Successful reread clears it even for identical bytes. Reopening or reloading reads from disk. A new binding starts with no prior rows. Poll outside draw and avoid repeated decoding and repaint requests for identical input.
 
 Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Preserve numeric IDs for navigation. Show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow until navigation lands.
+
+## Risks and mitigations
+
+- Path redirection or blocked reads. Require a canonical absolute state root. Confirm the full real path equals the constructed path and stat reports a regular file before opening. Reject mismatches and failed checks. Missing files follow the waiting rule. These checks cannot stop a malicious swap between operations. Require a private directory tree controlled by a trusted operator and writer.
+- Hidden stale data. Show errors above retained rows even when the pane has space for only one line.
+- Resource exhaustion. Cap input size and collection lengths, reuse cached layouts by width, and use only the shared Lua helper.
 
 ## Limits and acceptance
 
