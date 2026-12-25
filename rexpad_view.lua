@@ -28,6 +28,14 @@ local function fraction(group)
     return credit / #group.items
 end
 
+local function rounded(progress, scale)
+    local whole = math.floor(progress * scale)
+    if progress >= (whole + 0.5) / scale then
+        return whole + 1
+    end
+    return whole
+end
+
 function view.layout(groups, width)
     local lines = {}
     if width <= 0 then
@@ -37,9 +45,9 @@ function view.layout(groups, width)
     local task_width = math.max(1, width - 4)
     for _, group in ipairs(groups) do
         local progress = fraction(group)
-        local heading = math.floor(progress * 100 + 0.5) .. "%"
+        local heading = rounded(progress, 100) .. "%"
         if width >= 20 then
-            local filled = math.floor(progress * 5 + 0.5)
+            local filled = rounded(progress, 5)
             heading = heading .. " [" .. string.rep("#", filled)
                 .. string.rep("-", 5 - filled) .. "]"
         end
