@@ -27,3 +27,7 @@ Design rounds 3 and 4 had no blocking findings. Round 4 requested a precise fixt
 Plan round 2 on 07e32ab flagged unclear test versus documentation scope, command and metadata omissions, and possible confusion between the A/B packets and upstream chunking. Spelled out the scope, viewer arguments and inventory. Only upstream uploads use the chunk parser. A/B each use a single command with 4096 base64 payload characters.
 
 Plan round 3 requested explicit update order, report schema and progress. Added each checkpoint and record shape. Checked rexpad_view.lua lines 22–65. Omitted progress computes 50% for the mixed group and 0% for Delivery. Only Pinned needs an explicit override.
+
+Plan round 4 asked for build comparison, pre-build research and failure retention. The first two are already recorded above. Linked them directly from the plan and made the failure record fields explicit.
+
+Plan round 5 requested explicit trigger timing and stable commit gates. Specified immediate initial packets, one write after the trigger and three test-gated commits. Continue review under the standing instruction to repeat until clean.
