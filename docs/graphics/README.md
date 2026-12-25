@@ -84,3 +84,47 @@ PY
 ```
 
 At df4d8d0 both full runs passed all eight observations. The only differences were upstream update IDs (short 22 vs 21, long 36 vs 35). All hashes matched. Both surfaces reported 80 × 24 with 8 × 16 pixel cells. The forced run exited 1 at short-0 as expected. All three reports showed removed roots and sockets, empty survivor lists and no private paths. The staged whitespace check passed.
+
+## 2 · [Rendering interfaces](interfaces.md)
+
+[Probe plan](interfaces-plan.md). Design review on 9004a7a requested explicit failure handling, scope and a comparison of static, runtime and debugger approaches. Added bounded, private probes and cleanup. The second design review flagged that Lua attribute access can run __index even under pcall. The probe now distinguishes raw enumeration from allowlisted lookups on known Rex objects. No dynamic method discovered by enumeration should be invoked.
+
+Initial reconnaissance on a temporary copy found a stripped x86-64 ELF. go tool nm reported no symbols. readelf -S showed .gopclntab and .text. go version -m reported go1.27.4 and module v0.0.0-20261223223754-7d21151e83b8. The copy was removed.
+
+Design round 3 required a precise object boundary. Restricted dynamic geometry reads to the frame dimensions used by the production viewer. Round 4 cleared the design with a clarification to use standard getmetatable and raw traversal only.
+
+Plan round 1 on cba50ee requested explicit raw reads, the source of the styled call and unambiguous resize targets. Added the exact syntax, type handling and two distinct calls.
+
+Plan round 2 required a stable map schema, concrete callback signatures, one config context, deterministic static verification and explicit integration checks. Added the acceptance schema and coordinator duties.
+
+Plan round 3 requested an explicit module copy, resize failure cases and independence of the static verification. Specified the copy, failure conditions and manual objdump check.
+
+Plan round 4 confirmed the module copy and requested precise error classes and an independent verification record. Defined the single lowest-address call, fresh copy, digest and commands for static.md. Made a native 409 conflict the only accepted failed request.
+
+Plan round 5 requested an explicit comparator and cleanup on failed manual checks. Named the edge-producing digest and matching callee entry and required an EXIT trap immediately after temporary directory creation.
+
+Targeted round 6 cleared the digest, callee and cleanup requirements.
+
+### Runtime observations
+
+Run `python3 tests/interfaces.py` to regenerate [the runtime inventory](runtime.json) and `python3 tests/test_interfaces.py` to repeat it and inject a capture failure. Both tests passed at 8d604bf. All three private servers exited and their temporary roots and sockets disappeared. A fresh `python3 tests/graphics.py OUT` passed all eight checkpoints with the same CLI digest as [the baseline](report.json).
+
+| Entry and context | Input and observable result | Boundary and next test |
+| --- | --- | --- |
+| rex do | The raw rex table had no tui key. The synthetic inventory for a missing object contains only absent entries. | This tests rex do only. Repeat separately inside init.lua before making a config-wide claim. |
+| Plugin create, draw, key | Each exposed rex.tui.style, field and text_view as functions. The event had key and text. Sending j changed PROBE-0 to PROBE-1 after self:redraw(). | No raw image, bitmap, texture, canvas, byte buffer, placement or raw transport entry matched the candidate list. A function-valued self index remains unresolved. |
+| draw frame | frame:print at (1,1) with style({bold=true, fg="#ffcc33"})(marker) yielded SGR 1 and 38;2;255;204;51. Dynamic width and height returned 80 and 24. | The frame index was hidden or missing even though print worked. An absent raw entry cannot rule out dynamic image methods. Check dispatch on future builds. |
+| block call size | Both returned 80 × 24 and 8 × 16 pixel cells. | Out-of-band size RPC does not establish Lua access to pixel dimensions, theme, scale or clipping. |
+| com.superlogical.terminal.resize | Same 26 × 11 request with 10 × 20 pixel cells applied to the anchor. Native returned a 409 conflict and stayed unchanged. | This method targets terminals. A client-driven native resize and subsequent draw remain unverified. |
+
+### Static evidence and boundary
+
+See [the call map and reproduction commands](static.md) and [Go scanner](../../tests/interfaces.go). Two corrected runs of `go run tests/interfaces.go` matched byte for byte. All 19 selected edges were checked against the trace. The independent tester verified its first direct call with objdump on a separate digest-matched copy. gofmt, go vet and whitespace checks passed. Discard the initial mapping based on the ELF section address, which was 64 bytes below the Go code base. The corrected scanner validates the base against shared symbols.
+
+| Route | Last established operation | Unresolved step and targeted rerun |
+| --- | --- | --- |
+| Lua helper | Styled text reaches a screen row. Screen.Draw calls Terminal.Write. | No direct call from the inspected Lua TUI functions to a named image primitive. Check new frame bindings and compare helper and host streams for one marker. |
+| Terminal | The control emitted compressed uploads and placements. Internal mux code calls kittyapc.Inspect. | Exercise replies, replacement and deletion independently of displayed pixels in increment 4. |
+| File viewer | Internal decoder creates a Go image and the frame calls ImageClipped. Screen rendering includes image encoding. | Test PNG replacement and pane ownership. No Lua embedding demonstrated. |
+
+The smallest missing capability observed here is a Lua-accessible handoff from an image payload to a clipped frame placement with defined lifetime. The internal viewer demonstrates a similar Go operation. A public binding and compatible helper transport would need verification. This evidence does not exclude an indirect or differently named facility.
