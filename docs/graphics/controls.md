@@ -27,3 +27,5 @@ Consult tests/viewer.py, the local rex-blocks-api smoke and widgets examples and
 ## Alternatives considered
 
 Sequential snapshots lose evidence of cross-pane interference. Sharing one large window changes available space between controls. Two identical layouts plus an independent pattern pair keep both feeds live and isolate the graphics protocol from checklist rendering. A standalone PNG export misses the terminal path entirely.
+
+The report is the fixture manifest. Save the exact records and stable IDs beside each named capture, observed dimensions and layout, expected marker and matching upload digest.

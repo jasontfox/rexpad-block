@@ -19,3 +19,5 @@ The coordinating server listed Windows rex-win32 0.1.1-preview.62 and Mac Rex 1.
 Goldfish design round 1 on f481d48 found an ambiguous pane count and an underspecified phone example. Assigned two checklist pairs and a separate A/B pattern pair. Matched the example features described in the theme. The original screenshot is unavailable here, so exact wording and visual correspondence remain unverified.
 
 Round 2 requested a named procedure, explicit viewer identities and proof of Kitty traffic, the remaining baseline references and a comparison of layouts. Added the reproduction contract and alternatives. Treat upstream output as an expectation until measured.
+
+Design rounds 3 and 4 had no blocking findings. Round 4 requested a precise fixture manifest. The report now explicitly pairs exact inputs and geometry with assertions and output hashes.
