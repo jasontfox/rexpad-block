@@ -339,6 +339,11 @@ def viewer_trial(lab, generated, memory):
     new_header = f"{paths['A'].name} image {new_width} x {new_height}"
     assert header in (stages["focus"]["A"]["header"], new_header)
     sentinel = {"after_replace": header, "immediately_stale": header != new_header}
+    time.sleep(1)
+    delayed_header = " ".join(lab.capture(a).partition("\n")[0].split())
+    assert delayed_header in (stages["focus"]["A"]["header"], new_header)
+    sentinel["after_one_second"] = delayed_header
+    sentinel["stale_after_one_second"] = delayed_header != new_header
     call(lab, a, "reload")
     sentinel["after_reload"] = picture(lab, a, paths["A"])["header"]
     check_pair(lab, session, base, pair)
