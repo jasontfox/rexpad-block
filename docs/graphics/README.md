@@ -84,3 +84,11 @@ PY
 ```
 
 At df4d8d0 both full runs passed all eight observations. The only differences were upstream update IDs (short 22 vs 21, long 36 vs 35). All hashes matched. Both surfaces reported 80 × 24 with 8 × 16 pixel cells. The forced run exited 1 at short-0 as expected. All three reports showed removed roots and sockets, empty survivor lists and no private paths. The staged whitespace check passed.
+
+## 2 · [Rendering interfaces](interfaces.md)
+
+[Probe plan](interfaces-plan.md). Design review on 9004a7a requested explicit failure handling, scope and a comparison of static, runtime and debugger approaches. Added bounded, private probes and cleanup. The second design review flagged that Lua attribute access can run __index even under pcall. The probe now distinguishes raw enumeration from allowlisted lookups on known Rex objects. No dynamic method discovered by enumeration should be invoked.
+
+Initial reconnaissance on a temporary copy found a stripped x86-64 ELF. go tool nm reported no symbols. readelf -S showed .gopclntab and .text. go version -m reported go1.27.4 and module v0.0.0-20261223223754-7d21151e83b8. The copy was removed.
+
+Design round 3 required a precise object boundary. Restricted dynamic geometry reads to the frame dimensions used by the production viewer. Round 4 cleared the design with a clarification to use standard getmetatable and raw traversal only.
