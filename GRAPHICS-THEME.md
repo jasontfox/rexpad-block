@@ -17,7 +17,7 @@ The [API 69 trials](docs/research.md) confirmed Kitty operations in a terminal, 
 | Increment | Requires | Evidence needed to finish |
 | --- | --- | --- |
 | 1. Establish comparable fixtures (complete) | Execution request | Repeatable isolated run, current checklist and terminal controls, version inventory |
-| 2. Trace the rendering interfaces | 1 | Map from Lua calls to rendered output with a runtime test or a documented gap for each candidate |
+| 2. Trace the rendering interfaces (complete with documented gaps) | 1 | Map from Lua calls to rendered output with a runtime test or a documented gap for each candidate |
 | 3. Explore the cell grid | 1, parallel with 2 | Captured style and geometry samples, limits and fallbacks |
 | 4. Test image routes and Kitty | 2, reuse 1 | Independent verdicts for Kitty, native images, cell rasters and the file viewer |
 | 5. Compare checklist treatments | 3 and 4 | Same tasks and viewport in each viable treatment, with input and performance results |
