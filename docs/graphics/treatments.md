@@ -23,3 +23,9 @@ Test mixed scripts, empty groups, pinned zero, one-row warnings, unsafe labels, 
 ## Alternatives considered
 
 Richer terminal PNGs need a PTY and a viewer process. The file viewer adds a pane and showed stale header data. A large cell ring costs too many phone rows. A one-cell mark with a numeric percentage preserves task space and a text fallback. A simulated picture alone could hide differences in Rex rendering, so pair the Leaf review with server evidence.
+
+## Comparison criteria
+
+For the three full layouts measure five sequential atomic short-list edits each. Record elapsed milliseconds from write start until the changed marker appears in server capture, median and maximum, and final VT byte size. Cap each wait at five seconds. Compare with baseline and flag any sample above one second for further study. These include polling and RPC. They cannot estimate app latency or establish a percentile target. Compare j scrolling, f follow, active changes, search-as-you-type, underline and reverse selection, cycling, exit and recovery from invalid input. Require unchanged semantics before considering density and timing.
+
+The image trials did not qualify a native pixel or hybrid route. Exclude pixel and hybrid variants from the Rex 1.1.0-preview.4 API 69 comparison. A future build with verified shell-free placement would use the identical input, viewport, timing and behavior checks. Restrained cells avoid dependence on unfamiliar glyphs or a fixed background. Richer cells provide more shape contrast but could lose legibility across themes and fonts. Both spend a row on group separation. Report that cost against the shorter task indent.
