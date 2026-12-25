@@ -21,3 +21,12 @@ Use a private socket, disposable files, synthetic data, bounded polling and guar
 ## Alternatives considered
 
 App screenshots alone cannot separate font behavior from server encoding. A Python grid model can disagree with Rex text widths. Prefer the real Lua helper with native Rex text APIs and a paired actual server capture. Simulated frames describe drawing intent only. A client test remains necessary for glyph seams, contrast, smoothness and touch.
+
+## Evidence matrix
+
+- Exercise default, indexed and RGB foreground and background, bold, dim, italic, underline, strike, reverse and combinations. Compare captured attributes and explicitly attempt selection and theme switching through available lab commands. Evaluate contrast on known swatches and leave actual client contrast and selection open until observed.
+- Show left, center and right alignment, truncation, wrapping and hanging indents. Include checkmarks, hollow, filled and partial circles, box drawing, braille, block fractions, emoji and ASCII. Record reported width, clipped text and overlap order per sample. Check seams, baseline, missing glyphs and double width separately on clients.
+- Run a finite restrained pulse and progress transition beside a static mark. Measure request cadence and idle work, compare pointer hit targets and keyboard actions with the drawn rows and attempt wheel and focus input. Retain unsupported actions as gaps. Flicker, selection, touch and apparent smoothness need app evidence.
+- Inventory font size, family, line height, cell dimensions and background transparency. Separate control from query support. Each sample must have an ID, intended input, observed server output or reason unavailable, and a static fallback or client check.
+
+Bound work to eight pages of at most 120 × 24 cells, one fixed sweep, at most eight timed animation steps and ten seconds per observation. Reuse one sampler instance. For each static page collect five sequential page-request to changed server capture durations with a unique sequence marker, report median and maximum milliseconds plus final VT byte count. These include RPC overhead. GPU cost and display latency remain unknown. Count additional explicit redraw requests during one settled second.
