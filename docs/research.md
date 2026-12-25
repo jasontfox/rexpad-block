@@ -9,7 +9,7 @@ The [Rex server changelog](https://www.superlogical.com/rex/changelog?platform=s
 - Start a private server with a temporary config, Unix socket, state directory and restoration disabled. Register two instances of a test flavor. Examine rex, rex.tui, the block and its drawing frame for image, placement, raw output and pixel sizing interfaces. The exposed TUI constructors were field, style and text_view. The tested image and Kitty names were absent.
 - Print a one-pixel Kitty transmission between two markers in the isolated frame. The capture contained replacement characters and literal command text. Never send escape sequences through task labels.
 - Print colored half blocks, a progress mark and status rows, change a counter ten times, reload the plugin and inspect both instances. The cell output can represent the checklist. It cannot reproduce rexpad's exact typography or ring animation.
-- As a control, render the same synthetic list with rexpad render at widths 180 and 520 in both themes. Twenty fresh process runs produced PNGs in roughly 12–26 ms each. Producing a PNG does not give the Lua frame a way to display it.
+- As a control, render the same synthetic list with rexpad render at widths 180 and 520 in both themes. Twenty fresh process runs produced PNGs in roughly 12–26 ms each in one run and 14–39 ms in the final repeat. Producing a PNG does not give the Lua frame a way to display it.
 
 Graphical verification remains open. The isolated server had no attached app. Check both themes, narrow and wide panes, scrolling, reconnect, reload and closing one of two panes on an actual client. Retain screenshots before declaring graphical compatibility.
 
@@ -37,3 +37,5 @@ A 500 ms timer handled the command sequence above, null collections, malformed i
 | 8 | 24 | 0 | 0.167 / 0.333 |
 
 Sampled high water marks were 58,988 KiB for the server and 34,456 KiB for the plugin. Short samples do not establish a long-term bound.
+
+Two eight-pane runs with 24 updates each measured at most 611 ms by RPC across the four same-list panes, while the second list stayed isolated. A new viewer picked up a change made while closed. The activated screen test recorded six changes within 997 ms using a module timer. Over eight settled seconds the per-instance timer produced nine draw callbacks versus one each for the no-timer control and the module timer. Both polling variants requested zero idle redraws. Prefer a module timer with an explicit lifetime guard. Retest active displays because the server capture margin is small.

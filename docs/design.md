@@ -20,6 +20,12 @@ Rex printed Kitty commands as text in Lua. PNG generation alone cannot display a
 
 Each pane binds once to one explicit canonical list key. The writer uses the same --list value. Support one trusted server account and a private, local, regular-file state directory under its absolute XDG state home or home fallback. Only trusted operators may write there or create panes. No arbitrary paths, remote shares, symlinks or automatic agent discovery. Operators must use distinct keys per agent, reusing the key to resume. Reject names that would change under writer normalization, empty keys, dot paths and path separators. Treat the directory as a trust boundary. Anyone viewing the pane can read its tasks. Keep task text out of logs and render control characters as inert spaces.
 
+## Accepted writer format
+
+Use the unversioned rexpad c05f969063fa object with a positive integer next_id. Reject explicit version or schema_version fields and ignore unrelated extra fields. Groups (groups) and each group's items are ordered dense arrays. Treat missing, null and empty collections alike, because Rex decoding loses the distinction between absent and null, and between empty arrays and empty objects. Each group has a string title and optional numeric progress in [0,1]. Each item has a unique positive integer id across the list, string text and status pending, active or done. A null progress is automatic. Any incompatible row invalidates the whole snapshot.
+
+For up to eight open panes, cap each list at 64 groups, 512 total tasks, 4096 bytes per title or task and 64 KiB of combined display text. These conservative starting limits bound layout work independently of the file size. Report limit violations as unavailable.
+
 ## States and display
 
 Show waiting before the first file, an explicit empty state on clear, and an unavailable warning on unreadable, oversized or malformed data. Keep last good rows under the warning. Successful reread clears it even for identical bytes. Reopening or reloading reads from disk. A new binding starts with no prior rows. Poll outside draw and avoid repeated decoding and repaint requests for identical input.
