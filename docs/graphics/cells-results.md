@@ -13,3 +13,5 @@ See the [design](cells.md) and [test plan](cells-plan.md). The reference clientl
 | Design 5 | Removed optional palette behavior. Separated typography from raster pages and fixed the foreground and background mapping. |
 | Design 6, 6f25eab | No major issues. Named the braille page, per-half quantization and exact palette entries. |
 | Plan 1, de9f61a | Specified exact rows and actions, combined bold and RGB, opacity control, conditional private theme change and separate call acceptance from VT effects. Click is synthetic. Only wheel follows the viewer event schema. |
+| Plan 2, 9ec4a9b | Required sample-position checks for S13 combined bold and RGB, S17 opacity versus S05 and S01 default. Removed the ambiguous phase label. |
+| Plan 3 | Both targeted reviews cleared the style assertions. |
