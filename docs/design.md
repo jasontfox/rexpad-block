@@ -18,7 +18,7 @@ Rex printed Kitty commands as text in Lua. PNG generation alone cannot display a
 
 ## Binding and safety
 
-Each pane binds once to one explicit canonical list key. The writer uses the same --list value. Support one trusted server account and a private, local, regular-file state directory under its absolute XDG state home or home fallback. Only trusted operators may write there or create panes. No arbitrary paths, remote shares, symlinks or automatic agent discovery. Operators must use distinct keys per agent, reusing the key to resume. Reject names that would change under writer normalization, empty keys, dot paths and path separators. Treat the directory as a trust boundary. Anyone viewing the pane can read its tasks. Keep task text out of logs and render control characters as inert spaces.
+Each pane binds once to one explicit canonical list key. The writer uses the same --list value. Support one trusted server account and a private, local, regular-file state directory under its absolute XDG state home or home fallback. Before enabling the plugin, the server account owner must create the rexpad directory with mode 0700, verify its owner and mode with stat, and stop installation if either check fails. This is an installation prerequisite because the Lua metadata API lacks owner and mode fields. Only trusted operators may write there or create panes. No arbitrary paths, remote shares, symlinks or automatic agent discovery. Operators must use distinct keys per agent, reusing the key to resume. Reject names that would change under writer normalization, empty keys, dot paths and path separators. Treat the directory as a trust boundary. Anyone viewing the pane can read its tasks. Keep task text out of logs and render control characters as inert spaces.
 
 ## Accepted writer format
 
@@ -30,7 +30,7 @@ For up to eight open panes, cap each list at 64 groups, 512 total tasks, 4096 by
 
 Show waiting before the first file, an explicit empty state on clear, and an unavailable warning on unreadable, oversized or malformed data. Keep last good rows under the warning. Successful reread clears it even for identical bytes. Reopening or reloading reads from disk. A new binding starts with no prior rows. Poll outside draw and avoid repeated decoding and repaint requests for identical input.
 
-Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Preserve numeric IDs for navigation. Show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow until navigation lands.
+Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Retain numeric IDs in the cached model for later use. This increment displays the first page only. Show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow until navigation lands.
 
 ## Risks and mitigations
 
