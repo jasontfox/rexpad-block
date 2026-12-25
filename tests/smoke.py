@@ -99,7 +99,7 @@ class Lab:
         (self.wrong_root / "rexpad").mkdir(parents=True, mode=0o700)
         self.config = root / "init.lua"
         self.config.write_text('rex.plugin {name = "rexpad", module = "rexpad"}\n')
-        for filename in ("rexpad.lua", "rexpad_feed.lua", "rexpad_view.lua"):
+        for filename in ("rexpad.lua", "rexpad_feed.lua", "rexpad_view.lua", "rexpad_nav.lua"):
             shutil.copyfile(SOURCE / filename, root / filename)
         self.module = root / "rexpad.lua"
         self.module.write_text(INSTRUMENT + self.module.read_text())
@@ -121,13 +121,13 @@ class Lab:
         return self.run("rexpad", "--list", key, *args, stdin=stdin,
                         env={**self.env, "XDG_STATE_HOME": str(root or self.writer)})
 
-    def start(self):
+    def start(self, restore=False):
         report = self.rx("config", "check", str(self.config))
         assert str(self.module) in report, report
         with self.log.open("w") as log:
             self.server = subprocess.Popen(
                 ("rex", "server", "run", "--listen", self.rex[2],
-                 "--state-dir", str(self.root / "state"), "--restore=false",
+                 "--state-dir", str(self.root / "state"), f"--restore={str(restore).lower()}",
                  "--config", str(self.config)),
                 cwd=self.root, env=self.env, stdout=log, stderr=subprocess.STDOUT,
                 start_new_session=True,

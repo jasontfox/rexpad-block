@@ -19,8 +19,8 @@
 | 2. Prove the feed | Same as 1, run alongside it | Verified through isolated trials |
 | 3. Decide the design | Both trials | Approved styled cells and existing JSON feed |
 | 4. Build the live block | Accepted design in 3 | Verified through the isolated smoke suite |
-| 5. Integrate the viewer | Passing 4 | Opening, navigation and restoration verified |
-| 6. Validate and deliver | Passing 5 | Reproducible install, compatibility report and verified release |
+| 5. Integrate the viewer | Passing 4 | Verified ownership, input, search, reload and graceful restoration in isolated suites |
+| 6. Validate and deliver | Passing 5 | Pending graphical client verification and release |
 
 ### 1. Prove graphics
 

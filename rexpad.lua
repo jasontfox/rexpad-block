@@ -1,5 +1,5 @@
 local feed = require("rexpad_feed")
-local view = require("rexpad_view")
+local nav = require("rexpad_nav")
 
 local function poll(self, token)
     local cache = self.cache
@@ -16,8 +16,6 @@ local function poll(self, token)
     if changed then
         cache.status = status
         cache.groups = groups
-        cache.width = nil
-        cache.lines = nil
         cache.changes = cache.changes + 1
         self:redraw()
     end
@@ -32,15 +30,14 @@ end
 rex.block_type {
     name = "local.rexpad.tasks",
     title = "Rexpad",
-    options = { list = "string", state_home = "string" },
+    options = { list = "string", state_home = "string", anchor = "string?" },
     create = function(self)
         local cache = self.cache
         cache.token = {}
         cache.reader = feed.bind(self.options)
         cache.status = nil
         cache.groups = {}
-        cache.width = nil
-        cache.lines = nil
+        cache.nav = nil
         cache.polls = 0
         cache.changes = 0
         poll(self, cache.token)
@@ -48,21 +45,16 @@ rex.block_type {
     close = function(self)
         self.cache.token = nil
     end,
-    draw = function(self, frame)
-        if frame.width <= 0 or frame.height <= 0 then
-            return
-        end
-
-        local cache = self.cache
-        if cache.width ~= frame.width then
-            cache.lines = view.layout(cache.groups, frame.width)
-            cache.width = frame.width
-        end
-        view.draw(frame, cache.lines, cache.status)
+    draw = nav.draw,
+    key = function(self, ev)
+        nav.input(self, "key", ev)
     end,
-    keys = {
-        r = function(self)
-            self:redraw()
+    on = {
+        paste = function(self, ev)
+            nav.input(self, "paste", ev)
+        end,
+        mouse = function(self, ev)
+            nav.input(self, "mouse", ev)
         end,
     },
     methods = {
@@ -71,6 +63,7 @@ rex.block_type {
             return {
                 list = self.options.list,
                 state_home = self.options.state_home,
+                anchor = self.options.anchor,
                 status = cache.status,
                 polls = cache.polls,
                 changes = cache.changes,
