@@ -41,3 +41,18 @@ Sampled high water marks were 58,988 KiB for the server and 34,456 KiB for the p
 Two eight-pane runs with 24 updates each measured at most 611 ms by RPC across the four same-list panes, while the second list stayed isolated. A new viewer picked up a change made while closed. The activated screen test recorded six changes within 997 ms using a module timer. Over eight settled seconds the per-instance timer produced nine draw callbacks versus one each for the no-timer control and the module timer. Both polling variants requested zero idle redraws. Prefer a module timer with an explicit lifetime guard. Retest active displays because the server capture margin is small.
 
 An API 69 rex do metadata probe on a temporary regular file, symlink, FIFO and missing path showed that rex.fs.stat follows links, reports file for regular files and other for FIFOs, and returns a not found diagnostic for absence. rex.fs.realpath resolved the link to its target. Check both functions in the plugin integration test and fail closed on unsupported metadata.
+
+## Production block check
+
+The integrated suite exercised the actual writer, malformed and oversized snapshots, distinct bindings, repeated reload and reopen, and a synthetic close during refresh. An independent uninstrumented run captured an initial write in 496 ms, the last of 20 edits 389 ms after writer exit, and clear in 531 ms. Earlier capture-only sampling included a 1.007 s result and a timeout at one second. Headless polling can therefore miss a one-second deadline. Treat the target as a measurement on an active pane and verify it again on the graphical client.
+
+The uninstrumented capture showed the following rows. VT also confirmed bold headings and active text.
+
+```text
+50% [###--] Work
+[x] Shipped
+[~] Reviewing
+[ ] Queue café 猫
+0% [-----] Later
+[ ] Plan
+```

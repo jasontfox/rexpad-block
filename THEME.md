@@ -1,8 +1,8 @@
 # Research and initial implementation
 
-**Native rexpad for Rex.** Research is underway. The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
+**Native rexpad for Rex.** The [research](docs/research.md), [design](docs/design.md) and [live block](docs/plan.md) are complete. Graphical client verification is a release gate. The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
 
-**First choice to test:** let the existing rexpad CLI own the list. Bind one native viewer to that same list and read it directly. This would let agents write before the pane opens, keep working while it is closed, and resume without a new service or migration.
+**Selected feed.** Let the existing rexpad CLI own the list. Bind one native viewer to that same list and read it directly. This lets agents write before the pane opens, keep working while it is closed, and resume without a new service or migration.
 
 ## Evidence and limits
 
@@ -15,10 +15,10 @@
 
 | Increment | Depends on | Completion evidence |
 | --- | --- | --- |
-| 1. Prove graphics | Execution requested | Client evidence and a viable rendering route |
-| 2. Prove the feed | Same as 1, run alongside it | Isolation, recovery, cost and lifetime results |
-| 3. Decide the design | Both trials | Recorded choices and any required approvals |
-| 4. Build the live block | Accepted design in 3 | CLI changes appear correctly in a native pane |
+| 1. Prove graphics | Execution requested | Styled cells approved. Client evidence due before release |
+| 2. Prove the feed | Same as 1, run alongside it | Verified through isolated trials |
+| 3. Decide the design | Both trials | Approved styled cells and existing JSON feed |
+| 4. Build the live block | Accepted design in 3 | Verified through the isolated smoke suite |
 | 5. Integrate the viewer | Passing 4 | Opening, navigation and restoration verified |
 | 6. Validate and deliver | Passing 5 | Reproducible install, compatibility report and verified release |
 
