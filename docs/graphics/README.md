@@ -23,3 +23,7 @@ Round 2 requested a named procedure, explicit viewer identities and proof of Kit
 Design rounds 3 and 4 had no blocking findings. Round 4 requested a precise fixture manifest. The report now explicitly pairs exact inputs and geometry with assertions and output hashes.
 
 [Implementation plan](controls-plan.md) round 1 on 3600ef7 found unspecified feed and pixel values, packet framing, atomic writes, pane construction and output paths. Added exact inputs, Lab.write ownership, terminal pipelines and file actions.
+
+Plan round 2 on 07e32ab flagged unclear test versus documentation scope, command and metadata omissions, and possible confusion between the A/B packets and upstream chunking. Spelled out the scope, viewer arguments and inventory. Only upstream uploads use the chunk parser. A/B each use a single command with 4096 base64 payload characters.
+
+Plan round 3 requested explicit update order, report schema and progress. Added each checkpoint and record shape. Checked rexpad_view.lua lines 22–65. Omitted progress computes 50% for the mixed group and 0% for Delivery. Only Pinned needs an explicit override.
