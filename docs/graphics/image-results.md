@@ -14,3 +14,7 @@ A private block types query reported com.superlogical.viewer.file with an absolu
 Plan round 1 on babe0c2 requested a conditional native runtime trial and the exact config reload command. Added named discovery, per-property evidence, explicit unsupported handling and identity checks. Design round 5 cleared the distinction between reload types.
 
 Plan round 2 requested an explicit verification threshold and reload criteria. Require live callable, documented payload signature and matching dispatch. Permit viewer rebinding on configuration reload only after all four identity checks.
+
+Round 3 cleared reload handling and requested coverage of every documented native payload. Added an explicit order and pre-call record. No signature was verified in the API 69 trace.
+
+Targeted round 4 cleared native payload ordering and the pre-invocation record.
