@@ -211,11 +211,11 @@ function nav.draw(self, frame)
     view.draw(frame, state.lines, self.cache.status, state.first, footer, current)
 end
 
-local function exit_search(self, state)
+local function exit_search(self, state, escape)
     local current = state.search.results[state.index]
     state.first = state.before_search
     state.query, state.search, state.editing, state.limit, state.replace = nil, nil, nil, nil, nil
-    if current then
+    if escape or current then
         state.follow = false
     end
     sync(self)
@@ -286,7 +286,7 @@ function nav.input(self, kind, ev)
         elseif key == "ctrl+p" or key == "up" then
             cycle(state, -1)
         elseif key == "esc" then
-            exit_search(self, state)
+            exit_search(self, state, true)
         elseif key == "enter" then
             if state.search.blank then
                 exit_search(self, state)
@@ -304,7 +304,7 @@ function nav.input(self, kind, ev)
         end
         state.editing = true
     elseif key == "esc" and state.query then
-        exit_search(self, state)
+        exit_search(self, state, true)
     elseif (key == "n" or key == "N") and state.query then
         cycle(state, key == "n" and 1 or -1)
     elseif movement[key] then
