@@ -94,3 +94,5 @@ Initial reconnaissance on a temporary copy found a stripped x86-64 ELF. go tool 
 Design round 3 required a precise object boundary. Restricted dynamic geometry reads to the frame dimensions used by the production viewer. Round 4 cleared the design with a clarification to use standard getmetatable and raw traversal only.
 
 Plan round 1 on cba50ee requested explicit raw reads, the source of the styled call and unambiguous resize targets. Added the exact syntax, type handling and two distinct calls.
+
+Plan round 2 required a stable map schema, concrete callback signatures, one config context, deterministic static verification and explicit integration checks. Added the acceptance schema and coordinator duties.
