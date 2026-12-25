@@ -8,9 +8,11 @@ Agents already maintain rexpad lists. A person following work in Rex needs to se
 
 Deliver a live, grouped, theme-compatible view with visible recovery states. Editing, history, account sharing, automatic cleanup, navigation and viewer management are outside the live block increment.
 
-## Architecture and alternatives
+## Architecture
 
 Resolve the key to rexpad/<key>.json under the state home. Each pane owns one chain of module-level rex.after callbacks guarded by a unique cache token. Close invalidates the token, and recreation replaces it. Check ownership before I/O, before publishing results and before rescheduling. On plugin restart the old helper exits. Exercise repeated reload, close and reopen, checking for stale callbacks or duplicate reads. The timer checks the file, reads bounded bytes, validates changed snapshots and replaces the per-pane cache. Draw wraps the cached rows to the frame width without disk access.
+
+## Alternatives considered
 
 The [trials](research.md) support reading the current JSON file every half second. No service runs between writer and reader. A direct method push would require modifying every writer and replaying missed updates. SQLite would introduce migrations and a new writer while leaving existing CLI races unresolved. One agent owns each list and waits for each writer command to exit before starting another. Delegates report to that agent without writing. This operating rule requires no CLI change. Concurrent independent writers are unsupported, as confirmed by the lost-update trial. Verify sequential additions persist while two readers are open. The block never writes, prunes or copies tasks to durable state.
 
@@ -35,7 +37,7 @@ Keep ordered titles and wrapped rows with distinct non-color markers for pending
 ## Risks and mitigations
 
 - Path redirection or blocked reads. Require a canonical absolute state root. Confirm the full real path equals the constructed path and stat reports a regular file before opening. Reject mismatches and failed checks. Missing files follow the waiting rule. These checks cannot stop a malicious swap between operations. Require a private directory tree controlled by a trusted operator and writer.
-- Hidden stale data. Show errors above retained rows even when the pane has space for only one line.
+- Hidden stale data. Show errors above retained rows. At one line show the warning alone and keep rows cached.
 - Resource exhaustion. Cap input size and collection lengths, reuse cached layouts by width, and use only the shared Lua helper.
 
 ## Limits and acceptance
