@@ -1,0 +1,24 @@
+# Research and initial implementation · feasibility record
+
+Rex Server and CLI 1.1.0-preview.4 (API 69), Linux, and rexpad c05f969063fa. The trials used disposable storage and synthetic tasks. A server capture establishes what the server emits. It cannot establish what a graphical client displays.
+
+## Can the Lua block display the Kitty viewer?
+
+The [Rex server changelog](https://www.superlogical.com/rex/changelog?platform=server) mentions images in its Lua block announcement. No usable path emerged on this build.
+
+- Start a private server with a temporary config, Unix socket, state directory and restoration disabled. Register two instances of a test flavor. Examine rex, rex.tui, the block and its drawing frame for image, placement, raw output and pixel sizing interfaces. The exposed TUI constructors were field, style and text_view. The tested image and Kitty names were absent.
+- Print a one-pixel Kitty transmission between two markers in the isolated frame. The capture contained replacement characters and literal command text. Never send escape sequences through task labels.
+- Print colored half blocks, a progress mark and status rows, change a counter ten times, reload the plugin and inspect both instances. The cell output can represent the checklist. It cannot reproduce rexpad's exact typography or ring animation.
+- As a control, render the same synthetic list with rexpad render at widths 180 and 520 in both themes. Twenty fresh process runs produced PNGs in roughly 12–26 ms each. Producing a PNG does not give the Lua frame a way to display it.
+
+Graphical verification remains open. The isolated server had no attached app. Check both themes, narrow and wide panes, scrolling, reconnect, reload and closing one of two panes on an actual client. Retain screenshots before declaring graphical compatibility.
+
+## Who owns the checklist?
+
+Use the existing writer with one coordinator for each list. Keep the block read-only. Direct reads leave the upstream viewer available and avoid database migration, a second writer, event replay and background services.
+
+- Vary the flag, environment and pane independently. The writer chooses --list, then REXPAD_LIST, then REX_BLOCK, then default. Its normalizer maps both “a/b” and “a b” to “a-b”. An all-unsafe name can create a hidden .json file. Use canonical, nonempty identifiers and bind explicitly. Prefer an absolute state root. A different XDG root missed the file.
+- Two synthetic session keys stayed separate on the same pane. Reusing one explicit key on another pane recovered the list. A reused pane default exposed the previous tasks. The execution environment supplies thread and session identifiers, but synthetic tests do not prove real resume semantics. Avoid silent rebinding.
+- Exercise set, add, start, next, done, edit, rm, progress and clear. A pinned zero survives. Auto removes the override. Clear writes null groups and next_id 1. An absent file and a cleared list look alike through the CLI but differ on disk.
+- Run three batches of 80 simultaneous adds with 24 workers. In the first trial only 38–42 rows survived per batch, even though 49–53 commands reported success. The fixed temporary filename also caused rename errors. A cooperative lock around the entire command preserved 80/80 in every batch. It only protects cooperating writers. A viewer cannot fix races in external commands.
+- Sixty completed synthetic lists retained 12,240 bytes of JSON excluding filesystem overhead. Clear retained a 37-byte file. Directory and file modes were 0755 and 0644 under the tested umask. Use a private state directory for sensitive work. Reading existing lists adds no persistent task copies. Leave deletion to the owner. No reliable session-end signal was established, so no automatic pruning is proposed.
