@@ -92,3 +92,5 @@ At df4d8d0 both full runs passed all eight observations. The only differences we
 Initial reconnaissance on a temporary copy found a stripped x86-64 ELF. go tool nm reported no symbols. readelf -S showed .gopclntab and .text. go version -m reported go1.27.4 and module v0.0.0-20261223223754-7d21151e83b8. The copy was removed.
 
 Design round 3 required a precise object boundary. Restricted dynamic geometry reads to the frame dimensions used by the production viewer. Round 4 cleared the design with a clarification to use standard getmetatable and raw traversal only.
+
+Plan round 1 on cba50ee requested explicit raw reads, the source of the styled call and unambiguous resize targets. Added the exact syntax, type handling and two distinct calls.
