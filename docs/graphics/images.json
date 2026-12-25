@@ -1,0 +1,414 @@
+{
+  "cleanup": true,
+  "lua": {
+    "after": true,
+    "before": true,
+    "capture": "BEFORE\\x0a\ufffd_Ga=t,f=24,s=1,v=1,i=23,q=2;/wAA\ufffd\\\\x0aAFTER\\x0a\\x0a50% \u25d0 Check rendering\\x0a\u25cb     Check rendering\\x0a50% * Check rendering",
+    "command_text_survived": true,
+    "portable": {
+      "client_scale": "untested",
+      "column_budget": 32,
+      "layering": "untested",
+      "rows": [
+        "50% \u25d0 Check rendering",
+        "\u25cb     Check rendering",
+        "50% * Check rendering"
+      ],
+      "styled_indicator": true
+    },
+    "transport": "no verified raw output",
+    "write_method": "typed input"
+  },
+  "memory": {
+    "after_close": 66376,
+    "after_updates": 55988,
+    "baseline": 58292
+  },
+  "native": {
+    "access": "raw values and visible index tables only; dynamic and hidden entries untested",
+    "fields": {
+      "alpha": "untested",
+      "invalidation": "untested",
+      "lifetime": "untested",
+      "replacement": "untested",
+      "scaling": "untested",
+      "size": "untested"
+    },
+    "gap": "No verified Lua operation that accepts image payloads and places them on a frame",
+    "inventory": {
+      "frame": {
+        "bitmap": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "canvas": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "draw_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image_clipped": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "kitty": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "pixels": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "place_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "texture": {
+          "access": "unavailable",
+          "type": "nil"
+        }
+      },
+      "rex": {
+        "bitmap": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "canvas": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "draw_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image_clipped": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "kitty": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "pixels": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "place_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "texture": {
+          "access": "unavailable",
+          "type": "nil"
+        }
+      },
+      "tui": {
+        "bitmap": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "canvas": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "draw_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "image_clipped": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "kitty": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "pixels": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "place_image": {
+          "access": "unavailable",
+          "type": "nil"
+        },
+        "texture": {
+          "access": "unavailable",
+          "type": "nil"
+        }
+      }
+    },
+    "previous_inventory_entries_matched": 48,
+    "retest": "Require a live callable, documented payload and argument contract, and verified Lua dispatch. Check documented RGBA, PNG and private path forms, two sizes, transparency, replacement, redraw, deletion, reopen and paired lifecycle.",
+    "static_endpoint": "internal/tui/screen.Row.Print",
+    "status": "no verified binding"
+  },
+  "render": {
+    "180": [
+      {
+        "elapsed_ms": 18.79,
+        "height": 502,
+        "width": 360
+      },
+      {
+        "elapsed_ms": 12.52,
+        "height": 502,
+        "width": 360
+      },
+      {
+        "elapsed_ms": 10.88,
+        "height": 502,
+        "width": 360
+      },
+      {
+        "elapsed_ms": 11.5,
+        "height": 502,
+        "width": 360
+      },
+      {
+        "elapsed_ms": 12.2,
+        "height": 502,
+        "width": 360
+      }
+    ],
+    "520": [
+      {
+        "elapsed_ms": 17.38,
+        "height": 430,
+        "width": 1040
+      },
+      {
+        "elapsed_ms": 18.03,
+        "height": 430,
+        "width": 1040
+      },
+      {
+        "elapsed_ms": 16.38,
+        "height": 430,
+        "width": 1040
+      },
+      {
+        "elapsed_ms": 20.36,
+        "height": 430,
+        "width": 1040
+      },
+      {
+        "elapsed_ms": 17.99,
+        "height": 430,
+        "width": 1040
+      }
+    ]
+  },
+  "updates": {
+    "capture_changes": 0,
+    "capture_unchanged": 100,
+    "count": 100,
+    "first": {
+      "A": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+      "B": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192"
+    },
+    "last": {
+      "A": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+      "B": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192"
+    },
+    "last_file_digests": {
+      "A": "aa9567af87ffffd70ca3b2527874c002cce002bf8ce8882316975026cc869eec",
+      "B": "28fcbbd0edf593d50d16e75563eda3de5e573e389f7939807d125cfe5df96625"
+    },
+    "observation": "first ready picture capture after each write",
+    "observed_pixel_refresh": "unknown",
+    "peer_checks": 100,
+    "survivor": true
+  },
+  "viewer": {
+    "client_pixels": "untested",
+    "dimension_sentinel": {
+      "after_one_second": "pattern-A.png image 32 x 24",
+      "after_reload": "pattern-A.png image 1040 x 430",
+      "after_replace": "pattern-A.png image 32 x 24",
+      "immediately_stale": true,
+      "restored": "pattern-A.png image 32 x 24",
+      "stale_after_one_second": true
+    },
+    "generated": {
+      "capture": "b51f566428c75ba363a22bdf383f877745037b289f3ad0a6ed1ad2375e537f43",
+      "header": "rexpad-render.png image 1040 x 430",
+      "program_status_records": 0
+    },
+    "hex": {
+      "A": {
+        "matching_prefix_bytes": 175,
+        "whole_file": true
+      },
+      "B": {
+        "matching_prefix_bytes": 173,
+        "whole_file": true
+      }
+    },
+    "lifecycle": {
+      "config_reload": {
+        "A": "continued",
+        "B": "continued"
+      },
+      "file_reload_identity": "continued",
+      "fresh_cli": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "neighbor_reopened": true,
+      "reopened_closed": true
+    },
+    "methods": [
+      "title",
+      "size",
+      "program_status",
+      "reload",
+      "toggle_hex",
+      "show_view"
+    ],
+    "resize": {
+      "A": {
+        "after": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "attempts": [
+          "conflict",
+          "conflict",
+          "conflict",
+          "conflict"
+        ],
+        "before": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        }
+      },
+      "B": {
+        "after": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "attempts": [
+          "conflict",
+          "conflict",
+          "conflict",
+          "conflict"
+        ],
+        "before": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        }
+      }
+    },
+    "stages": {
+      "atomic_replace": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "config_reload": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "file_reload": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "focus": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "initial": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "neighbor_closed": {
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      },
+      "neighbor_reopened": {
+        "A": {
+          "capture": "e7f4625bfc352bb97b0c88226804ebc2f43357ba8453ead341131b0e7d02c42c",
+          "header": "pattern-A.png image 32 x 24",
+          "program_status_records": 0
+        },
+        "B": {
+          "capture": "f052cb5f5569e03202dc5482747457fcb71afc176e8cd15712b84d834e9cd192",
+          "header": "pattern-B.png image 32 x 24",
+          "program_status_records": 0
+        }
+      }
+    }
+  }
+}
