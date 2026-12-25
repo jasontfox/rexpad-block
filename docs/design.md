@@ -10,9 +10,9 @@ Deliver a live, grouped, theme-compatible view with visible recovery states. Edi
 
 ## Architecture and alternatives
 
-Resolve the key to rexpad/<key>.json under the state home. A timer checks the file, reads bounded bytes, validates changed snapshots and replaces the per-pane cache. Draw wraps the cached rows to the frame width without disk access.
+Resolve the key to rexpad/<key>.json under the state home. Each pane owns one chain of module-level rex.after callbacks guarded by a unique cache token. Close invalidates the token, and recreation replaces it. Check ownership before I/O, before publishing results and before rescheduling. On plugin restart the old helper exits. Exercise repeated reload, close and reopen, checking for stale callbacks or duplicate reads. The timer checks the file, reads bounded bytes, validates changed snapshots and replaces the per-pane cache. Draw wraps the cached rows to the frame width without disk access.
 
-The [trials](research.md) support reading the current JSON file every half second. No service runs between writer and reader. A direct method push would require modifying every writer and replaying missed updates. SQLite would introduce migrations and a new writer while leaving existing CLI races unresolved. One coordinator serializes writes per list. The block never writes, prunes or copies tasks to durable state.
+The [trials](research.md) support reading the current JSON file every half second. No service runs between writer and reader. A direct method push would require modifying every writer and replaying missed updates. SQLite would introduce migrations and a new writer while leaving existing CLI races unresolved. One agent owns each list and waits for each writer command to exit before starting another. Delegates report to that agent without writing. This operating rule requires no CLI change. Concurrent independent writers are unsupported, as confirmed by the lost-update trial. Verify sequential additions persist while two readers are open. The block never writes, prunes or copies tasks to durable state.
 
 Rex printed Kitty commands as text in Lua. PNG generation alone cannot display an image there. The approved native view uses styled cells and compact progress marks, trading pixel typography for a shell-free pane. Graphical client checks remain mandatory before release.
 
