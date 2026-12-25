@@ -22,3 +22,18 @@ Use the existing writer with one coordinator for each list. Keep the block read-
 - Exercise set, add, start, next, done, edit, rm, progress and clear. A pinned zero survives. Auto removes the override. Clear writes null groups and next_id 1. An absent file and a cleared list look alike through the CLI but differ on disk.
 - Run three batches of 80 simultaneous adds with 24 workers. In the first trial only 38–42 rows survived per batch, even though 49–53 commands reported success. The fixed temporary filename also caused rename errors. A cooperative lock around the entire command preserved 80/80 in every batch. It only protects cooperating writers. A viewer cannot fix races in external commands.
 - Sixty completed synthetic lists retained 12,240 bytes of JSON excluding filesystem overhead. Clear retained a 37-byte file. Directory and file modes were 0755 and 0644 under the tested umask. Use a private state directory for sensitive work. Reading existing lists adds no persistent task copies. Leave deletion to the owner. No reliable session-end signal was established, so no automatic pruning is proposed.
+
+The terminal control confirmed Kitty query, upload, placement, replacement and deletion using an 8×8 RGB fixture. Placement after deletion failed as expected. Both Lua instances instead emitted colored cells at 80×24 after keyboard activation. A scrolled and survived reload. B stayed byte-identical across updates to A and its closure. The user approved styled cells with compact progress marks, retaining the original Kitty viewer and requiring app verification before release.
+
+## Can the block read the writer directly?
+
+With the writer and server using different state roots, the Lua probe read the intended absolute file with both rex.fs.read and io.open. The former ignored an extra length argument. The latter bounded the read to 1 MiB plus one byte. Both permission denial and absence returned generic errno 1 through io.open, with distinct diagnostics.
+
+A 500 ms timer handled the command sequence above, null collections, malformed input, invalid schema, a 10 MiB file, deletion, restoration with identical bytes and permission changes. Errors retained previous rows with a warning. The latest of 40 rapid replacements arrived in one decode. These transitions took up to 516 ms to observe by RPC.
+
+| Idle panes | Polls per pane in 12 s | New decodes or requested redraws | Server / plugin CPU, % of one core |
+| --- | --- | --- | --- |
+| 1 | 24 | 0 | 0.167 / 0.167 |
+| 8 | 24 | 0 | 0.167 / 0.333 |
+
+Sampled high water marks were 58,988 KiB for the server and 34,456 KiB for the plugin. Short samples do not establish a long-term bound.

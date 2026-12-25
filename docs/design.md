@@ -1,0 +1,25 @@
+# Live native checklist
+
+## Problem and outcome
+
+Agents already maintain rexpad lists. A person following work in Rex needs to see current tasks without a terminal process running a second viewer. Increment 4 provides a read-only native Lua block on Linux Rex preview.4 API 69. Increment 5 adds navigation and lifecycle commands after this block passes. The existing CLI and its Kitty viewer remain independently usable.
+
+## Decisions
+
+The [trials](research.md) support reading the current JSON file every half second. No service runs between writer and reader. A direct method push would require modifying every writer and replaying missed updates. SQLite would introduce migrations and a new writer while leaving existing CLI races unresolved. One coordinator serializes writes per list. The block never writes, prunes or copies tasks to durable state.
+
+Rex printed Kitty commands as text in Lua. PNG generation alone cannot display an image there. The approved native view uses styled cells and compact progress marks, trading pixel typography for a shell-free pane. Graphical client checks remain mandatory before release.
+
+## Binding and safety
+
+Each pane binds once to one explicit canonical list key. The writer uses the same --list value. Support one trusted server account and a private, local, regular-file state directory under its absolute XDG state home or home fallback. Only trusted operators may write there or create panes. No arbitrary paths, remote shares, symlinks or automatic agent discovery. Operators must use distinct keys per agent, reusing the key to resume. Reject names that would change under writer normalization, empty keys, dot paths and path separators. Treat the directory as a trust boundary. Anyone viewing the pane can read its tasks. Keep task text out of logs and render control characters as inert spaces.
+
+## States and display
+
+Show waiting before the first file, an explicit empty state on clear, and an unavailable warning on unreadable, oversized or malformed data. Keep last good rows under the warning. Successful reread clears it even for identical bytes. Reopening or reloading reads from disk. A new binding starts with no prior rows. Poll outside draw and avoid repeated decoding and repaint requests for identical input.
+
+Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Preserve numeric IDs for navigation. Show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow until navigation lands.
+
+## Limits and acceptance
+
+Bound reads to 1 MiB plus one detection byte and reject excessive structures before layout. Target small agent lists. Poll cost grows with bytes and pane count. Use a private local directory to avoid blocking reads on special files or network I/O. Test two independent panes, rapid replacements, recovery, clipping, Unicode, theme-safe colors and retained writer state after close. Require updates in server captures within one second on an active local pane, no idle decode or redraw requests and no process per poll. Verify actual client appearance, resize and reconnect separately before release.
