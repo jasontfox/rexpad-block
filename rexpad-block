@@ -150,14 +150,12 @@ class Viewer:
             if block.get("host_id") != self.host:
                 raise Refusal("The anchor window contains a remote Rexpad viewer.")
             info = self.rpc("block", "call", *scope, "-b", block_id, "info")
-            candidate_anchor = info.get("anchor")
-            if ("anchor" in info and not full_id(candidate_anchor, "block")
-                    or not list_key(info.get("list"))
-                    or not canonical_root(info.get("state_home"))
-                    or info.get("status") not in ("invalid", "waiting", "unavailable", "ready", "empty")):
+            if (not isinstance(info.get("list"), str)
+                    or not isinstance(info.get("state_home"), str)
+                    or ("anchor" in info and not isinstance(info["anchor"], str))):
                 raise Refusal("Rex returned an invalid viewer binding.")
             if all(info.get(key) == value for key, value in self.binding.items()):
-                if info["status"] == "invalid":
+                if info.get("status") not in ("waiting", "unavailable", "ready", "empty"):
                     raise Refusal("The matching viewer has an invalid writer binding.")
                 matches.append(block_id)
 
