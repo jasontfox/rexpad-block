@@ -35,3 +35,5 @@ Plan round 5 requested explicit trigger timing and stable commit gates. Specifie
 Plan round 6 passed readiness. The codebase reviewer flagged the existing smoke test non-root requirement. Confirmed this environment runs unprivileged and documented the prerequisite.
 
 Plan round 7 requested clearer redaction and process identity rules. Restricted text fields to sanitized Rex captures. Specified Linux parent traversal and PID plus start ticks across multiple snapshots, including the failure path.
+
+Plan rounds 8 and 9 reviewed 3163b54. Added explicit success logging and executable hash sources. Kept image data for feed observations because the upstream viewer emits it. The proposed navigation and 32-column assertions test later increments. Here the long list supplies those inputs and the captured grid determines which rows can be observed. No claim of offscreen or phone rendering.
