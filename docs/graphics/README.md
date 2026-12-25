@@ -31,3 +31,7 @@ Plan round 3 requested explicit update order, report schema and progress. Added 
 Plan round 4 asked for build comparison, pre-build research and failure retention. The first two are already recorded above. Linked them directly from the plan and made the failure record fields explicit.
 
 Plan round 5 requested explicit trigger timing and stable commit gates. Specified immediate initial packets, one write after the trigger and three test-gated commits. Continue review under the standing instruction to repeat until clean.
+
+Plan round 6 passed readiness. The codebase reviewer flagged the existing smoke test non-root requirement. Confirmed this environment runs unprivileged and documented the prerequisite.
+
+Plan round 7 requested clearer redaction and process identity rules. Restricted text fields to sanitized Rex captures. Specified Linux parent traversal and PID plus start ticks across multiple snapshots, including the failure path.
