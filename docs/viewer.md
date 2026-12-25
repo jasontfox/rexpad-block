@@ -26,7 +26,7 @@ Fixed pagination splits wrapped tasks at changing boundaries and loses position 
 
 ## Risks and mitigations
 
-- A concurrent move or close can invalidate lookup. Reinspect immediately before close and use full immutable IDs. Rex lacks an atomic compare-and-close command. Operators must avoid simultaneous manual layout moves during management commands.
+- A concurrent move or close can invalidate lookup. Reinspect immediately before close and use full immutable IDs. Rex lacks an atomic compare-and-close command. Reserve the anchor option for the management command. Operators must avoid manual opted-in creation and layout changes during commands or pending recovery. Rescan after creation and on ambiguity keep the marker and fail without closing either pane.
 - Cap search at 256 UTF-8 bytes and 16 terms (reject excess input visibly) and compare terms in forward passes to limit work on the eight-pane, 64 KiB text budget. Use the first in-order alignment for highlighting. This may differ from the shortest possible match. Cache results across idle frames. Never persist task text or queries, interpolate them into shell commands or log them.
 - Validate controls against API 69, including wheel and key event shapes. Keep keyboard navigation available across clients. Graphical validation on a real app remains a release gate.
 
