@@ -22,7 +22,10 @@ end
 
 local function inventory(value)
     local mt = getmetatable(value)
-    local index = type(mt) == "table" and rawget(mt, "__index") or nil
+    local index
+    if type(mt) == "table" then
+        index = rawget(mt, "__index")
+    end
     return {
         direct = raw_types(value),
         index = raw_types(index),
