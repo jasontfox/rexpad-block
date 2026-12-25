@@ -32,7 +32,7 @@ For up to eight open panes, cap each list at 64 groups, 512 total tasks, 4096 by
 
 Show waiting before the first file, an explicit empty state on clear, and an unavailable warning on unreadable, oversized or malformed data. Keep last good rows under the warning. Successful reread clears it even for identical bytes. Reopening or reloading reads from disk. A new binding starts with no prior rows. Poll outside draw and avoid repeated decoding and repaint requests for identical input.
 
-Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Retain numeric IDs in the cached model for later use. This increment displays the first page only. Show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow on this first page.
+Keep ordered titles and wrapped rows with distinct non-color markers for pending, active and done. Retain numeric IDs in the cached model for later use. This increment displays the first page only. For each group independently show a compact gauge and percentage using done plus half each active over item count, zero for no items, and an explicit progress fraction including zero in preference to counting. Fit narrow panes safely and indicate overflow on this first page.
 
 ## Risks and mitigations
 
