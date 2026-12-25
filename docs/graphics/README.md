@@ -37,3 +37,50 @@ Plan round 6 passed readiness. The codebase reviewer flagged the existing smoke 
 Plan round 7 requested clearer redaction and process identity rules. Restricted text fields to sanitized Rex captures. Specified Linux parent traversal and PID plus start ticks across multiple snapshots, including the failure path.
 
 Plan rounds 8 and 9 reviewed 3163b54. Added explicit success logging and executable hash sources. Kept image data for feed observations because the upstream viewer emits it. The proposed navigation and 32-column assertions test later increments. Here the long list supplies those inputs and the captured grid determines which rows can be observed. No claim of offscreen or phone rendering.
+
+Targeted Goldfish checks on f58f7fe cleared both the role and image mapping and the scope of width and navigation checks. The fixture builder and tester use a transparent pixel at (15,12) in both frames. Only (16,12) turns green in the second frame.
+
+### Repeat the baseline
+
+Use an unprivileged Linux account, Python 3.11+ with assertions, /proc, tee, rex and rexpad. From the checkout run the following. Each output path must be new. Keep only the reports you need.
+
+```sh
+python3 tests/test_graphics.py
+python3 tests/smoke.py
+python3 tests/viewer.py
+out=$(mktemp -d)
+python3 tests/graphics.py "$out/first"
+python3 tests/graphics.py "$out/second"
+git diff --check
+```
+
+See [the representative run](report.json), [fixtures](../../tests/graphics_fixtures.py), [independent checks](../../tests/test_graphics.py) and [private runner](../../tests/graphics.py). Each observation links a name and counter to its exact JSON or pattern hash, plain text and one image payload. For A and B regenerate raw RGBA with pattern(name, counter). For checklists the digest is the first complete placed upload sampled in the interval. Animations can change image IDs and hashes without a new task. Compare checklist text, traffic presence and image dimensions across repeats. Compare all pattern hashes exactly.
+
+### Observations on preview.4
+
+The native panes produced readable text, including 50% for Review and 0% for Empty and Pinned. The upstream viewer's terminal text captures were empty. Its stdout contained compressed RGBA uploads and placement commands for matching IDs. The short and long samples measured 1280 × 816 and 1280 × 2822 pixels respectively. These are payload sizes. The terminal grid reported 80 × 24 with 8 × 16 pixel cells. The native size method also reported 80 × 24. The two terminal patterns shared image ID 7, emitted distinct exact packets, and changed independently. Quiet mode suppressed protocol replies. Only client observation can establish visible placement and isolation.
+
+Process snapshots showed one shared Lua helper, two upstream rexpad viewers and two pattern scripts. Each terminal had a shell and tee for measurement. No additional viewer was observed for the native panes. CLI, server and helper had the same executable digest. The writer binary is reported under writer even when used in view mode.
+
+### Verification and failures
+
+Five fixture tests passed on 909a339. The existing smoke suite passed with a 967 ms active server capture and the viewer suite passed ownership, recovery, navigation, search and reload checks. This single timing is insufficient for a latency distribution.
+
+During development on 909a339 with the pending harness, the first run and diagnostic repeat stopped at A-1. The expected standalone marker had leading spaces in the Rex text capture. The exact outbound packet matched. The next check was to compare stripped lines while keeping the packet check byte-exact. The corrected runner at a1334b3 passed all eight checkpoints. Both failed runs reported removed temporary roots and sockets with no tracked survivors.
+
+To exercise cleanup on failure, run this in a fresh output directory. Expect exit 1 at short-0 with RuntimeError. Inspect forced/report.json for the error and cleanup results.
+
+```sh
+out=$(mktemp -d)
+python3 - "$out/forced" <<'PY'
+import runpy, sys
+from unittest.mock import patch
+sys.path.insert(0, "tests")
+from smoke import Lab
+sys.argv[0] = "tests/graphics.py"
+with patch.object(Lab, "capture", side_effect=RuntimeError):
+    runpy.run_path(sys.argv[0], run_name="__main__")
+PY
+```
+
+At df4d8d0 both full runs passed all eight observations. The only differences were upstream update IDs (short 22 vs 21, long 36 vs 35). All hashes matched. Both surfaces reported 80 × 24 with 8 × 16 pixel cells. The forced run exited 1 at short-0 as expected. All three reports showed removed roots and sockets, empty survivor lists and no private paths. The staged whitespace check passed.

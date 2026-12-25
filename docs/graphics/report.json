@@ -1,0 +1,861 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-Unraid-x86_64-with-glibc2.41",
+    "version": "rex 1.1.0-preview.4\ncommit: 7d21151e83b8e4add3ca8c690a676058c9d47a90\nbuilt: 2026-12-23T22:37:54Z\napi: revision 69 (supports 0 to 69)",
+    "sha256": {
+      "cli": "8c3fb008752d76eaac2a841d5f1154bab4f2d7f4b33bfd299ff605c5c21759a9",
+      "server": "8c3fb008752d76eaac2a841d5f1154bab4f2d7f4b33bfd299ff605c5c21759a9",
+      "helper": "8c3fb008752d76eaac2a841d5f1154bab4f2d7f4b33bfd299ff605c5c21759a9",
+      "writer": "65e911f432bf514fb9e8ca588c2d1e2e41a0d9aed1f69e48b3b90c384accd549"
+    },
+    "client": {
+      "build": "unknown",
+      "transport": "unknown",
+      "grid": "unknown",
+      "scale": "unknown",
+      "theme": "unknown"
+    }
+  },
+  "processes": [
+    {
+      "role": "helper",
+      "parent_role": "server"
+    },
+    {
+      "role": "pattern",
+      "parent_role": "shell"
+    },
+    {
+      "role": "pattern",
+      "parent_role": "shell"
+    },
+    {
+      "role": "server",
+      "parent_role": null
+    },
+    {
+      "role": "shell",
+      "parent_role": "server"
+    },
+    {
+      "role": "shell",
+      "parent_role": "server"
+    },
+    {
+      "role": "shell",
+      "parent_role": "server"
+    },
+    {
+      "role": "shell",
+      "parent_role": "server"
+    },
+    {
+      "role": "tee",
+      "parent_role": "shell"
+    },
+    {
+      "role": "tee",
+      "parent_role": "shell"
+    },
+    {
+      "role": "tee",
+      "parent_role": "shell"
+    },
+    {
+      "role": "tee",
+      "parent_role": "shell"
+    },
+    {
+      "role": "writer",
+      "parent_role": "shell"
+    },
+    {
+      "role": "writer",
+      "parent_role": "shell"
+    }
+  ],
+  "observations": [
+    {
+      "name": "short",
+      "counter": 0,
+      "input": {
+        "next_id": 5,
+        "groups": [
+          {
+            "title": "Review",
+            "items": [
+              {
+                "id": 1,
+                "status": "done",
+                "text": "short-0 Read notes"
+              },
+              {
+                "id": 2,
+                "status": "active",
+                "text": "Check rendering"
+              },
+              {
+                "id": 3,
+                "status": "pending",
+                "text": "Compare the narrow display with the full width checklist"
+              }
+            ]
+          },
+          {
+            "title": "Delivery",
+            "items": [
+              {
+                "id": 4,
+                "status": "pending",
+                "text": "Save evidence"
+              }
+            ]
+          }
+        ]
+      },
+      "marker": "short-0",
+      "native": {
+        "flavor": "local.rexpad.tasks",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence"
+      },
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": ""
+      },
+      "image": {
+        "id": 1,
+        "width": 1280,
+        "height": 816,
+        "sha256": "b44a3c60f173a2a2effd46cdcbf5fe6c873c08db2a0cf0e3a34fdfe09febd4e0"
+      }
+    },
+    {
+      "name": "long",
+      "counter": 0,
+      "input": {
+        "next_id": 46,
+        "groups": [
+          {
+            "title": "Review",
+            "items": [
+              {
+                "id": 1,
+                "status": "done",
+                "text": "long-0 Read notes"
+              },
+              {
+                "id": 2,
+                "status": "active",
+                "text": "Check rendering"
+              },
+              {
+                "id": 3,
+                "status": "pending",
+                "text": "Compare the narrow display with the full width checklist"
+              }
+            ]
+          },
+          {
+            "title": "Empty",
+            "items": []
+          },
+          {
+            "title": "Pinned",
+            "progress": 0,
+            "items": [
+              {
+                "id": 4,
+                "status": "done",
+                "text": "1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 5,
+                "status": "pending",
+                "text": "2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 6,
+                "status": "done",
+                "text": "3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 7,
+                "status": "pending",
+                "text": "4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 8,
+                "status": "done",
+                "text": "5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 9,
+                "status": "pending",
+                "text": "6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 10,
+                "status": "done",
+                "text": "7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 11,
+                "status": "pending",
+                "text": "8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 12,
+                "status": "done",
+                "text": "9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 13,
+                "status": "pending",
+                "text": "10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 14,
+                "status": "done",
+                "text": "11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 15,
+                "status": "pending",
+                "text": "12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 16,
+                "status": "done",
+                "text": "13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 17,
+                "status": "pending",
+                "text": "14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 18,
+                "status": "done",
+                "text": "15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 19,
+                "status": "pending",
+                "text": "16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 20,
+                "status": "done",
+                "text": "17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 21,
+                "status": "pending",
+                "text": "18 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 22,
+                "status": "done",
+                "text": "19 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 23,
+                "status": "pending",
+                "text": "20 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 24,
+                "status": "done",
+                "text": "21 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 25,
+                "status": "pending",
+                "text": "22 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 26,
+                "status": "done",
+                "text": "23 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 27,
+                "status": "pending",
+                "text": "24 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 28,
+                "status": "done",
+                "text": "25 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 29,
+                "status": "pending",
+                "text": "26 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 30,
+                "status": "done",
+                "text": "27 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 31,
+                "status": "pending",
+                "text": "28 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 32,
+                "status": "done",
+                "text": "29 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 33,
+                "status": "pending",
+                "text": "30 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 34,
+                "status": "done",
+                "text": "31 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 35,
+                "status": "pending",
+                "text": "32 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 36,
+                "status": "done",
+                "text": "33 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 37,
+                "status": "pending",
+                "text": "34 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 38,
+                "status": "done",
+                "text": "35 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 39,
+                "status": "pending",
+                "text": "36 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 40,
+                "status": "done",
+                "text": "37 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 41,
+                "status": "pending",
+                "text": "38 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 42,
+                "status": "done",
+                "text": "39 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 43,
+                "status": "pending",
+                "text": "40 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 44,
+                "status": "done",
+                "text": "41 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 45,
+                "status": "pending",
+                "text": "42 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              }
+            ]
+          }
+        ]
+      },
+      "marker": "long-0",
+      "native": {
+        "flavor": "local.rexpad.tasks",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n..."
+      },
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": ""
+      },
+      "image": {
+        "id": 1,
+        "width": 1280,
+        "height": 2822,
+        "sha256": "35169b2ff88753128c1789a0bb9a5a46447b47f0df0c9555305f01103ffe6e0b"
+      }
+    },
+    {
+      "name": "A",
+      "counter": 0,
+      "input": "83d919d33eb257bc40cb7ef39a732a3719357a4470dfc61bb0247e93c293e6a5",
+      "marker": "A-0",
+      "native": null,
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "A-0"
+      },
+      "image": {
+        "id": 7,
+        "width": 32,
+        "height": 24,
+        "sha256": "83d919d33eb257bc40cb7ef39a732a3719357a4470dfc61bb0247e93c293e6a5"
+      }
+    },
+    {
+      "name": "B",
+      "counter": 0,
+      "input": "0aa5a2b86dd07c2ea33d5d9c026e4a56836ceb208de7ce6e5795c4b972b98603",
+      "marker": "B-0",
+      "native": null,
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "B-0"
+      },
+      "image": {
+        "id": 7,
+        "width": 32,
+        "height": 24,
+        "sha256": "0aa5a2b86dd07c2ea33d5d9c026e4a56836ceb208de7ce6e5795c4b972b98603"
+      }
+    },
+    {
+      "name": "short",
+      "counter": 1,
+      "input": {
+        "next_id": 5,
+        "groups": [
+          {
+            "title": "Review",
+            "items": [
+              {
+                "id": 1,
+                "status": "done",
+                "text": "short-1 Read notes"
+              },
+              {
+                "id": 2,
+                "status": "active",
+                "text": "Check rendering"
+              },
+              {
+                "id": 3,
+                "status": "pending",
+                "text": "Compare the narrow display with the full width checklist"
+              }
+            ]
+          },
+          {
+            "title": "Delivery",
+            "items": [
+              {
+                "id": 4,
+                "status": "pending",
+                "text": "Save evidence"
+              }
+            ]
+          }
+        ]
+      },
+      "marker": "short-1",
+      "native": {
+        "flavor": "local.rexpad.tasks",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "50% [###--] Review\n[x] short-1 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence"
+      },
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": ""
+      },
+      "image": {
+        "id": 22,
+        "width": 1280,
+        "height": 816,
+        "sha256": "91d0d8b77ac6f961828c1c5295b528d23b237d302037f9f1e81fb76c8d4276ed"
+      }
+    },
+    {
+      "name": "long",
+      "counter": 1,
+      "input": {
+        "next_id": 46,
+        "groups": [
+          {
+            "title": "Review",
+            "items": [
+              {
+                "id": 1,
+                "status": "done",
+                "text": "long-1 Read notes"
+              },
+              {
+                "id": 2,
+                "status": "active",
+                "text": "Check rendering"
+              },
+              {
+                "id": 3,
+                "status": "pending",
+                "text": "Compare the narrow display with the full width checklist"
+              }
+            ]
+          },
+          {
+            "title": "Empty",
+            "items": []
+          },
+          {
+            "title": "Pinned",
+            "progress": 0,
+            "items": [
+              {
+                "id": 4,
+                "status": "done",
+                "text": "1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 5,
+                "status": "pending",
+                "text": "2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 6,
+                "status": "done",
+                "text": "3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 7,
+                "status": "pending",
+                "text": "4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 8,
+                "status": "done",
+                "text": "5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 9,
+                "status": "pending",
+                "text": "6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 10,
+                "status": "done",
+                "text": "7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 11,
+                "status": "pending",
+                "text": "8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 12,
+                "status": "done",
+                "text": "9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 13,
+                "status": "pending",
+                "text": "10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 14,
+                "status": "done",
+                "text": "11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 15,
+                "status": "pending",
+                "text": "12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 16,
+                "status": "done",
+                "text": "13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 17,
+                "status": "pending",
+                "text": "14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 18,
+                "status": "done",
+                "text": "15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 19,
+                "status": "pending",
+                "text": "16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 20,
+                "status": "done",
+                "text": "17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 21,
+                "status": "pending",
+                "text": "18 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 22,
+                "status": "done",
+                "text": "19 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 23,
+                "status": "pending",
+                "text": "20 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 24,
+                "status": "done",
+                "text": "21 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 25,
+                "status": "pending",
+                "text": "22 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 26,
+                "status": "done",
+                "text": "23 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 27,
+                "status": "pending",
+                "text": "24 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 28,
+                "status": "done",
+                "text": "25 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 29,
+                "status": "pending",
+                "text": "26 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 30,
+                "status": "done",
+                "text": "27 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 31,
+                "status": "pending",
+                "text": "28 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 32,
+                "status": "done",
+                "text": "29 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 33,
+                "status": "pending",
+                "text": "30 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 34,
+                "status": "done",
+                "text": "31 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 35,
+                "status": "pending",
+                "text": "32 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 36,
+                "status": "done",
+                "text": "33 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 37,
+                "status": "pending",
+                "text": "34 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 38,
+                "status": "done",
+                "text": "35 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 39,
+                "status": "pending",
+                "text": "36 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 40,
+                "status": "done",
+                "text": "37 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 41,
+                "status": "pending",
+                "text": "38 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 42,
+                "status": "done",
+                "text": "39 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 43,
+                "status": "pending",
+                "text": "40 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 44,
+                "status": "done",
+                "text": "41 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              },
+              {
+                "id": 45,
+                "status": "pending",
+                "text": "42 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום "
+              }
+            ]
+          }
+        ]
+      },
+      "marker": "long-1",
+      "native": {
+        "flavor": "local.rexpad.tasks",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "50% [###--] Review\n[x] long-1 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n..."
+      },
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": ""
+      },
+      "image": {
+        "id": 36,
+        "width": 1280,
+        "height": 2822,
+        "sha256": "737427cc7b3b3fc9546fb5dbcc4fd8a464e4e71d340e06d914804ec74419c23b"
+      }
+    },
+    {
+      "name": "A",
+      "counter": 1,
+      "input": "cc63b7f175bf2e467d6c2dd70ed0428895f914178df41e1a8a4287bbfbf994ec",
+      "marker": "A-1",
+      "native": null,
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "A-0\n\n    A-1"
+      },
+      "image": {
+        "id": 7,
+        "width": 32,
+        "height": 24,
+        "sha256": "cc63b7f175bf2e467d6c2dd70ed0428895f914178df41e1a8a4287bbfbf994ec"
+      }
+    },
+    {
+      "name": "B",
+      "counter": 1,
+      "input": "3dd58f1dbef773fa7277b160203370fefeaddfe202cf6b4d742263edce90c9bc",
+      "marker": "B-1",
+      "native": null,
+      "terminal": {
+        "flavor": "com.superlogical.terminal.shell",
+        "grid": {
+          "columns": 80,
+          "rows": 24,
+          "cell_width_px": 8,
+          "cell_height_px": 16
+        },
+        "text": "B-0\n\n    B-1"
+      },
+      "image": {
+        "id": 7,
+        "width": 32,
+        "height": 24,
+        "sha256": "3dd58f1dbef773fa7277b160203370fefeaddfe202cf6b4d742263edce90c9bc"
+      }
+    }
+  ],
+  "cleanup": {
+    "root_removed": true,
+    "socket_removed": true,
+    "survivors": []
+  },
+  "error": null
+}

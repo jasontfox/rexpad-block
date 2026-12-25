@@ -1,6 +1,6 @@
 # Theme 2 · Graphics and visual capabilities of Rex Lua blocks
 
-**Planning only. All increments are open.** Start on a separate instruction to iterate. This investigation can proceed independently of the [initial theme](THEME.md). It does not clear that theme's release checks.
+**Investigation in progress.** See the [evidence and handoff](docs/graphics/README.md). This investigation can proceed independently of the [initial theme](THEME.md). It does not clear that theme's release checks.
 
 ## What we need to learn
 
@@ -16,7 +16,7 @@ The [API 69 trials](docs/research.md) confirmed Kitty operations in a terminal, 
 
 | Increment | Requires | Evidence needed to finish |
 | --- | --- | --- |
-| 1. Establish comparable fixtures | Execution request | Repeatable isolated run, current checklist and terminal controls, version inventory |
+| 1. Establish comparable fixtures (complete) | Execution request | Repeatable isolated run, current checklist and terminal controls, version inventory |
 | 2. Trace the rendering interfaces | 1 | Map from Lua calls to rendered output with a runtime test or a documented gap for each candidate |
 | 3. Explore the cell grid | 1, parallel with 2 | Captured style and geometry samples, limits and fallbacks |
 | 4. Test image routes and Kitty | 2, reuse 1 | Independent verdicts for Kitty, native images, cell rasters and the file viewer |
@@ -24,7 +24,7 @@ The [API 69 trials](docs/research.md) confirmed Kitty operations in a terminal, 
 | 6. Validate on real clients | 5 | Remote desktop and iOS app evidence for the preferred rendering or a tested fallback on each |
 | 7. Decide and document | 6 | Reproducible capability guide, recommendation, trade-offs and any required decision |
 
-When executing, follow the repository's design, review and testing workflow. Use one shared disposable experiment harness and extend it across increments. Retain negative results so future releases need only a targeted rerun. All files, tests and experiments described below are future work.
+When executing, follow the repository's design, review and testing workflow. Use one shared disposable experiment harness and extend it across increments. Retain negative results so future releases need only a targeted rerun. Use the evidence index for execution status.
 
 ### 1. Establish comparable fixtures
 
