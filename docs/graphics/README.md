@@ -100,3 +100,7 @@ Plan round 2 required a stable map schema, concrete callback signatures, one con
 Plan round 3 requested an explicit module copy, resize failure cases and independence of the static verification. Specified the copy, failure conditions and manual objdump check.
 
 Plan round 4 confirmed the module copy and requested precise error classes and an independent verification record. Defined the single lowest-address call, fresh copy, digest and commands for static.md. Made a native 409 conflict the only accepted failed request.
+
+Plan round 5 requested an explicit comparator and cleanup on failed manual checks. Named the edge-producing digest and matching callee entry and required an EXIT trap immediately after temporary directory creation.
+
+Targeted round 6 cleared the digest, callee and cleanup requirements.
