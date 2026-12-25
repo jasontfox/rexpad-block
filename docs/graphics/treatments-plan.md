@@ -35,3 +35,5 @@ Write feed("short",i) for i=1..5. Only ID 1 changes from "short-(i-1) Read notes
 Rich inherits every restrained factor and adds shade and circle with the specified Unicode marker substitutions. Custom colors are experimental only. Status must remain understandable if they are removed. For right-aligned headings at width below 8 omit the circle. Omit the title if fewer than one cell remains after reserving the percentage, mandatory separating space and optional circle plus space. If the percentage itself exceeds width, truncate it to width.
 
 Mutate a fresh long = feed("long",0) via long["groups"][0]["items"][1]["status"]="done" and long["groups"][2]["items"][-1].update(status="active", text="FINAL ACTIVE"). Use lab.write(long) for the alpha binding. The a in Read is the first hit.
+
+For rich, circle cost is exactly 0 below width 8 and 2 otherwise. For restrained and right it is always 0. Title budget = width minus percentage width minus one separator minus circle cost. Omit the title at budget below 1.
