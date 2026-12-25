@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Manage an anchor-owned Rexpad viewer on a local Rex server."""
+
+import argparse
+import contextlib
+import fcntl
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import time
+
+
+FLAVOR = "local.rexpad.tasks"
+UUID = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+
+
+class Refusal(Exception):
+    pass
+
+
+def full_id(value, kind):
+    return isinstance(value, str) and re.fullmatch(f"{kind}:{UUID}", value) is not None
+
+
+def list_key(value):
+    return (isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9._-]{1,128}", value)
+            and value not in {".", ".."} and not value.startswith("-")
+            and not value.endswith("-"))
+
+
+def canonical_root(value):
+    return (isinstance(value, str) and value.startswith("/") and "\0" not in value
+            and all(part not in {"", ".", ".."} for part in value[1:].split("/")))
+
+
+def writer_root():
+    root = os.environ.get("XDG_STATE_HOME")
+    if not root and os.environ.get("HOME"):
+        root = os.environ["HOME"] + "/.local/state"
+    if not canonical_root(root):
+        raise Refusal("The writer needs a canonical absolute XDG_STATE_HOME or HOME.")
+    return root
+
+
+@contextlib.contextmanager
+def locked_directory(path, deadline):
+    if os.path.realpath(path) != path:
+        raise Refusal(f"The state directory must have no symlinks at {path}.")
+    try:
+        directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except OSError:
+        raise Refusal(f"Cannot open the private state directory at {path}.") from None
+    try:
+        info = os.fstat(directory)
+        if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
+            raise Refusal(f"The state directory at {path} must be owned by you with mode 0700.")
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise Refusal("Timed out waiting for the Rexpad directory lock.")
+            try:
+                fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                time.sleep(min(0.05, remaining))
+        yield directory
+    finally:
+        os.close(directory)
+
+
+def records(response, field):
+    rows = response.get(field)
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise Refusal(f"Rex returned an invalid {field} listing.")
+    return rows
+
+
+class Viewer:
+    def __init__(self, args, root, deadline):
+        self.prefix = ["rex", "-S", args.server, "--autostart=false"]
+        self.session = args.session
+        self.anchor = args.anchor
+        self.binding = {"list": args.list, "state_home": root, "anchor": self.anchor}
+        self.deadline = deadline
+        self.host = None
+
+    def rpc(self, *words, structured=True):
+        operation = " ".join(words[:2])
+        remaining = min(5, self.deadline - time.monotonic())
+        if remaining <= 0:
+            raise Refusal("The overall Rexpad command deadline expired.")
+        try:
+            result = subprocess.run(
+                [*self.prefix, *words], check=True, capture_output=True, text=True,
+                encoding="utf-8", timeout=remaining,
+            )
+            if structured:
+                response = json.loads(result.stdout)
+                if not isinstance(response, dict):
+                    raise ValueError
+                return response
+        except subprocess.TimeoutExpired:
+            raise Refusal(f"Rex {operation} timed out.") from None
+        except (OSError, subprocess.CalledProcessError):
+            raise Refusal(f"Rex {operation} failed.") from None
+        except ValueError:
+            raise Refusal(f"Rex {operation} returned an invalid response.") from None
+
+    def host_id(self):
+        host = self.rpc("server", "status", "--json").get("host_id")
+        if not isinstance(host, str) or not host:
+            raise Refusal("Rex did not return a host ID.")
+        return host
+
+    def discover(self):
+        if self.host_id() != self.host:
+            raise Refusal("The Rex host changed during inspection.")
+        scope = ("-s", self.session)
+        windows = self.rpc("window", "list", *scope, "--json")
+        if windows.get("session_id") != self.session:
+            raise Refusal("The Rex session does not match the requested session.")
+
+        blocks = records(self.rpc("block", "list", *scope, "--json"), "blocks")
+        anchors = [block for block in blocks if block.get("block_id") == self.anchor]
+        if len(anchors) != 1:
+            raise Refusal("The anchor is missing or ambiguous in the requested session.")
+        anchor = anchors[0]
+        window = anchor.get("window_id")
+        if (anchor.get("placement") != "placed" or anchor.get("host_id") != self.host
+                or not full_id(window, "window")
+                or sum(row.get("window_id") == window for row in records(windows, "windows")) != 1):
+            raise Refusal("The anchor must be placed locally in the requested session.")
+
+        candidates = [block for block in blocks if block.get("flavor") == FLAVOR
+                      and block.get("window_id") == window and block.get("placement") == "placed"]
+        if len(candidates) > 32:
+            raise Refusal("The anchor window contains more than 32 Rexpad viewers.")
+
+        matches = []
+        seen = set()
+        for block in candidates:
+            block_id = block.get("block_id")
+            if not full_id(block_id, "block") or block_id in seen:
+                raise Refusal("Rex returned an invalid or duplicate viewer ID.")
+            seen.add(block_id)
+            if block.get("host_id") != self.host:
+                raise Refusal("The anchor window contains a remote Rexpad viewer.")
+            info = self.rpc("block", "call", *scope, "-b", block_id, "info")
+            candidate_anchor = info.get("anchor")
+            if ("anchor" in info and not full_id(candidate_anchor, "block")
+                    or not list_key(info.get("list"))
+                    or not canonical_root(info.get("state_home"))
+                    or info.get("status") not in ("invalid", "waiting", "unavailable", "ready", "empty")):
+                raise Refusal("Rex returned an invalid viewer binding.")
+            if all(info.get(key) == value for key, value in self.binding.items()):
+                if info["status"] == "invalid":
+                    raise Refusal("The matching viewer has an invalid writer binding.")
+                matches.append(block_id)
+
+        if len(matches) > 1:
+            raise Refusal("Multiple viewers match this anchor and list.")
+        return window, matches[0] if matches else None
+
+    def create(self, window):
+        created = self.rpc(
+            "block", "new", "-s", self.session, "-w", window, "-b", self.anchor,
+            "--focus=false", "--ratio", "30", "--split", "right", "--json",
+            FLAVOR, json.dumps(self.binding),
+        ).get("block_ids")
+        if not isinstance(created, list) or len(created) != 1 or not full_id(created[0], "block"):
+            raise Refusal("Rex did not confirm a single created viewer ID.")
+        if self.discover() != (window, created[0]):
+            raise Refusal("The created viewer could not be confirmed in the anchor window.")
+        return created[0]
+
+    def close(self, window, block):
+        if self.discover() != (window, block):
+            raise Refusal("The viewer or anchor moved or changed before close.")
+        self.rpc("block", "close", "-s", self.session, "-w", window, block, structured=False)
+        if self.discover() != (window, None):
+            raise Refusal("Rex did not confirm the viewer's absence from the anchor window.")
+
+    def manage(self, action, directory, path):
+        self.host = self.host_id()
+        scope = [self.host, self.session, self.anchor, self.binding["list"]]
+        marker = ".pending-" + hashlib.sha256(json.dumps(scope).encode("utf-8")).hexdigest()
+        pending = False
+        try:
+            try:
+                info = os.stat(marker, dir_fd=directory, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                pending = True
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size != 0):
+                    raise Refusal("The pending creation marker is invalid.")
+
+            window, block = self.discover()
+            if pending:
+                if block is None:
+                    raise Refusal("A previous creation is unresolved.")
+                os.unlink(marker, dir_fd=directory)
+                pending = False
+            if action == "hide":
+                if block is not None:
+                    self.close(window, block)
+                return None
+            if block is not None:
+                return block
+
+            fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600,
+                         dir_fd=directory)
+            pending = True
+            try:
+                os.fchmod(fd, 0o600)
+            finally:
+                os.close(fd)
+            block = self.create(window)
+            os.unlink(marker, dir_fd=directory)
+            return block
+        except (OSError, Refusal, KeyboardInterrupt) as error:
+            if pending or isinstance(error, FileExistsError):
+                detail = str(error) if isinstance(error, Refusal) else "Creation was interrupted or could not be confirmed."
+                raise Refusal(f"{detail} Pending marker at {os.path.join(path, marker)}") from None
+            raise
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("action", choices=("show", "hide"))
+    parser.add_argument("-S", dest="server", required=True, help="local Unix socket as unix:///path")
+    parser.add_argument("-s", dest="session", required=True, help="full session ID")
+    parser.add_argument("-b", dest="anchor", required=True, help="full anchor block ID")
+    parser.add_argument("--list", required=True, help="canonical writer list key")
+    args = parser.parse_args(argv)
+
+    if (not args.server.startswith("unix:///") or len(args.server) <= len("unix:///")
+            or any(ord(char) < 32 for char in args.server)):
+        parser.error("-S requires a unix:/// absolute local socket path")
+    if not full_id(args.session, "session") or not full_id(args.anchor, "block"):
+        parser.error("-s and -b require full session:UUID and block:UUID IDs")
+    if not list_key(args.list):
+        parser.error("--list requires a canonical writer list key")
+
+    try:
+        started = time.monotonic()
+        root = writer_root()
+        path = root + "/rexpad"
+        with locked_directory(path, started + 10) as directory:
+            result = Viewer(args, root, started + 15).manage(args.action, directory, path)
+        if result is not None:
+            print(result)
+        return 0
+    except (OSError, Refusal, KeyboardInterrupt) as error:
+        detail = str(error) if isinstance(error, Refusal) else "Local operation failed or was interrupted."
+        print(f"rexpad-block: {detail}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
