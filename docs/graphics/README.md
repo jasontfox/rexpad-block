@@ -1,0 +1,21 @@
+# Graphics investigation handoff
+
+Start with [the theme](../../GRAPHICS-THEME.md). Follow its dependency order. Each increment should link its design, plan, review findings, runnable checks, observed evidence and remaining gaps here. Record the exact revision or input hashes, environment, commands and expected versus observed results. Keep server captures, protocol replies and app observations separate. Retest a negative finding when the interface or build changes.
+
+## 1 · [Comparable controls](controls.md)
+
+The reference installer on PATH reports preview.4, commit 7d21151e83b8e4add3ca8c690a676058c9d47a90, API 69. The [server changelog](https://www.superlogical.com/rex/changelog?platform=server) listed preview.4 first on 2026-12-25. No newer comparison target identified. The installed writer reports c05f969063fa via Go module metadata.
+
+The coordinating server listed Windows rex-win32 0.1.1-preview.62 and Mac Rex 1.0.2 over Unix and iPhone Rex 1.0.4-preview.2506 over Tailscale. These are inventory observations only. The isolated runs have no app attached. Display scale and client theme are unknown.
+
+### Prior art
+
+- tests/smoke.py supplies private directories, bounded polling and explicit socket selection. Its module instrumentation must be removed for a baseline. tests/viewer.py covers existing interaction behavior.
+- /workspace/research/rex-blocks-api/smoke.sh uses a private socket, and widgets.lua pairs two pixel rows using foreground and background colors. /workspace/source/rex-minions/panel.lua composes styled spans. These are research references, independent of the test dependencies.
+- Upstream view.go uses stdin for terminal input and stdout for graphics. strips.go chunks compressed RGBA uploads. A tap on stdout can preserve transmission evidence when text capture is empty.
+
+### Review log
+
+Goldfish design round 1 on f481d48 found an ambiguous pane count and an underspecified phone example. Assigned two checklist pairs and a separate A/B pattern pair. Matched the example features described in the theme. The original screenshot is unavailable here, so exact wording and visual correspondence remain unverified.
+
+Round 2 requested a named procedure, explicit viewer identities and proof of Kitty traffic, the remaining baseline references and a comparison of layouts. Added the reproduction contract and alternatives. Treat upstream output as an expectation until measured.
