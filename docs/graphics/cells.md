@@ -36,3 +36,5 @@ Allocate pages 1–4 to styles, geometry, symbols and input. Run the simulated w
 Page 1 includes typography and color with 17 labeled Aa09 rows, clipped at the right margin.
 
 For raster pages 5–8 only, use each 2 × 4 tile for one glyph. Average RGB channels with floor rounding for each 2 × 2 half, with truecolor on page 5 and mandatory nearest palette entry on page 8 by squared distance (black, white, red, blue in tie order). For both half-block pages, use ▀ with upper mean as foreground and lower as background. On page 6 map top-left, top-right, bottom-left and bottom-right to the matching white quadrants on black. For each quadrant use a 1 × 2 mean and for braille use each pixel. Set white if the maximum channel is at least 128, black otherwise. Measure mean absolute channel error after expanding each solid region to source pixels, over all 2304 channels per image. This models ideal glyph coverage. Include tile computation and drawing in page timing, excluding input generation and file loading.
+
+Page 7 uses braille. On page 8 independently match each half to #000000, #ffffff, #ff0000 or #0000ff in that order.
