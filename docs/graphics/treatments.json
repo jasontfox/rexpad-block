@@ -1,0 +1,2013 @@
+{
+  "cleanup": true,
+  "modes": {
+    "baseline": {
+      "checks": {
+        "active_change": true,
+        "cycle": true,
+        "escape": true,
+        "follow": true,
+        "recovery": true,
+        "scroll": true,
+        "search": true,
+        "warning": true
+      },
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "timing": {
+        "max_ms": 1026.6843989957124,
+        "median_ms": 999.4576290482655,
+        "over_one_second": 2,
+        "samples_ms": [
+          1026.6843989957124,
+          989.5093879895285,
+          1011.3921269075945,
+          999.4576290482655,
+          989.5126549527049
+        ],
+        "vt_bytes": 196
+      }
+    },
+    "circle": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% ◑ Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% ○ Empty\n0% ○ Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% ◑ Review<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% ○ Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% ○ Pinned<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% ◑ Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% ○ Empty",
+              "0% ○ Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% ◑ Review",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% ○ Empty",
+              "0% ○ Pinned",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "50% ◑ Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% ○ Empty",
+              "0% ○ Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% ◑ Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% ○ Empty",
+              "0% ○ Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% ◑ Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% ○ Empty",
+              "0% ○ Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% ◑ Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% ○ Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% ◑ Review<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% ○ Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% ◑ Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% ○ Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% ◑ Review",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% ○ Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% ◑ Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% ○ Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% ◑ Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% ○ Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% ◑ Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% ○ Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "gap": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n\n0% [-----] Empty\n\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "",
+              "0% [-----] Empty",
+              "",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "",
+              "0% [-----] Empty",
+              "",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 3,
+            "continuations": 86,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "",
+              "0% [-----] Empty",
+              "",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "",
+              "0% [-----] Empty",
+              "",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "",
+              "0% [-----] Empty",
+              "",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n\n0% [-----] Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "indent": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\nx long-0 Read notes\n> Check rendering\n- Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\nx 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\nx long-0 Read notes\n<ESC>[0m<ESC>[1m> Check rendering<ESC>[0m\n- Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\nx 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n- 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \nx 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 171,
+            "lines": [
+              "50% [###--] Review",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "x 1 Café 東京 🚀",
+              "  שלום Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 85,
+            "lines": [
+              "50% [###--] Review",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display",
+              "  with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "x 1 Café 東京 🚀 שלום Café 東京",
+              "  🚀 שלום Café 東京 🚀 שלום Café",
+              "  東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width",
+              "  checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "  東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "  東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\nx short-0 Read notes\n> Check rendering\n- Compare the narrow display with the full width checklist\n0% [-----] Delivery\n- Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\nx short-0 Read notes\n<ESC>[0m<ESC>[1m> Check rendering<ESC>[0m\n- Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n- Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "- Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 3,
+            "lines": [
+              "50% [###--] Review",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "0% [-----] Delivery",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display",
+              "  with the full width checklist",
+              "0% [-----] Delivery",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width",
+              "  checklist",
+              "0% [-----] Delivery",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "- Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "mark": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n >  Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m >  Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read",
+              "    notes",
+              " >  Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n >  Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m >  Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read",
+              "    notes",
+              " >  Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              " >  Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "quiet": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n<ESC>[0m<ESC>[2m[x] long-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\n<ESC>[0m<ESC>[2m[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n<ESC>[0m<ESC>[2m[x] short-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "restrained": {
+      "checks": {
+        "active_change": true,
+        "cycle": true,
+        "escape": true,
+        "follow": true,
+        "recovery": true,
+        "scroll": true,
+        "search": true,
+        "warning": true
+      },
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "Review                                                                       50%\nx long-0 Read notes\n> Check rendering\n- Compare the narrow display with the full width checklist\n\nEmpty                                                                         0%\n\nPinned                                                                        0%\nx 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n- 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\nx 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1mReview                                                                       50%<ESC>[0m\n<ESC>[0m<ESC>[2mx long-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m> Check rendering<ESC>[0m\n- Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1mEmpty                                                                         0%<ESC>[0m\n\n<ESC>[0m<ESC>[1mPinned                                                                        0%<ESC>[0m\n<ESC>[0m<ESC>[2mx 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n- 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2mx 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n...",
+        "widths": {
+          "120": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                                                               50%",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "",
+              "Empty                                                                                                                 0%",
+              "",
+              "Pinned                                                                                                                0%",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 171,
+            "lines": [
+              "Review           50%",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "",
+              "Empty             0%",
+              "",
+              "Pinned            0%",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "32": {
+            "complete": 3,
+            "continuations": 85,
+            "lines": [
+              "Review                       50%",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display",
+              "  with the full width checklist",
+              "",
+              "Empty                         0%",
+              "",
+              "Pinned                        0%",
+              "x 1 Café 東京 🚀 שלום Café 東京",
+              "  🚀 שלום Café 東京 🚀 שלום Café",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 43,
+            "lines": [
+              "Review                                       50%",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width",
+              "  checklist",
+              "",
+              "Empty                                         0%",
+              "",
+              "Pinned                                        0%",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "  東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                       50%",
+              "x long-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "",
+              "Empty                                                                         0%",
+              "",
+              "Pinned                                                                        0%",
+              "x 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "- 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "x 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "Review                                                                       50%\nx short-0 Read notes\n> Check rendering\n- Compare the narrow display with the full width checklist\n\nDelivery                                                                      0%\n- Save evidence",
+        "vt": "<ESC>[0m<ESC>[1mReview                                                                       50%<ESC>[0m\n<ESC>[0m<ESC>[2mx short-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m> Check rendering<ESC>[0m\n- Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1mDelivery                                                                      0%<ESC>[0m\n- Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                                                               50%",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "",
+              "Delivery                                                                                                              0%",
+              "- Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 3,
+            "lines": [
+              "Review           50%",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "",
+              "Delivery          0%",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "Review                       50%",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display",
+              "  with the full width checklist",
+              "",
+              "Delivery                      0%",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "Review                                       50%",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width",
+              "  checklist",
+              "",
+              "Delivery                                      0%",
+              "- Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                       50%",
+              "x short-0 Read notes",
+              "> Check rendering",
+              "- Compare the narrow display with the full width checklist",
+              "",
+              "Delivery                                                                      0%",
+              "- Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "timing": {
+        "max_ms": 1033.026356017217,
+        "median_ms": 1006.0256200376898,
+        "over_one_second": 3,
+        "samples_ms": [
+          1033.026356017217,
+          1006.0256200376898,
+          979.0084970882162,
+          991.3648630026728,
+          1021.9645419856533
+        ],
+        "vt_bytes": 324
+      }
+    },
+    "rich": {
+      "checks": {
+        "active_change": true,
+        "cycle": true,
+        "escape": true,
+        "follow": true,
+        "recovery": true,
+        "scroll": true,
+        "search": true,
+        "warning": true
+      },
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "◑ Review                                                                     50%\n✓ long-0 Read notes\n▶ Check rendering\n○ Compare the narrow display with the full width checklist\n\n○ Empty                                                                       0%\n\n○ Pinned                                                                      0%\n✓ 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n○ 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n✓ 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m◑ Review                                                                     50%<ESC>[0m\n<ESC>[0m<ESC>[2m✓ long-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;255;204;51m<ESC>[48;2;32;64;96m▶ Check rendering<ESC>[0m\n○ Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1m○ Empty                                                                       0%<ESC>[0m\n\n<ESC>[0m<ESC>[1m○ Pinned                                                                      0%<ESC>[0m\n<ESC>[0m<ESC>[2m✓ 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n○ 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n<ESC>[0m<ESC>[2m✓ 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום <ESC>[0m\n...",
+        "widths": {
+          "120": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "◑ Review                                                                                                             50%",
+              "✓ long-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width checklist",
+              "",
+              "○ Empty                                                                                                               0%",
+              "",
+              "○ Pinned                                                                                                              0%",
+              "✓ 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "○ 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "✓ 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 171,
+            "lines": [
+              "◑ Review         50%",
+              "✓ long-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "",
+              "○ Empty           0%",
+              "",
+              "○ Pinned          0%",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "32": {
+            "complete": 3,
+            "continuations": 85,
+            "lines": [
+              "◑ Review                     50%",
+              "✓ long-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display",
+              "  with the full width checklist",
+              "",
+              "○ Empty                       0%",
+              "",
+              "○ Pinned                      0%",
+              "✓ 1 Café 東京 🚀 שלום Café 東京",
+              "  🚀 שלום Café 東京 🚀 שלום Café",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 43,
+            "lines": [
+              "◑ Review                                     50%",
+              "✓ long-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width",
+              "  checklist",
+              "",
+              "○ Empty                                       0%",
+              "",
+              "○ Pinned                                      0%",
+              "✓ 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "  東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 6,
+            "continuations": 0,
+            "lines": [
+              "◑ Review                                                                     50%",
+              "✓ long-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width checklist",
+              "",
+              "○ Empty                                                                       0%",
+              "",
+              "○ Pinned                                                                      0%",
+              "✓ 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "○ 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "✓ 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "◑ Review                                                                     50%\n✓ short-0 Read notes\n▶ Check rendering\n○ Compare the narrow display with the full width checklist\n\n○ Delivery                                                                    0%\n○ Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m◑ Review                                                                     50%<ESC>[0m\n<ESC>[0m<ESC>[2m✓ short-0 Read notes<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;255;204;51m<ESC>[48;2;32;64;96m▶ Check rendering<ESC>[0m\n○ Compare the narrow display with the full width checklist\n\n<ESC>[0m<ESC>[1m○ Delivery                                                                    0%<ESC>[0m\n○ Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "◑ Review                                                                                                             50%",
+              "✓ short-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width checklist",
+              "",
+              "○ Delivery                                                                                                            0%",
+              "○ Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 3,
+            "lines": [
+              "◑ Review         50%",
+              "✓ short-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow",
+              "  display with the",
+              "  full width",
+              "  checklist",
+              "",
+              "○ Delivery        0%",
+              "○ Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "◑ Review                     50%",
+              "✓ short-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display",
+              "  with the full width checklist",
+              "",
+              "○ Delivery                    0%",
+              "○ Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "◑ Review                                     50%",
+              "✓ short-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width",
+              "  checklist",
+              "",
+              "○ Delivery                                    0%",
+              "○ Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "◑ Review                                                                     50%",
+              "✓ short-0 Read notes",
+              "▶ Check rendering",
+              "○ Compare the narrow display with the full width checklist",
+              "",
+              "○ Delivery                                                                    0%",
+              "○ Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "timing": {
+        "max_ms": 1031.0594900511205,
+        "median_ms": 1011.8594239465892,
+        "over_one_second": 3,
+        "samples_ms": [
+          1011.8594239465892,
+          1019.9045150075108,
+          980.2416689926758,
+          1031.0594900511205,
+          977.9184759827331
+        ],
+        "vt_bytes": 370
+      }
+    },
+    "right": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "Review                                                                       50%\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\nEmpty                                                                         0%\nPinned                                                                        0%\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1mReview                                                                       50%<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1mEmpty                                                                         0%<ESC>[0m\n<ESC>[0m<ESC>[1mPinned                                                                        0%<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                                                               50%",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "Empty                                                                                                                 0%",
+              "Pinned                                                                                                                0%",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "Review           50%",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "Empty             0%",
+              "Pinned            0%",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "Review                       50%",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "Empty                         0%",
+              "Pinned                        0%",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "Review                                       50%",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "Empty                                         0%",
+              "Pinned                                        0%",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                       50%",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "Empty                                                                         0%",
+              "Pinned                                                                        0%",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "Review                                                                       50%\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\nDelivery                                                                      0%\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1mReview                                                                       50%<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1mDelivery                                                                      0%<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                                                               50%",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "Delivery                                                                                                              0%",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "Review           50%",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "Delivery          0%",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "Review                       50%",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "Delivery                      0%",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "Review                                       50%",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "Delivery                                      0%",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "Review                                                                       50%",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "Delivery                                                                      0%",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    },
+    "shade": {
+      "long": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] long-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Empty\n0% [-----] Pinned\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום\n...",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] long-0 Read notes\n<ESC>[0m<ESC>[1m<ESC>[38;2;255;204;51m<ESC>[48;2;32;64;96m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Empty<ESC>[0m\n<ESC>[0m<ESC>[1m0% [-----] Pinned<ESC>[0m\n[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 6 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 7 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 8 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 9 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 10 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 11 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 12 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 13 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 14 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 15 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[ ] 16 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n[x] 17 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום \n...",
+        "widths": {
+          "120": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 3,
+            "continuations": 214,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀",
+              "..."
+            ],
+            "wrapped": 44
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 86,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀",
+              "    שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "48": {
+            "complete": 5,
+            "continuations": 43,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café",
+              "    東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 43
+          },
+          "80": {
+            "complete": 8,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] long-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Empty",
+              "0% [-----] Pinned",
+              "[x] 1 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 2 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 3 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[ ] 4 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "[x] 5 Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום Café 東京 🚀 שלום ",
+              "..."
+            ],
+            "wrapped": 0
+          }
+        }
+      },
+      "short": {
+        "grid": {
+          "cell_height_px": 16,
+          "cell_width_px": 8,
+          "columns": 80,
+          "rows": 24
+        },
+        "text": "50% [###--] Review\n[x] short-0 Read notes\n[~] Check rendering\n[ ] Compare the narrow display with the full width checklist\n0% [-----] Delivery\n[ ] Save evidence",
+        "vt": "<ESC>[0m<ESC>[1m50% [###--] Review<ESC>[0m\n[x] short-0 Read notes\n<ESC>[0m<ESC>[1m<ESC>[38;2;255;204;51m<ESC>[48;2;32;64;96m[~] Check rendering<ESC>[0m\n[ ] Compare the narrow display with the full width checklist\n<ESC>[0m<ESC>[1m0% [-----] Delivery<ESC>[0m\n[ ] Save evidence",
+        "widths": {
+          "120": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          },
+          "20": {
+            "complete": 4,
+            "continuations": 4,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read",
+              "    notes",
+              "[~] Check rendering",
+              "[ ] Compare the",
+              "    narrow display",
+              "    with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 2
+          },
+          "32": {
+            "complete": 4,
+            "continuations": 2,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display",
+              "    with the full width",
+              "    checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "48": {
+            "complete": 4,
+            "continuations": 1,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full",
+              "    width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 1
+          },
+          "80": {
+            "complete": 4,
+            "continuations": 0,
+            "lines": [
+              "50% [###--] Review",
+              "[x] short-0 Read notes",
+              "[~] Check rendering",
+              "[ ] Compare the narrow display with the full width checklist",
+              "0% [-----] Delivery",
+              "[ ] Save evidence"
+            ],
+            "wrapped": 0
+          }
+        }
+      }
+    }
+  }
+}
