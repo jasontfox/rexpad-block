@@ -132,3 +132,7 @@ The smallest missing capability observed here is a Lua-accessible handoff from a
 ## 3 · Cell grid
 
 See the [gallery, timings and style verdicts](cells-results.md) and [machine-readable samples](cells.json). The captured server grid was 80 × 24. Other widths used instrumented drawing frames. Client appearance remains open.
+
+## 4 · Image routes
+
+[Route verdicts and retest procedure](image-results.md) link the terminal and viewer reports. Kitty acknowledgments were positive on terminals. Lua frame printing produced command text. The built-in file viewer required its own pane and an explicit reload to update the size header within the test window.
