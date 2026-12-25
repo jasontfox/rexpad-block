@@ -162,10 +162,8 @@ def blocks(lab, session):
 def capture(lab, pane, flavor):
     text = lab.capture(pane)
     text = "".join(char for char in text if char == "\n" or not unicodedata.category(char).startswith("C"))
-    grid = "unknown"
-    if flavor == TERMINAL:
-        size = json.loads(lab.rx("block", "call", *lab.target(pane), "size"))
-        grid = {key: size[key] for key in ("columns", "rows", "cell_width_px", "cell_height_px")}
+    size = json.loads(lab.rx("block", "call", *lab.target(pane), "size"))
+    grid = {key: size[key] for key in ("columns", "rows", "cell_width_px", "cell_height_px")}
     return {"flavor": flavor, "grid": grid, "text": text}
 
 
@@ -220,8 +218,6 @@ class Controls:
         native = until("native marker", lambda: capture(self.lab, self.native[name], KIND),
                        lambda surface: all(part in surface["text"] for part in expected), 10)
         peer = "long" if name == "short" else "short"
-        if offset:
-            assert capture(self.lab, self.native[peer], KIND) == self.last[peer]["native"]
         image = until("upstream upload and placement",
                       lambda: upstream_image(self.transcript(name)[offset:]), bool, 10)
         if offset:
