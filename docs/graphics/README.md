@@ -136,3 +136,7 @@ See the [gallery, timings and style verdicts](cells-results.md) and [machine-rea
 ## 4 · Image routes
 
 [Route verdicts and retest procedure](image-results.md) link the terminal and viewer reports. Kitty acknowledgments were positive on terminals. Lua frame printing produced command text. The built-in file viewer required its own pane and an explicit reload to update the size header within the test window.
+
+## 5 · Checklist comparison
+
+The [gallery and interaction results](gallery.md) pair simulated phone-width layouts with real server captures. [All ten modes](treatments.json) include both synthetic feeds. The richer layout needs client contrast and glyph checks. No desktop or iOS approval is implied.
