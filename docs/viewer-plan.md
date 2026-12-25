@@ -28,3 +28,5 @@ Each owner must compile their files and report success before the shared integra
 - Change a comment in the private module, reload and check info. Gracefully stop the server, write an offline task, restart against the same state, verify original session/anchor/viewer IDs, binding, newest text and empty search. Verify show reuses it. Inspect logs for callback failures. Owners fix failures and rerun both suites before merge.
 
 Phase A ends with compiled independent sources and verified interfaces. Phase B integrates all files together and requires both test suites to pass. Phase C reruns those suites against the committed tree, confirms no unintended diff and records results on the PR before merge.
+
+LuaJIT is a syntax check only. The runtime is the Rex API 69 Lua helper, where the input probe verified string.lower("İ") returns "i". After automated checks, increment 6 requires actual app captures from the isolated Mac test window showing legible rows and highlights at narrow and wide sizes, both themes, and correct state after updates, scrolling and reconnect. Record versions and results. Hold publication if any check is missing.
