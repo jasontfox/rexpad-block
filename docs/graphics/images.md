@@ -21,3 +21,5 @@ Limit each run to one private server, fixed trials and bounded waits. Use explic
 ## Alternatives considered
 
 A terminal-only experiment cannot answer whether Lua can place an image. A standalone PNG verifies rendering cost but bypasses both placement and refresh. A patched helper would answer a different compatibility question and impose an installation change. Combine protocol, server and later client evidence with the unmodified binaries.
+
+For the file viewer observe the actual block identity, focus, refresh and stale state. Check the inventory for an embeddable surface, document any separate pane requirement and measure generation cost on updates and dimension changes. Give the terminal reference and cell raster the same 16 × 6 footprint. Compare the glyph and hybrid indicator at phone width with identical surrounding text. Treat any unavailable client fidelity check as an explicit gap. Test chunking, layering, scroll and placement IDs wherever the transport is reachable.
