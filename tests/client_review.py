@@ -14,7 +14,7 @@ import sys
 from tempfile import NamedTemporaryFile
 import time
 
-from smoke import KIND, SOURCE, until
+from smoke import KIND, SOURCE, Lab, until
 from viewer import keypress
 
 
@@ -525,6 +525,7 @@ def collect(lab):
 
 class Live:
     live = True
+    target = staticmethod(Lab.target)
     socket = "unix:///run/rex/server.sock"
 
     def __init__(self, root):

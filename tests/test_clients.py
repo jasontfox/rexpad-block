@@ -205,6 +205,22 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(set(lab.folder.iterdir()), writer_entries)
             self.assertNotIn("local.graphicsreview.", lab.rx("block", "types"))
 
+    def test_live_adapter_reference_keys_on_private_socket(self):
+        from client_review import Live
+
+        with production_lab() as lab:
+            lab.write(snapshot("Original", ("Original notes", "Other notes")))
+            pane = lab.pane()
+            has(lab, pane, "Original notes")
+            # Bypass the constructor's shared-server context lookup.
+            adapter = object.__new__(Live)
+            adapter.socket = lab.rex[2]
+            keypress(adapter, pane, "ctrl+f", "n", "o", "t", "e", "s", "enter")
+            has(lab, pane, "1/2 notes")
+            keypress(adapter, pane, "n")
+            has(lab, pane, "2/2 notes", absent=("1/2 notes",))
+            self.assertEqual(highlighted(lab, pane), "notes")
+
     def test_failed_registration_rolls_back_and_keeps_config_edit(self):
         from client_review import ReviewError, reference, setup
 
