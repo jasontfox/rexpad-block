@@ -44,3 +44,26 @@ At 4195364 run `python3 tests/rich_perf.py > /tmp/rich-perf.json` in a Git check
 Each pane requested zero idle redraws and 30 active redraws. No extra helpers survived closing and no series grew at every close. Sampled launches include temporary anchors and can miss short processes. Summed RSS can count shared pages twice. These short observations cannot establish long-term stability. VT output grew from 202–203 bytes to 416–417 bytes. These are CLI capture sizes, not app transport measurements.
 
 The first overlapping trial completed Current with one pane, then a three-second status call timed out after idle with eight. Rex stopped a Lua timer after over a second in the unchanged feed read at rexpad_feed.lua line 157. No valid sample series survived the aborted run. The runner now records per-condition failures. The complete retry overlapped part of the first cadence trial. Host load and poll phase can affect timings, so the lower eight-pane readings do not establish a speedup. Private servers and temporary directories were removed.
+
+## Isolated observation timing
+
+**The one-second gate remains open.** At e5e0a97 run `python3 tests/rich_cadence.py > /tmp/rich-cadence.json`. The [isolated series](rich-cadence.json) used 30 writes per row, one warmed pane and a fresh private server for each viewer. Values are milliseconds. The VT follow-up occurs outside the timed plain capture.
+
+| Viewer | Capture pattern | Median | p95 | Maximum | At least 1000 ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Current | Plain alone | 1000.2 | 1032.5 | 1048.8 | 15 |
+| Rich | Plain alone | 999.4 | 1023.0 | 1028.1 | 14 |
+| Current | Plain then VT | 987.9 | 1017.4 | 1024.3 | 9 |
+| Rich | Plain then VT | 985.9 | 1011.4 | 1020.7 | 6 |
+| Current | Plain alongside status | 498.2 | 541.4 | 552.6 | 0 |
+| Rich | Plain alongside status | 498.7 | 546.9 | 547.1 | 0 |
+
+Each condition recorded 30 changes, 30 redraws, zero idle redraws and no five-second misses. Median write spacing followed the observation pattern, around 1000 ms with sequential capture and 498 ms with concurrent polling. Both viewers missed the threshold under sequential observation. This isolates a dependence on polling behavior but does not identify the cause or measure app latency. Keep the gate open until the discrepancy is resolved. Current's warmed idle RSS rose in three successive samples and fell from 47.5 to 33.5 MB after close. Rich ended at 41.1 MB after close. No additional helper remained.
+
+The first overlapping Current run stopped on a logged timer overrun in the feed read during shutdown checks. Its buffered measurements were lost. A second run was interrupted during warm testing to separate measurement workloads. Both temporary roots were removed. The final run waited for the other benchmark to finish, retained failures in the harness and completed with clean logs and cleanup. No polling interval or acceptance threshold changed.
+
+## Client rehearsal
+
+The [runbook](rich-clients.md) at f4e8c61 covers the remaining app review. A temporary private adaptation of c5327bb tests/client_review.py loaded production Current and Rich variants on API 69. The first overlapping run timed out after three seconds during capture. A second reached an incorrect expectation for Current's percentage position. The corrected isolated rehearsal used the original leading percentage for Current and checked the trailing percentage for Rich. Text, VT and HTML passed on both full and split panes. Sequential server convergence was 420 ms for the short fixture, 300 ms for the ladder, 280 ms for initial transition data, 225 ms for the active change, 328 ms for the warning and 341 ms for restoration. Original config bytes, registration, files, pane identity and reference search and cycling were verified after cleanup. Temporary server and state were removed.
+
+No shared plugin was registered or reloaded. Direct desktop and iPhone checks, app timing and live cleanup remain pending an agreed session and authorization. Keep the previous installation in use. No merge, release or distribution until validation passes.
