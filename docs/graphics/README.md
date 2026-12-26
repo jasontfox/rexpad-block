@@ -1,5 +1,7 @@
 # Graphics investigation handoff
 
+See [Rich checklist verification](rich-results.md) for the combined production viewer and its remaining client checks.
+
 Start with [the theme](../../GRAPHICS-THEME.md). Follow its dependency order. Each increment should link its design, plan, review findings, runnable checks, observed evidence and remaining gaps here. Record the exact revision or input hashes, environment, commands and expected versus observed results. Keep server captures, protocol replies and app observations separate. Retest a negative finding when the interface or build changes.
 
 ## 1 · [Comparable controls](controls.md)

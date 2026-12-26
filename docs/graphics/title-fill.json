@@ -1,0 +1,165 @@
+{
+  "fill_background": "#234341",
+  "title_foreground": "#F1F4F7",
+  "widths": {
+    "32": {
+      "text": "Planning                      0%\nPlanning                     25%\nPlanning                     50%\nPlanning                     75%\nPlanning                     94%\nPlanning                    100%",
+      "vt": "<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247mPlanning                      0%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m                     25%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning        <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m             50%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m     75%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                     9<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m4%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                    100%<ESC>[0m",
+      "rows": [
+        {
+          "percent": 0,
+          "background_runs": [
+            {
+              "color": null,
+              "cells": 32
+            }
+          ]
+        },
+        {
+          "percent": 25,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 8
+            },
+            {
+              "color": null,
+              "cells": 24
+            }
+          ]
+        },
+        {
+          "percent": 50,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 16
+            },
+            {
+              "color": null,
+              "cells": 16
+            }
+          ]
+        },
+        {
+          "percent": 75,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 24
+            },
+            {
+              "color": null,
+              "cells": 8
+            }
+          ]
+        },
+        {
+          "percent": 94,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 30
+            },
+            {
+              "color": null,
+              "cells": 2
+            }
+          ]
+        },
+        {
+          "percent": 100,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 32
+            }
+          ]
+        }
+      ]
+    },
+    "34": {
+      "text": "Planning                        0%\nPlanning                       25%\nPlanning                       50%\nPlanning                       75%\nPlanning                       94%\nPlanning                      100%",
+      "vt": "<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247mPlanning                        0%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m                      25%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning         <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m              50%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                  <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m     75%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                       9<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m4%<ESC>[0m\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;35;67;65mPlanning                      100%<ESC>[0m",
+      "rows": [
+        {
+          "percent": 0,
+          "background_runs": [
+            {
+              "color": null,
+              "cells": 34
+            }
+          ]
+        },
+        {
+          "percent": 25,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 9
+            },
+            {
+              "color": null,
+              "cells": 25
+            }
+          ]
+        },
+        {
+          "percent": 50,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 17
+            },
+            {
+              "color": null,
+              "cells": 17
+            }
+          ]
+        },
+        {
+          "percent": 75,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 26
+            },
+            {
+              "color": null,
+              "cells": 8
+            }
+          ]
+        },
+        {
+          "percent": 94,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 32
+            },
+            {
+              "color": null,
+              "cells": 2
+            }
+          ]
+        },
+        {
+          "percent": 100,
+          "background_runs": [
+            {
+              "color": "#234341",
+              "cells": 34
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "plain_text_matches_vt": true,
+    "title_is_bold_rgb": true,
+    "percentage_is_right_aligned": true,
+    "background_matches_rounded_fill_and_default_remainder": true,
+    "private_server_and_directory_removed": true
+  }
+}

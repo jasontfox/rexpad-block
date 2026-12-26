@@ -1,23 +1,29 @@
 local view = {}
 
-local markers = { pending = "[ ] ", active = "[~] ", done = "[x] " }
+local markers = { pending = "○ ", active = "▶ ", done = "✓ " }
+local character = "[%z\1-\127\194-\244][\128-\191]*"
 local messages = {
     invalid = "Invalid binding",
     waiting = "Waiting for list",
     empty = "Empty list",
     unavailable = "Unavailable",
 }
-local bold = rex.tui.style { bold = true }
-local highlight = {
-    rex.tui.style { underline = true },
-    rex.tui.style { underline = true, bold = true },
-    rex.tui.style { underline = true, reverse = true },
-    rex.tui.style { underline = true, reverse = true, bold = true },
+local function style_pair(options)
+    local normal = rex.tui.style(options)
+    options.underline = true
+    return { normal = normal, underline = rex.tui.style(options) }
+end
+
+local plain = style_pair {}
+local bold = style_pair { bold = true }
+local filled = style_pair { bold = true, fg = "#f1f4f7", bg = "#234341" }
+local task_styles = {
+    pending = plain,
+    active = style_pair { bold = true, fg = "#ffcc33", bg = "#204060" },
+    done = style_pair { dim = true },
 }
-local selected = {
-    rex.tui.style { reverse = true },
-    rex.tui.style { reverse = true, bold = true },
-}
+local selected = style_pair { reverse = true }
+local selected_bold = style_pair { reverse = true, bold = true }
 
 function view.fraction(group)
     if group.progress ~= nil then
@@ -52,25 +58,33 @@ function view.layout(groups, width)
         return lines
     end
 
-    local task_width = math.max(1, width - 4)
+    local indent = "  "
+    local task_width = math.max(1, width - #indent)
     for index, group in ipairs(groups) do
-        local progress = view.fraction(group)
-        local heading = rounded(progress, 100) .. "%"
-        if width >= 20 then
-            local filled = rounded(progress, 5)
-            heading = heading .. " [" .. string.rep("#", filled)
-                .. string.rep("-", 5 - filled) .. "]"
+        if index > 1 then
+            lines[#lines + 1] = { text = "", kind = "gap" }
         end
-        local heading_prefix = heading .. " "
-        local heading_text = rex.text.truncate(heading_prefix .. group.title, width)
+
+        local group_index = group.source_index or index
+        local progress = view.fraction(group)
+        local percent = rounded(progress, 100) .. "%"
+        local title = ""
+        local padding = ""
+        if #percent <= width then
+            title = rex.text.truncate(group.title, math.max(0, width - #percent - 1))
+            padding = string.rep(" ", width - #percent - rex.text.width(title))
+        else
+            percent = percent:sub(1, width)
+        end
         lines[#lines + 1] = {
-            text = heading_text,
+            text = title .. padding .. percent,
             kind = "heading",
             bold = true,
-            group = group.source_index or index,
-            prefix_bytes = #heading_prefix,
+            group = group_index,
+            fill = rounded(progress, width),
+            prefix_bytes = 0,
             first_byte = 1,
-            last_byte = #heading_text - #heading_prefix,
+            last_byte = #title,
             match = group.match,
         }
 
@@ -85,14 +99,15 @@ function view.layout(groups, width)
                     kind = "task",
                     id = item.id,
                     bold = item.status == "active",
-                    group = group.source_index or index,
+                    group = group_index,
+                    style = task_styles[item.status],
                     prefix_bytes = #prefix,
                     first_byte = first_byte,
-                    last_byte = first_byte and first_byte + #text - #prefix - 1,
+                    last_byte = first_byte and first_byte + math.max(0, #text - #prefix) - 1,
                     match = item.match,
                 }
                 offset = last_byte and last_byte + 1 or offset
-                prefix = "    "
+                prefix = indent
             end
         end
     end
@@ -111,33 +126,77 @@ end
 
 local function draw_line(frame, row, line, current)
     local text = rex.text.truncate(line.text, frame.width)
-    local weight = line.bold and 2 or 1
-    local active = line.match and line.match == current
-    local style = active and selected[weight] or (line.bold and bold)
-    frame:print(1, row, style and style(text) or text)
-    if not line.match or not line.first_byte then
+    if text == "" then
         return
     end
-    local hits = line.match.hits
-    local offset = line.prefix_bytes - line.first_byte + 1
-    local last = #text - offset
-    local underline = highlight[weight + (active and 2 or 0)]
-    local first = line.first_byte
-    while first <= last do
-        if hits[first] then
-            local stop = first + 1
-            while stop <= last and hits[stop] do
-                stop = stop + 1
-            end
-            local col = 1 + rex.text.width(text:sub(1, first + offset - 1))
-            if col <= frame.width then
-                frame:print(col, row, underline(text:sub(first + offset, stop + offset - 1)))
-            end
-            first = stop
-        else
-            first = first + 1
-        end
+
+    local is_selected = line.match and line.match == current
+    local base = line.style or bold
+    if is_selected then
+        base = line.bold and selected_bold or selected
     end
+    local fill = not is_selected and line.fill or 0
+    local hits = line.first_byte and line.match and line.match.hits
+    local offset = hits and line.first_byte - 1 - line.prefix_bytes
+    if not hits and (fill == 0 or fill >= frame.width) then
+        local style = fill == 0 and base or filled
+        frame:print(1, row, style.normal(text))
+        return
+    end
+
+    local column, run_column, run_byte = 1, 1, 1
+    local run_style
+    local cluster_byte, cluster_width, cluster = 1, 0, ""
+
+    local function finish_cluster(stop)
+        local style = column <= fill and filled or base
+        local underline = false
+        if hits then
+            local first = math.max(line.first_byte, cluster_byte + offset)
+            local last = math.min(line.last_byte, stop - 1 + offset)
+            for source_byte = first, last do
+                if hits[source_byte] then
+                    underline = true
+                    break
+                end
+            end
+        end
+        local cluster_style = underline and style.underline or style.normal
+        if run_style ~= cluster_style then
+            if run_style then
+                frame:print(run_column, row, run_style(text:sub(run_byte, cluster_byte - 1)))
+            end
+            run_style, run_column, run_byte = cluster_style, column, cluster_byte
+        end
+        column = column + cluster_width
+    end
+
+    local byte = 1
+    for glyph in text:gmatch(character) do
+        local glyph_width = #glyph == 1 and 1 or rex.text.width(glyph)
+        if cluster == "" and glyph_width == 0 then
+            -- Rex drops leading zero-width marks because they have no base.
+            cluster_byte, run_byte = byte + #glyph, byte + #glyph
+        else
+            local candidate = cluster .. glyph
+            -- Truncation uses Rex's glyph boundaries, including joined emoji and combining marks.
+            local separate = cluster_width > 0 and (#cluster == 1 and #glyph == 1
+                or rex.text.truncate(candidate, cluster_width) == cluster)
+            if separate then
+                finish_cluster(byte)
+                cluster_byte, cluster, cluster_width = byte, glyph, glyph_width
+            else
+                cluster = candidate
+                cluster_width = byte == cluster_byte and glyph_width or rex.text.width(cluster)
+            end
+        end
+        byte = byte + #glyph
+    end
+    if cluster == "" then
+        return
+    end
+    finish_cluster(byte)
+    frame:print(run_column, row, run_style(text:sub(run_byte)))
 end
 
 function view.draw(frame, lines, status, first, footer, current)

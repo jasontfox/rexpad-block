@@ -19,8 +19,8 @@ CLOSE_MARKER = "SMOKE_CLOSE_REFRESH"
 INSTRUMENT = """
 local view = require("rexpad_view")
 local groups = {{title = "Work", progress = 0.25, items = {}}}
-assert(view.layout(groups, 20)[1].text == "25% [#----] Work")
-assert(view.layout(groups, 19)[1].text == "25% Work")
+assert(view.layout(groups, 20)[1].text == "Work" .. string.rep(" ", 13) .. "25%")
+assert(view.layout(groups, 19)[1].text == "Work" .. string.rep(" ", 12) .. "25%")
 assert(view.layout(groups, 1)[1].text == "2")
 for _, size in ipairs({{1, 1}, {0, 1}, {1, 0}}) do
     local frame = {width = size[1], height = size[2], count = 0}
@@ -172,14 +172,14 @@ class Lab:
     def capture(self, pane):
         return self.rx("block", "capture", *self.target(pane), "--trim")
 
-    def expect(self, pane, status, *, first=None, parts=(), absent=(), rows=None, heading=None, seconds=5):
+    def expect(self, pane, status, *, first=None, parts=(), absent=(), rows=None, percent=None, seconds=5):
         def matches(sample):
             info, screen = sample
             lines = screen.splitlines()
             positions = [screen.find(part) for part in parts]
             return (info["status"] == status
                     and (first is None or (lines and lines[0] == first))
-                    and (heading is None or (lines and lines[0].startswith(heading)))
+                    and (percent is None or (lines and lines[0].endswith(f" {percent}%")))
                     and (rows is None or tuple(lines[1:]) == rows)
                     and all(pos >= 0 for pos in positions)
                     and positions == sorted(positions)
@@ -252,16 +252,18 @@ def cli_transitions(lab, pane):
         (("progress", "Work", "0"), None, 0, ("[x] A",)),
     )
     flags = {"pending": "[ ]", "active": "[~]", "done": "[x]"}
+    markers = {"[ ]": "○", "[~]": "▶", "[x]": "✓"}
     for command, stdin, percent, expected in changes:
         lab.pad(*command, stdin=stdin)
         saved = json.loads(lab.pad("get", "--json"))
         assert len(saved["groups"]) == 1, saved
         items = saved["groups"][0]["items"]
         assert tuple(f'{flags[item["status"]]} {item["text"]}' for item in items) == expected
-        lab.expect(pane, "ready", parts=("Work", *expected),
-                               absent=("Unavailable",), rows=expected, heading=f"{percent}% ")
+        rows = tuple(f"{markers[row[:3]]}{row[3:]}" for row in expected)
+        lab.expect(pane, "ready", parts=("Work", *rows),
+                   absent=("Unavailable",), rows=rows, percent=percent)
     lab.pad("clear")
-    lab.expect(pane, "empty", first="Empty list", absent=("[x] A",))
+    lab.expect(pane, "empty", first="Empty list", absent=("✓ A",))
 
 
 def format_and_recovery(lab, alpha):
@@ -271,13 +273,13 @@ def format_and_recovery(lab, alpha):
         lab.write(value)
         lab.expect(alpha, "empty", first="Empty list")
     lab.write({"next_id": 1, "groups": [{"title": "Null Items", "items": None}]})
-    lab.expect(alpha, "ready", parts=("0%", "Null Items"))
+    lab.expect(alpha, "ready", parts=("Null Items",), percent=0)
 
     lab.write(snapshot("Wide 🐈", ("雪 αβ " + "wrap " * 24, *("overflow" for _ in range(50)))))
-    _, screen = lab.expect(alpha, "ready", parts=("Wide 🐈", "[ ] 雪 αβ", "\n    wrap", "..."))
+    _, screen = lab.expect(alpha, "ready", parts=("Wide 🐈", "○ 雪 αβ", "\n  wrap", "..."))
     assert screen.splitlines()[-1] == "...", screen
     lab.write(snapshot("Title\n\x00\x1b\x7f\x85End", ("Task\n\x00\x1b\x7f\x85End",)))
-    lab.expect(alpha, "ready", parts=("Title     End", "[ ] Task     End"))
+    lab.expect(alpha, "ready", parts=("Title     End", "○ Task     End"))
 
     byte_cap = 1_048_576
     encoded = json.dumps(snapshot("Padded")).encode()
@@ -298,7 +300,7 @@ def format_and_recovery(lab, alpha):
 
     lab.pad("set", stdin="# Work\n- [ ] A\n")
     exact = file.read_bytes()
-    lab.expect(alpha, "ready", parts=("Work", "[ ] A"))
+    lab.expect(alpha, "ready", parts=("Work", "○ A"))
     duplicate = snapshot(texts=("A", "B"))
     duplicate["groups"][0]["items"][1]["id"] = 1
     invalid_status = snapshot()
@@ -314,9 +316,9 @@ def format_and_recovery(lab, alpha):
     ]
 
     def recover():
-        lab.expect(alpha, "unavailable", first="Unavailable", parts=("Work", "[ ] A"))
+        lab.expect(alpha, "unavailable", first="Unavailable", parts=("Work", "○ A"))
         lab.write(exact)
-        lab.expect(alpha, "ready", parts=("Work", "[ ] A"), absent=("Unavailable",))
+        lab.expect(alpha, "ready", parts=("Work", "○ A"), absent=("Unavailable",))
 
     for value in bad_values:
         lab.write(value)
@@ -331,16 +333,16 @@ def lifecycle(lab, alpha):
     second = lab.pane()
     lab.pad("set", stdin="# Work\n- [ ] Separate\n", key="beta")
     beta = lab.pane("beta")
-    lab.expect(beta, "ready", parts=("[ ] Separate",))
+    lab.expect(beta, "ready", parts=("○ Separate",))
     lab.pad("add", "Sequential one")
     lab.pad("add", "Sequential two")
     for pane in (alpha, second):
-        lab.expect(pane, "ready", parts=("[ ] A", "[ ] Sequential one", "[ ] Sequential two"))
+        lab.expect(pane, "ready", parts=("○ A", "○ Sequential one", "○ Sequential two"))
     for i in range(40):
         lab.write(snapshot(texts=(f"Rapid marker {i}",)))
     for pane in (alpha, second):
-        lab.expect(pane, "ready", parts=("[ ] Rapid marker 39",))
-    lab.expect(beta, "ready", parts=("[ ] Separate",), absent=("Rapid marker",))
+        lab.expect(pane, "ready", parts=("○ Rapid marker 39",))
+    lab.expect(beta, "ready", parts=("○ Separate",), absent=("Rapid marker",))
     idle(lab, alpha, second, beta)
 
     lab.close(second)
@@ -349,10 +351,10 @@ def lifecycle(lab, alpha):
     lab.write(snapshot(texts=("Timed update",)))
     try:
         until("active capture latency", lambda: lab.capture(alpha),
-              lambda screen: "[ ] Timed update" in screen,
+              lambda screen: "○ Timed update" in screen,
               1 - (time.monotonic() - start))
     except AssertionError as error:
-        observed = lab.expect(alpha, "ready", parts=("[ ] Timed update",))
+        observed = lab.expect(alpha, "ready", parts=("○ Timed update",))
         raise AssertionError(f"Timing check failed, eventual capture was {observed!r}") from error
     print(f"Active capture latency {(time.monotonic() - start) * 1000:.0f} ms", flush=True)
 
@@ -366,7 +368,7 @@ def lifecycle(lab, alpha):
         assert fresh["list"] == "alpha" and fresh["state_home"] == str(lab.writer), fresh
         assert fresh["changes"] == 1, fresh
         lab.rx("block", "send-key", *lab.target(alpha), "r")
-        lab.expect(alpha, "ready", parts=("[ ] Timed update",))
+        lab.expect(alpha, "ready", parts=("○ Timed update",))
         idle(lab, alpha)
 
     for i in range(2):
@@ -379,7 +381,7 @@ def lifecycle(lab, alpha):
         assert lab.count(MARKER) == markers, "refresh continued after closing all viewers"
         lab.pad("set", stdin=f"# Work\n- [ ] Written while closed {i}\n")
         alpha = lab.open_pane(*alpha[:2])
-        info, _ = lab.expect(alpha, "ready", parts=(f"[ ] Written while closed {i}",))
+        info, _ = lab.expect(alpha, "ready", parts=(f"○ Written while closed {i}",))
         assert info["list"] == "alpha" and info["changes"] == 1, info
         idle(lab, alpha)
 
