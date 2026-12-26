@@ -87,3 +87,16 @@ The user did not check light and dark appearance, larger text or copying. Select
 Cleanup at 2:44 PM EST removed the disposable session, registration, temporary module and synthetic list. Reference search and cycling passed after removal. An independent verification initially compared a three-field file record with a two-field expectation. Comparing the intended fields confirmed the original bytes and mode 0644. The previous Leaf executable warning was unchanged. The original viewer remained available and all tracked panes, including the reopened Todo pane, retained their identities.
 
 After 30 seconds the configuration, registration and pane checks passed again. The private recovery directory and temporary captures were removed.
+
+## Reconnect review on December 26, 2026
+
+**Passed on iPhone and desktop.** Using cd6ae30 on the same Rex API 69 server, the reviewer closed one client at a time while the other remained connected. For each trial the server reported the original client disconnected before and after the synthetic write. The Rich pane kept its original block ID and a new connection took ownership. The reviewer confirmed the first visible active task and tested scrolling and follow.
+
+| Client | Offline write observed (EST) | First active task reported on return | Follow |
+| --- | --- | --- | --- |
+| iPhone Rex 1.0.4-preview.2506 | 3:01:54 PM | FINAL ACTIVE appeared immediately | Passed |
+| macOS Rex 1.0.2 | 3:03:22 PM | Check rendering appeared immediately | Passed |
+
+The observation of immediate display is qualitative. Both writes were verified in all four synthetic viewers while the target client was offline. One capture during desktop interaction stopped because a separate shell appeared in the review window. No action was taken on that shell. After it was gone, identity checks and capture passed again. The review session, plugin and synthetic data were removed at 3:04 PM EST. Config bytes, permissions, diagnostics, reference viewer search and cycling, and original pane identities were verified.
+
+The user waived further testing of appearance variants, larger text, selection and copy, accessibility and measured app timing. These remain untested. The previously measured capture-only p95 exceeded one second for both versions and remains recorded separately.
