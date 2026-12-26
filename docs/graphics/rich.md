@@ -26,7 +26,7 @@ Zero columns draw nothing. Reserve the full percentage first. If it fits, take t
 
 ## Alternatives
 
-The earlier bar uses nine extra columns at width 20. Restrained ASCII markers reduce font risk but lose the approved active cue. Keep them as a fallback to evaluate if client tests fail. The approved blank line separates the next heading from wrapped labels. At 32 columns the short fixture saves one continuation and spends it on separation. In the long fixture two gaps reduce complete tasks from four to three (gallery.md). Accept this density cost for group recognition and verify scrolling and follow on the phone.
+The earlier bar uses nine extra columns at width 20. Restrained ASCII markers reduce font risk but lose the approved active cue. Keep them as a fallback to evaluate if client tests fail. The approved blank line separates the next heading from wrapped labels. At 32 columns the short fixture saves one continuation and spends it on separation. In the long fixture two gaps reduce complete tasks from four to three (gallery.md). A rule in the heading would recover those rows but compete with the progress fill and reduce room for labels. Accept this density cost for group recognition and verify scrolling and follow on the phone.
 
 ## Risks and mitigations
 
