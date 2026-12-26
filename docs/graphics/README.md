@@ -140,3 +140,7 @@ See the [gallery, timings and style verdicts](cells-results.md) and [machine-rea
 ## 5 · Checklist comparison
 
 The [gallery and interaction results](gallery.md) pair simulated phone-width layouts with real server captures. [All ten modes](treatments.json) include both synthetic feeds. The richer layout needs client contrast and glyph checks. No desktop or iOS approval is implied.
+
+## 6 · Client checks in progress
+
+Start with the [trial register, findings and run status](client-results.md). Use the [client steps](client-checks.md) for desktop and iPhone evidence. Keep unobserved client behavior open.
