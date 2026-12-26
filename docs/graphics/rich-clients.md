@@ -1,6 +1,6 @@
 # Combined Rich desktop and iPhone review
 
-**Pending.** Confirm the participating desktop and iPhone, agree a review time in US Eastern time with EST or EDT, and obtain authorization for temporary registration and shared config reloads for this run. App observations and shared cleanup verification are open. See the [validation gates](rich-validation.md) and [interaction contract](rich-interaction.md).
+**Partially verified on December 26, 2026.** The user confirmed readability, interaction and live transitions on desktop and iPhone. Temporary registration was removed. See [live results and remaining checks](rich-results.md#live-review-on-december-26-2026). For a future run, schedule both devices and obtain authorization for that run.
 
 ## Targets and setup
 
@@ -39,8 +39,8 @@ Use one row per device, viewer, scenario and setting combination. Record wall-cl
 
 | Device, OS and Rex build | Transport | Viewer, viewport and orientation | Appearance and text size | Scenario, write ID and expected result | Actual result and first usable frame | Timing reference, frame rate and latency | Capture reference | Pass, fail or unknown with reason |
 |---|---|---|---|---|---|---|---|---|
-| Desktop, pending | Unknown | Current and Rich, pending | Pending | All client checks | Pending | Unknown | Pending | Unknown pending direct desktop review |
-| iPhone, pending | Unknown | Current and Rich, pending | Pending | All client checks | Pending | Unknown | Pending | Unknown pending direct iPhone review |
+| macOS Rex 1.0.2 | Unix | Rich and Split | Settings unrecorded | Readability, interaction, update and recovery | User confirmed | Unknown | Live results | Passed observed checks only |
+| iPhone Rex 1.0.4-preview.2506 | Tailscale | Rich and Split, rotation | Settings unrecorded | Readability, touch, keyboard, update and recovery | User confirmed | Unknown | Live results | Passed observed checks only |
 
 ## Cleanup and verification
 

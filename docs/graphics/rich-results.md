@@ -30,7 +30,7 @@ Rex reserves resize for screen blocks. The temporary harness switched to set_geo
 
 ## Private performance controls
 
-The [validation design](rich-validation.md) passed review at 21973a2. The [plan](rich-validation-plan.md) assigned the shared helper before its dependent run, verified at 259bb4f. The [client checklist](rich-clients.md) remains pending on real apps.
+The [validation design](rich-validation.md) passed review at 21973a2. The [plan](rich-validation-plan.md) assigned the shared helper before its dependent run, verified at 259bb4f. The [client checklist](rich-clients.md) records the later live review.
 
 At 4195364 run `python3 tests/rich_perf.py > /tmp/rich-perf.json` in a Git checkout with f5336e4 available. The [recorded observations](rich-perf.json) use the original and combined production renderers with the same feed, navigation and plugin code. Each condition has 30 atomic short-list updates on a private Linux server. Values below are milliseconds, rounded to the nearest integer. The first pane was polled for status and plain capture concurrently.
 
@@ -66,8 +66,24 @@ The first overlapping Current run stopped on a logged timer overrun in the feed 
 
 The [runbook](rich-clients.md) at f4e8c61 covers the remaining app review. A temporary private adaptation of c5327bb tests/client_review.py loaded production Current and Rich variants on API 69. The first overlapping run timed out after three seconds during capture. A second reached an incorrect expectation for Current's percentage position. The corrected isolated rehearsal used the original leading percentage for Current and checked the trailing percentage for Rich. Text, VT and HTML passed on both full and split panes. Sequential server convergence was 420 ms for the short fixture, 300 ms for the ladder, 280 ms for initial transition data, 225 ms for the active change, 328 ms for the warning and 341 ms for restoration. Original config bytes, registration, files, pane identity and reference search and cycling were verified after cleanup. Temporary server and state were removed.
 
-No shared plugin was registered or reloaded. Direct desktop and iPhone checks, app timing and live cleanup remain pending an agreed session and authorization. Keep the previous installation in use. No merge, release or distribution until validation passes.
+This rehearsal used only private registration. The later authorized shared run is recorded below.
 
 ## Cross-suite check
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`. The first overlapping attempt hit a three-second capture timeout. A separate retry exposed the historical gallery baseline delegating to the newly changed production renderer. At ab4362f the gallery uses its own original ASCII settings for that control. All 21 tests then passed in 69.881 seconds with unchanged expectations. The performance comparisons above used the actual original Git blob independently of this gallery harness.
+
+## Live review on December 26, 2026
+
+The user authorized temporary registration and confirmed the design was readable on desktop and iPhone. The review started at 2:36 PM EST on Rex server 1.1.0-preview.4, 7d21151e, API 69. Connected builds included macOS Rex 1.0.2 over Unix and iPhone Rex 1.0.4-preview.2506 over Tailscale. Both clients used the disposable review session. The source revision was bc532f2, with Current from f5336e4 and Rich from c4b91bd. The installed viewer remained available.
+
+The live adapter combined the privately rehearsed module with the Live transport from c5327bb. It registered two temporary flavors sharing one synthetic fixture in Current, Rich and Split windows. Original viewer search and cycling passed after reload. The only original identity change was a Todo terminal the user confirmed closing accidentally. It was reopened in the same window with the existing checklist and tracked under its new ID. All other original identities, registration and configuration diagnostics passed the follow-up check.
+
+Server observations used plain, VT and HTML captures from the four synthetic panes. The short fixture and six progress states loaded. After the clients attached, the Rich title rows measured 170 columns and Split Rich measured 48 and later 43. For 0%, 25%, 50%, 75%, 94% and 100%, VT background runs measured 0/43/85/128/160/170, 0/12/24/36/45/48 and 0/11/22/32/40/43 cells respectively. Every run matched independent rounding and all remaining cells inherited the background. These dimensions describe captured grids and do not identify device screen sizes.
+
+The user reported success with the requested scrolling, follow, search, cycling, clearing, iPhone touch, software keyboard and rotation checks. At 2:42:23 PM EST the synthetic list moved the active task to FINAL ACTIVE. At 2:42:45 PM EST it showed Unavailable while retaining the last good rows. At 2:43:06 PM EST it restored Check rendering and cleared the warning. The user confirmed seeing all three transitions on both devices. All four server captures matched those states and plain text agreed with stripped VT. These are transition start times, with no synchronized device frame timestamps available for an app latency estimate.
+
+The user did not check light and dark appearance, larger text or copying. Selection, accessibility readout and reconnect behavior have no explicit confirmation. The server recorded an iPhone connection change, which does not establish what appeared on the device. Keep these checks and the separate capture-only latency gate open.
+
+Cleanup at 2:44 PM EST removed the disposable session, registration, temporary module and synthetic list. Reference search and cycling passed after removal. An independent verification initially compared a three-field file record with a two-field expectation. Comparing the intended fields confirmed the original bytes and mode 0644. The previous Leaf executable warning was unchanged. The original viewer remained available and all tracked panes, including the reopened Todo pane, retained their identities.
+
+After 30 seconds the configuration, registration and pane checks passed again. The private recovery directory and temporary captures were removed.
