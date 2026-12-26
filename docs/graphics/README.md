@@ -2,6 +2,8 @@
 
 Start with [the theme](../../GRAPHICS-THEME.md). Follow its dependency order. Each increment should link its design, plan, review findings, runnable checks, observed evidence and remaining gaps here. Record the exact revision or input hashes, environment, commands and expected versus observed results. Keep server captures, protocol replies and app observations separate. Retest a negative finding when the interface or build changes.
 
+**Desired treatment · user approved** — [Rich with full-width title progress](gallery.md#progress-behind-the-title). The [approved preview](title-fill.png) supersedes the earlier visual alternatives. The original Rich window and the standalone heading probe each show only part of the selected design.
+
 ## 1 · [Comparable controls](controls.md)
 
 The reference installer on PATH reports preview.4, commit 7d21151e83b8e4add3ca8c690a676058c9d47a90, API 69. The [server changelog](https://www.superlogical.com/rex/changelog?platform=server) listed preview.4 first on 2026-12-25. No newer comparison target identified. The installed writer reports c05f969063fa via Go module metadata.
@@ -143,7 +145,7 @@ The [gallery and interaction results](gallery.md) pair simulated phone-width lay
 
 ## 6 · Client checks awaiting app evidence
 
-The latest preview adds [full-width background progress](gallery.md#progress-behind-the-title) to [Rich with percentage-only headings](gallery.md#rich-with-percentage-only-headings). The `rich_titles` variant provides the text layout. The background is a separate heading probe. The prior temporary session's Rich window used the original `rich` variant.
+The selected design adds [full-width background progress](gallery.md#progress-behind-the-title) to [Rich with percentage-only headings](gallery.md#rich-with-percentage-only-headings). The `rich_titles` variant provides the text layout. The background is a separate heading probe. The prior temporary session's Rich window used the original `rich` variant.
 
 Start with the [trial register, findings and run status](client-results.md). Use the [client steps](client-checks.md) for desktop and iPhone evidence. Keep unobserved client behavior open.
 

@@ -1,5 +1,7 @@
 # Validate the native checklist on desktop and iPhone
 
+**Design decision after the initial trial.** The user selected [Rich with full-width title progress](gallery.md#progress-behind-the-title). Use that combined treatment for the next visual validation. The original trial below used Rich with leading circles. Its results remain useful as a comparison. Restrained and Plain remain fallback candidates.
+
 ## Problem statement
 
 [The comparison](gallery.md) establishes server behavior. It cannot settle actual contrast, glyph support, touch, accessibility or remote latency. Both clients need usable status, progress, warnings and navigation on the same test data. Several headless updates exceeded one second.

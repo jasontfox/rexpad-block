@@ -2,6 +2,8 @@
 
 **Investigation in progress.** See the [evidence and handoff](docs/graphics/README.md). This investigation can proceed independently of the [initial theme](THEME.md). It does not clear that theme's release checks.
 
+**Approved visual direction.** The user selected [Rich with full-width title progress](docs/graphics/gallery.md#progress-behind-the-title). Use the [approved preview](docs/graphics/title-fill.png) as the reference for future work. Desktop and iPhone validation remain open. Production adoption requires separate authorization.
+
 ## What we need to learn
 
 How close can a native Rex block get to the visual quality of the original rexpad viewer while keeping live updates, search, scrolling and a simple installation? Produce a reusable capability guide for Rex block authors and a recommendation for rexpad. Keep the existing JSON writer, read-only binding and native pane as the baseline. A shell-free Lua block must work without a PTY, hidden terminal or per-pane viewer process. Identify any helper, extra pane or client change a candidate needs.

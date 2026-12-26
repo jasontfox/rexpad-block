@@ -1,10 +1,12 @@
 # Checklist treatments
 
+**Selected design** — [Rich with full-width title progress](#progress-behind-the-title). The first comparison below shows the earlier alternatives.
+
 ![Three simulated 32-column checklists](comparison.png)
 
 The preview uses [the recorded 32-column strings](treatments.json) and illustrates heading weight, completion dimming and the active row. Fonts, marker shapes, default colors and contrast are illustrative. It is not a client screenshot. Each 80-column block below is actual server text. Markdown omits VT styles. See each mode’s short.vt for the exact attributes.
 
-**What changed at phone width?** The shorter indent saved one line on the long pending label. The blank separator used that line to distinguish groups. The long fixture has an empty group and spends two rows on separators, reducing the number of complete tasks from four to three at 32 columns. Prefer restrained markers as the compatibility candidate and check whether the richer highlight earns its place on both clients. Keep the original as a control.
+**What changed at phone width?** The shorter indent saved one line on the long pending label. The blank separator used that line to distinguish groups. The long fixture has an empty group and spends two rows on separators, reducing the number of complete tasks from four to three at 32 columns. Keep Restrained as a compatibility candidate for the client checks. Keep the original as a control.
 
 ## Current
 
@@ -99,6 +101,12 @@ Across 20, 32, 48, 80 and 120 columns, the revised headings matched Restrained a
 The existing treatment and client lifecycle suites hit three-second private Rex CLI timeouts when run concurrently. Serial retries with unchanged limits passed both treatment tests and all five client tests.
 
 ## Progress behind the title
+
+**Decision recorded · user approved.** Rich with full-width title progress is the desired treatment. The [approved preview at b67f4d6](https://github.com/jasontfox/rexpad-block/blob/b67f4d60b83a6aa7c25e226c4280f2ae13429ec4/docs/graphics/title-fill.png) is the visual reference. This decision covers appearance only. The combined design still needs desktop and iPhone checks before any production decision.
+
+- Start the bold group title at the left edge without a progress icon. Keep the percentage bold and right-aligned on the same row.
+- Fill the completed fraction of the entire row with muted teal `#234341`, including the space between title and percentage. Leave the rest on the default background.
+- Preserve Rich task styling with dimmed ✓ completed rows, a bold ▶ active row in `#FFCC33` on `#204060`, and ○ pending tasks. Keep the hanging indent and blank line between groups.
 
 ![Rich title fill with five progress states](title-fill.png)
 
