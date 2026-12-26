@@ -1,0 +1,363 @@
+{
+  "condition": "restrained-8",
+  "settle_seconds": 1,
+  "final_idle_seconds": 10,
+  "resource_interval_seconds_after_sample": 0.025,
+  "method": "Reuse the performance runner's /proc sampler, pane placement and anchor removal. Each cycle opens eight viewers in new sessions, verifies their identities and closes them. The close sample includes the eight empty sessions, which are then removed before reopening. The final idle sample follows removal of the last sessions. The short-0 fixture stays fixed throughout; this control does not repeat active writes.",
+  "initial_failure": "Retaining all empty sessions reached the Rex server limit of 64 during cycle nine. The private server and temporary directory were removed, and the control was rerun with verified empty-session removal after each close sample.",
+  "cleanup": true,
+  "before_open": {
+    "server": {
+      "cpu_seconds": 0.13,
+      "rss_bytes": 52695040
+    },
+    "helpers": {
+      "count": 1,
+      "cpu_seconds": 0.01,
+      "rss_bytes": 36159488,
+      "sampled_cpu_seconds_lower_bound": 0.01,
+      "launches_lower_bound": 1
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "opened": {
+        "server": {
+          "cpu_seconds": 0.45,
+          "rss_bytes": 70561792
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.05,
+          "rss_bytes": 39829504,
+          "sampled_cpu_seconds_lower_bound": 0.05,
+          "launches_lower_bound": 10
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 0.47,
+          "rss_bytes": 70561792
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.05,
+          "rss_bytes": 39960576,
+          "sampled_cpu_seconds_lower_bound": 0.05,
+          "launches_lower_bound": 10
+        }
+      },
+      "elapsed_seconds": 2.1556647761026397,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 2,
+      "opened": {
+        "server": {
+          "cpu_seconds": 0.76,
+          "rss_bytes": 70365184
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.08,
+          "rss_bytes": 39829504,
+          "sampled_cpu_seconds_lower_bound": 0.08,
+          "launches_lower_bound": 18
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 0.78,
+          "rss_bytes": 68550656
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.08,
+          "rss_bytes": 39305216,
+          "sampled_cpu_seconds_lower_bound": 0.08,
+          "launches_lower_bound": 18
+        }
+      },
+      "elapsed_seconds": 4.219244664069265,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 3,
+      "opened": {
+        "server": {
+          "cpu_seconds": 1.09,
+          "rss_bytes": 67526656
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.11,
+          "rss_bytes": 40505344,
+          "sampled_cpu_seconds_lower_bound": 0.11,
+          "launches_lower_bound": 26
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 1.12,
+          "rss_bytes": 63082496
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.11,
+          "rss_bytes": 40505344,
+          "sampled_cpu_seconds_lower_bound": 0.11,
+          "launches_lower_bound": 26
+        }
+      },
+      "elapsed_seconds": 6.345895276055671,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 4,
+      "opened": {
+        "server": {
+          "cpu_seconds": 1.43,
+          "rss_bytes": 65990656
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.14,
+          "rss_bytes": 41316352,
+          "sampled_cpu_seconds_lower_bound": 0.14,
+          "launches_lower_bound": 35
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 1.45,
+          "rss_bytes": 64942080
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.14,
+          "rss_bytes": 41099264,
+          "sampled_cpu_seconds_lower_bound": 0.14,
+          "launches_lower_bound": 35
+        }
+      },
+      "elapsed_seconds": 8.554268207051791,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 5,
+      "opened": {
+        "server": {
+          "cpu_seconds": 1.75,
+          "rss_bytes": 67944448
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.17,
+          "rss_bytes": 43323392,
+          "sampled_cpu_seconds_lower_bound": 0.17,
+          "launches_lower_bound": 43
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 1.78,
+          "rss_bytes": 68075520
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.18,
+          "rss_bytes": 43323392,
+          "sampled_cpu_seconds_lower_bound": 0.18,
+          "launches_lower_bound": 43
+        }
+      },
+      "elapsed_seconds": 10.62204194208607,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 6,
+      "opened": {
+        "server": {
+          "cpu_seconds": 2.07,
+          "rss_bytes": 67739648
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.21,
+          "rss_bytes": 44371968,
+          "sampled_cpu_seconds_lower_bound": 0.21,
+          "launches_lower_bound": 51
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 2.09,
+          "rss_bytes": 65118208
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.22,
+          "rss_bytes": 43847680,
+          "sampled_cpu_seconds_lower_bound": 0.22,
+          "launches_lower_bound": 51
+        }
+      },
+      "elapsed_seconds": 12.694474990013987,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 7,
+      "opened": {
+        "server": {
+          "cpu_seconds": 2.39,
+          "rss_bytes": 67088384
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.24,
+          "rss_bytes": 45412352,
+          "sampled_cpu_seconds_lower_bound": 0.24,
+          "launches_lower_bound": 59
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 2.42,
+          "rss_bytes": 66826240
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.24,
+          "rss_bytes": 45150208,
+          "sampled_cpu_seconds_lower_bound": 0.24,
+          "launches_lower_bound": 59
+        }
+      },
+      "elapsed_seconds": 14.751281927106902,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 8,
+      "opened": {
+        "server": {
+          "cpu_seconds": 2.7,
+          "rss_bytes": 72658944
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.27,
+          "rss_bytes": 46198784,
+          "sampled_cpu_seconds_lower_bound": 0.27,
+          "launches_lower_bound": 67
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 2.73,
+          "rss_bytes": 70430720
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.27,
+          "rss_bytes": 46067712,
+          "sampled_cpu_seconds_lower_bound": 0.27,
+          "launches_lower_bound": 67
+        }
+      },
+      "elapsed_seconds": 16.789509970112704,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 9,
+      "opened": {
+        "server": {
+          "cpu_seconds": 3.02,
+          "rss_bytes": 69099520
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.31,
+          "rss_bytes": 47448064,
+          "sampled_cpu_seconds_lower_bound": 0.31,
+          "launches_lower_bound": 75
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 3.03,
+          "rss_bytes": 68706304
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.31,
+          "rss_bytes": 47316992,
+          "sampled_cpu_seconds_lower_bound": 0.31,
+          "launches_lower_bound": 75
+        }
+      },
+      "elapsed_seconds": 18.830865050083958,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    },
+    {
+      "cycle": 10,
+      "opened": {
+        "server": {
+          "cpu_seconds": 3.33,
+          "rss_bytes": 67411968
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.33,
+          "rss_bytes": 48136192,
+          "sampled_cpu_seconds_lower_bound": 0.33,
+          "launches_lower_bound": 83
+        }
+      },
+      "closed": {
+        "server": {
+          "cpu_seconds": 3.36,
+          "rss_bytes": 67149824
+        },
+        "helpers": {
+          "count": 1,
+          "cpu_seconds": 0.33,
+          "rss_bytes": 48271360,
+          "sampled_cpu_seconds_lower_bound": 0.33,
+          "launches_lower_bound": 83
+        }
+      },
+      "elapsed_seconds": 20.917044195113704,
+      "additional_helpers_after_close": 0,
+      "verified_closed_viewers": 8
+    }
+  ],
+  "final_idle": {
+    "processes": {
+      "server": {
+        "cpu_seconds": 3.38,
+        "rss_bytes": 65974272
+      },
+      "helpers": {
+        "count": 1,
+        "cpu_seconds": 0.35,
+        "rss_bytes": 36622336,
+        "sampled_cpu_seconds_lower_bound": 0.35,
+        "launches_lower_bound": 83
+      }
+    },
+    "elapsed_seconds": 30.949238568078727,
+    "additional_helpers": 0,
+    "verified_closed_viewers": 80,
+    "remaining_sessions": 0
+  }
+}

@@ -70,3 +70,57 @@ Each timing cell gives median / nearest-rank p95 / maximum, in milliseconds roun
 All 360 observations were below one second in this run. All panes had zero explicit redraws during three idle seconds and 30 during updates. Each condition showed one descendant at idle and active endpoints, and no additional survivors after closing. Observed launch lower bounds for the full runs in table order were 5, 26, 6, 27, 7 and 28, including temporary anchors. Idle server CPU deltas were 0–0.01 seconds and descendant deltas 0–0.02. See resources.phases for the per-process-group RSS snapshots. Restrained with eight panes flagged successive post-close server RSS of 58.9, 65.3 and 65.4 MiB.
 
 The full batch took roughly 142 seconds. All Labs exited and were removed. All five client suite tests and the existing viewer suite passed. The timing test independently recomputed all 12 summaries. The variation between preliminary and repeated eight-pane timings makes a speed ranking unreliable. The shortest first-pane timings still occurred in runs taking about 15 seconds to converge across 30 writes.
+
+## Shared review runbook for the next agent
+
+Use only with user approval for temporary registration and shared reloads. This checkout targets a specific server and coordinating terminal. Check Live in tests/client_review.py and verify both targets before another run. Never infer targets from the current terminal. Use the same repository revision for setup and cleanup. Rehearse privately first. The user approved this run. Limit a run to 30 minutes and remove it earlier on request or disruption.
+
+```sh
+review_root=$(mktemp -d /tmp/rexpad-graphics-review.XXXXXXXX)
+review_action() {
+    python3 tests/client_review.py --live --root "$review_root" "$1"
+}
+review_action setup
+review_action collect
+```
+
+Save the exact root locally for recovery. Keep it private. Wait 30 seconds after registration and check for disruptions. Send the [steps](client-checks.md) to the reviewers. Once they are ready, run each transition separately, allow time for observation and collect after each. Repeat in Plain. Keep search closed and follow enabled for the active-task check.
+
+```sh
+review_action update
+review_action collect
+review_action warn
+review_action collect
+review_action restore
+review_action collect
+```
+
+The active task should move from Check rendering to FINAL ACTIVE. Malformed input should show Unavailable and recovery should restore the initial state. If a command fails, stop transitions and inspect the private manifest before continuing. The script deliberately refuses unknown in-flight ownership or foreign panes. Never kill a session by label. If an agent resumes mid-run, set review_root to the existing directory containing manifest.json instead of creating another. Use the same function above.
+
+```sh
+review_action cleanup
+test ! -e "$review_root/manifest.json"
+```
+
+Verify the command succeeded, the session, module, fixture and registration are absent, and reference navigation and original identities still pass. Observe another 30 seconds for client issues. If recovery cannot safely finish, retain the private root and report what remains. Review only the synthetic captures for publication. Remove the remaining owned captures and lock after archiving and verify the root is gone. Never commit the manifest.
+
+## Observer effect and repeat closes
+
+**The one-second target is unresolved.** An independent capture-only control missed it. The combined RPC and capture run above gives a more optimistic result. Use both probes before making client performance claims.
+
+A five-write baseline using treatments.timing with a sleep anchor gave 994, 1005, 1028, 995 and 979 ms. Closing the anchor, resetting short-0 and repeating on the same pane gave 1012, 990, 992, 998 and 999 ms. Both were near the original gallery measurements. To isolate the observation pattern, [the cadence probe](../../tests/client_cadence.py) then ran three 30-write phases on one warmed, anchor-free baseline pane. [Raw timings and write intervals](client-cadence.json) include all 90 frames and 30 RPCs.
+
+| Observer pattern | Capture median / p95 / max in ms | Captures ≥ 1 s |
+|---|---:|---:|
+| Plain frame only | 1001 / 1030 / 1036 | 15 |
+| Plain frame with VT between writes | 990 / 1003 / 1015 | 3 |
+| Concurrent info and plain frame, no VT | 502 / 545 / 546 | 0 |
+
+Concurrent info calls coincided with lower capture latency. Adding VT alone left p95 above one second. Fixed order, CLI costs and scheduling remain potential confounders. The test cannot isolate a Rex implementation cause or predict display latency.
+
+[The close control](../../tests/client_close.py) exercised ten cycles of eight restrained panes with fixed short-0 input. Keeping empty sessions hit the 64-session limit at cycle nine (409). The private server was removed. The revised control removes each verified empty batch after its close sample. [All 80 viewers closed](client-close.json), with no additional helpers or sessions remaining. Server RSS fluctuated between 63.1 and 70.6 MB after closes, reaching 67.1 MB on close ten and 66.0 MB after another ten idle seconds, above the initial 52.7 MB. Helper RSS settled at 36.6 MB versus 36.2 MB initially. The steady server growth did not recur here. This shorter fixed-input control cannot rule out retained memory under sustained writes.
+
+```sh
+python3 tests/client_cadence.py > "$run_dir/client-cadence.json"
+python3 tests/client_close.py > "$run_dir/client-close.json"
+```
