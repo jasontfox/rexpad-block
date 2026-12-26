@@ -79,9 +79,15 @@ Manual scrolling pauses follow until you press `f` or the first active task chan
 
 For an existing installation from `f5336e4`, verify the installed modules match that revision and keep private backups of `rexpad_view.lua`, its permissions and any existing `rexpad-block` executable. Keep the existing plugin registration and use the same state root. From the v0.1.0 archive, stage `rexpad_view.lua` beside the installed module, give it the existing mode, then atomically rename it over that module. Install `rexpad-block` if it is missing. Apply the state directory checks above. If correcting a directory mode, record the old mode and verify the directory owner and path first.
 
-Check and reload the same server using the commands above. In a disposable session, use a test list to verify show, active styling, progress, search, live updates and hide. Reload can clear scroll and search state.
+Keep the Rex configuration unchanged. Check it and reload the same server using the commands above, then restart the Rexpad plugin. Use its existing registration name in the request. This example assumes the name is `rexpad`. On Rex API 69, a config reload alone can leave the previous viewer loaded after replacing only `rexpad_view.lua`.
 
-To return to `f5336e4`, hide test panes, restore the backed-up viewer and its mode, and restore the old command if it was replaced. Remove the command only if the upgrade installed it and it still matches the installed copy. Restore any directory mode changed during the upgrade. Check and reload the same server, then look for the original ASCII markers on an existing viewer. Preserve the writer's lists throughout. See the [release scope and rollback safeguards](docs/graphics/rich-release.md).
+```sh
+rex -S "$server" --autostart=false api call server.plugin_restart '{"name":"rexpad"}'
+```
+
+The restart keeps existing panes in place and can clear their scroll and search state. In a disposable session, use a test list to verify show, active styling, progress, search, live updates and hide.
+
+To return to `f5336e4`, hide test panes, restore the backed-up viewer and its mode, and restore the old command if it was replaced. Remove the command only if the upgrade installed it and it still matches the installed copy. Restore any directory mode changed during the upgrade. Check and reload the same server, then restart the plugin with the command above and look for the original ASCII markers on an existing viewer. Preserve the writer's lists throughout. See the [release scope and rollback safeguards](docs/graphics/rich-release.md).
 
 ## Troubleshooting
 
