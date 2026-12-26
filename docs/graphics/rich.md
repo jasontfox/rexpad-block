@@ -19,3 +19,15 @@ Show dim ✓ completed rows, bold gold #FFCC33 on navy #204060 ▶ active rows a
 Capture text and styled output together in an isolated native viewer. At widths 32 and 34, 0/25/50/75/94/100 percent fill 0/8/16/24/30/32 and 0/9/17/26/32/34 cells respectively. Check the first digit at 94%, final sign at 100%, and reset to zero. Compare the checklist and progress states together in Leaf.
 
 After visual parity, verify navigation, narrow widths, Unicode and failure recovery. Then check both apps and compare cost against the original viewer. Keep shared installation unchanged until authorized client checks. Release only after client evidence, performance, installation and rollback checks pass.
+
+## Narrow headings
+
+Zero columns draw nothing. Reserve the full percentage first. If it fits, take the longest intact title prefix within max(0, width − percentage length − 1) display cells and pad to the percentage. Omit any wide glyph that cannot fit, keeping combining sequences intact. For Planning at 100%, widths 1 through 8 show `1`, `10`, `100`, `100%`, ` 100%`, `P 100%`, `Pl 100%`, `Pla 100%`. At width 6 東京 yields `  100%`.
+
+## Alternatives
+
+The earlier bar uses nine extra columns at width 20. Restrained ASCII markers reduce font risk but lose the approved active cue. Keep them as a fallback to evaluate if client tests fail. The approved blank line separates the next heading from wrapped labels. At 32 columns the short fixture saves one continuation and spends it on separation. In the long fixture two gaps reduce complete tasks from four to three (gallery.md). Accept this density cost for group recognition and verify scrolling and follow on the phone.
+
+## Risks and mitigations
+
+Test inherited colors in both appearances and check glyph availability before delivery. Compare display width with source byte spans to catch clipping and displaced search highlights. Test clearing selection across the fill boundary. Reuse styles and cached layouts to bound redraw cost, then measure eight panes. Keep the existing validated, size-limited input and never interpret task text as styling commands. Use only synthetic captures for review.
