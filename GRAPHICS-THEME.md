@@ -1,6 +1,8 @@
 # Theme 2 · Graphics and visual capabilities of Rex Lua blocks
 
-**Investigation in progress.** See the [evidence and handoff](docs/graphics/README.md). This investigation can proceed independently of the [initial theme](THEME.md). It does not clear that theme's release checks.
+**Investigation in progress.** See the [evidence and handoff](docs/graphics/README.md). The broader investigation continues independently in [draft PR #8](https://github.com/jasontfox/rexpad-block/pull/8).
+
+The v0.1.0 release uses native styled cells for the Rich checklist. The [verification results](docs/graphics/rich-results.md) cover the specific macOS and iPhone builds and record the capture-only timing miss and untested scenarios. See the [release decision](docs/graphics/rich-release.md) for the approved scope and the [installation guide](README.md) for supported builds, usage, upgrade and rollback.
 
 ## What we need to learn
 
