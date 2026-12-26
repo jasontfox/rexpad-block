@@ -96,6 +96,8 @@ The comparison uses the same 32-column fixture on both sides. The [separate capt
 
 Across 20, 32, 48, 80 and 120 columns, the revised headings matched Restrained and all other rows matched Rich. Actual server text and VT passed the same comparison at 80 × 24. All eight interaction and recovery checks passed. Four of five capture-only updates took more than one second (median 1004 ms). See [the observer comparison](client-results.md#observer-effect-and-repeat-closes) before interpreting latency. The [preview generator](comparison.go) also reproduced the original sheet byte for byte.
 
+The existing treatment and client lifecycle suites hit three-second private Rex CLI timeouts when run concurrently. Serial retries with unchanged limits passed both treatment tests and all five client tests.
+
 ## Measurements
 
 The table counts only tasks whose entire label fits in the first twelve rows of the long list, including space reserved for overflow. The complete data includes both feeds, wrapped-label counts and continuation rows.
