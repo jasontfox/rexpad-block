@@ -27,3 +27,20 @@ See the [contract](rich-interaction.md) and [test plan](rich-interaction-plan.md
 | `python3 tests/rich_interaction.py` | 02dc149 | Two final passes for resize, styled search, Escape, multiple active tasks, follow, wheel and warning priority. |
 
 Rex reserves resize for screen blocks. The temporary harness switched to set_geometry and declared integer arguments after an untyped attempt dropped the dimensions. Corrected fixture expectations for width 20 padding, wrapping at 34 and empty lines above the footer. The same pane traversed widths 1–8, 20, 32, 34, 48, 80 and 120 in both directions. Its physical server grid was 80 × 24. At 120 the adapter checked full Lua rows and coordinates and clipped native output. Styled interaction captures used 32 columns. This simulates dimensions without exercising app-driven resizing. The private suites stopped their servers and used temporary data roots. See [validation gates](rich-validation.md).
+
+## Private performance controls
+
+The [validation design](rich-validation.md) passed review at 21973a2. The [plan](rich-validation-plan.md) assigned the shared helper before its dependent run, verified at 259bb4f. The [client checklist](rich-clients.md) remains pending on real apps.
+
+At 4195364 run `python3 tests/rich_perf.py > /tmp/rich-perf.json` in a Git checkout with f5336e4 available. The [recorded observations](rich-perf.json) use the original and combined production renderers with the same feed, navigation and plugin code. Each condition has 30 atomic short-list updates on a private Linux server. Values below are milliseconds, rounded to the nearest integer. The first pane was polled for status and plain capture concurrently.
+
+| Viewer | Panes | Capture median / p95 / max | Status median / p95 / max | Active CPU seconds, server / descendants | Server RSS MiB at three closes / after 10 s idle | Observed descendant launches |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| Current | 1 | 478 / 532 / 555 | 464 / 506 / 515 | 5.31 / 0.36 | 55.1, 57.2, 53.6 / 50.9 | 5 |
+| Current | 8 | 433 / 503 / 519 | 409 / 466 / 491 | 15.53 / 1.01 | 57.0, 52.8, 61.7 / 49.4 | 28 |
+| Rich | 1 | 481 / 550 / 551 | 458 / 511 / 516 | 5.32 / 0.37 | 55.8, 57.2, 36.6 / 34.5 | 5 |
+| Rich | 8 | 192 / 323 / 439 | 159 / 240 / 327 | 13.58 / 1.00 | 51.3, 39.4, 53.1 / 35.5 | 26 |
+
+Each pane requested zero idle redraws and 30 active redraws. No extra helpers survived closing and no series grew at every close. Sampled launches include temporary anchors and can miss short processes. Summed RSS can count shared pages twice. These short observations cannot establish long-term stability. VT output grew from 202–203 bytes to 416–417 bytes. These are CLI capture sizes, not app transport measurements.
+
+The first overlapping trial completed Current with one pane, then a three-second status call timed out after idle with eight. Rex stopped a Lua timer after over a second in the unchanged feed read at rexpad_feed.lua line 157. No valid sample series survived the aborted run. The runner now records per-condition failures. The complete retry overlapped part of the first cadence trial. Host load and poll phase can affect timings, so the lower eight-pane readings do not establish a speedup. Private servers and temporary directories were removed.
