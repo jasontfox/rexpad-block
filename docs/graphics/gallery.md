@@ -86,6 +86,16 @@ Captured 80 × 24 server pane
 ○ Save evidence
 ```
 
+## Rich with percentage-only headings
+
+![Original Rich beside Rich with percentage-only headings](rich-titles.png)
+
+The requested variation starts each group title in the first column and keeps its percentage on the right. Removing the progress symbol and following space gives the title two more cells where the symbol would have appeared. The open circles beside pending tasks stay in place, along with the checkmarks, dimmed completed rows and highlighted active task.
+
+The comparison uses the same 32-column fixture on both sides. The [separate capture](rich-titles.json) preserves the original Rich results for comparison. Run `python3 tests/rich_titles.py` from the repository root to repeat the [private probe](../../tests/rich_titles.py). The original shared review used Rich with progress symbols. Neither the production viewer nor that earlier evidence changes.
+
+Across 20, 32, 48, 80 and 120 columns, the revised headings matched Restrained and all other rows matched Rich. Actual server text and VT passed the same comparison at 80 × 24. All eight interaction and recovery checks passed. Four of five capture-only updates took more than one second (median 1004 ms). See [the observer comparison](client-results.md#observer-effect-and-repeat-closes) before interpreting latency. The [preview generator](comparison.go) also reproduced the original sheet byte for byte.
+
 ## Measurements
 
 The table counts only tasks whose entire label fits in the first twelve rows of the long list, including space reserved for overflow. The complete data includes both feeds, wrapped-label counts and continuation rows.

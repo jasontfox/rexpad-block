@@ -143,6 +143,8 @@ The [gallery and interaction results](gallery.md) pair simulated phone-width lay
 
 ## 6 · Client checks awaiting app evidence
 
+The latest requested candidate is [Rich with percentage-only headings](gallery.md#rich-with-percentage-only-headings). Use the `rich_titles` variant for that comparison. The prior temporary session's Rich window used the original `rich` variant.
+
 Start with the [trial register, findings and run status](client-results.md). Use the [client steps](client-checks.md) for desktop and iPhone evidence. Keep unobserved client behavior open.
 
 The temporary registration was removed and restoration verified. [The cadence control](client-results.md#observer-effect-and-repeat-closes) shows capture-only p95 above one second despite the faster combined probes. [Shared connection evidence](client-results.md#shared-connection-evidence) covers both clients. No app screenshots or recordings are on file.

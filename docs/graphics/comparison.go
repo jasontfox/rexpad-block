@@ -12,6 +12,8 @@
 //	)
 //
 // The temporary module is outside the repository.
+// To render the Rich title comparison, use rich-titles.png as the output
+// and pass rich-titles.json as the final argument.
 package main
 
 import (
@@ -203,18 +205,50 @@ func (s sheet) renderPanel(left int, mode, label string, lines []string) {
 	}
 }
 
-func run(input, output string) error {
+func readReport(input string) (report, error) {
+	var source report
 	data, err := os.ReadFile(input)
+	if err != nil {
+		return source, err
+	}
+	err = json.Unmarshal(data, &source)
+	return source, err
+}
+
+func run(input, output, revisedInput string) error {
+	source, err := readReport(input)
 	if err != nil {
 		return err
 	}
-	var source report
-	if err := json.Unmarshal(data, &source); err != nil {
-		return err
+	type panelEntry struct {
+		mode, label string
+		lines       []string
+	}
+	entry := func(source report, mode, label string) panelEntry {
+		return panelEntry{mode, label, source.Modes[mode].Short.Widths["32"].Lines}
+	}
+	title := "Checklist treatments"
+	width := canvasWidth
+	panels := []panelEntry{
+		entry(source, "baseline", "Current"),
+		entry(source, "restrained", "Restrained"),
+		entry(source, "rich", "Rich"),
+	}
+	if revisedInput != "" {
+		revised, err := readReport(revisedInput)
+		if err != nil {
+			return err
+		}
+		title = "Rich checklist"
+		width -= panelWidth + 21
+		panels = []panelEntry{
+			entry(source, "rich", "Original Rich"),
+			entry(revised, "rich_titles", "Percentage only"),
+		}
 	}
 
 	s := sheet{
-		canvas: image.NewRGBA(image.Rect(0, 0, canvasWidth*scale, canvasHeight*scale)),
+		canvas: image.NewRGBA(image.Rect(0, 0, width*scale, canvasHeight*scale)),
 		title:  face(gobold.TTF, 45), caption: face(goregular.TTF, 18), label: face(gobold.TTF, 20),
 		mono: face(gomono.TTF, 16), monoBold: face(gomonobold.TTF, 16),
 	}
@@ -223,14 +257,12 @@ func run(input, output string) error {
 	defer s.label.Close()
 	defer s.mono.Close()
 	defer s.monoBold.Close()
-	s.rectangle(0, 0, canvasWidth, canvasHeight, paper)
-	s.print(42, 89, "Checklist treatments", s.title, ink)
+	s.rectangle(0, 0, width, canvasHeight, paper)
+	s.print(42, 89, title, s.title, ink)
 	s.print(44, 122, "32 columns · simulated layout", s.caption, subtle)
 
-	for i, entry := range []struct{ mode, label string }{
-		{"baseline", "Current"}, {"restrained", "Restrained"}, {"rich", "Rich"},
-	} {
-		lines := source.Modes[entry.mode].Short.Widths["32"].Lines
+	for i, entry := range panels {
+		lines := entry.lines
 		if len(lines) == 0 || len(lines) > 8 {
 			return fmt.Errorf("%s requires one to eight layout rows", entry.mode)
 		}
@@ -242,7 +274,7 @@ func run(input, output string) error {
 		s.renderPanel(42+i*(panelWidth+21), entry.mode, entry.label, lines)
 	}
 
-	final := image.NewRGBA(image.Rect(0, 0, canvasWidth, canvasHeight))
+	final := image.NewRGBA(image.Rect(0, 0, width, canvasHeight))
 	xdraw.CatmullRom.Scale(final, final.Bounds(), s.canvas, s.canvas.Bounds(), draw.Src, nil)
 	file, err := os.Create(output)
 	if err != nil {
@@ -256,10 +288,14 @@ func run(input, output string) error {
 }
 
 func main() {
-	if len(os.Args) != 3 {
-		log.Fatal("usage: comparison treatments.json comparison.png")
+	if len(os.Args) != 3 && len(os.Args) != 4 {
+		log.Fatal("usage: comparison treatments.json output.png [rich-titles.json]")
 	}
-	if err := run(os.Args[1], os.Args[2]); err != nil {
+	var revisedInput string
+	if len(os.Args) == 4 {
+		revisedInput = os.Args[3]
+	}
+	if err := run(os.Args[1], os.Args[2], revisedInput); err != nil {
 		log.Fatal(err)
 	}
 }

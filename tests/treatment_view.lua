@@ -56,13 +56,13 @@ return function(base, mode)
         return base
     end
 
-    local rich = mode == "rich"
+    local rich = mode == "rich" or mode == "rich_titles"
     local combined = rich or mode == "restrained"
     local quiet = combined or mode == "quiet"
     local shade = rich or mode == "shade"
     local gap = combined or mode == "gap"
     local align_right = combined or mode == "right"
-    local show_circle = rich or mode == "circle"
+    local show_circle = mode == "rich" or mode == "circle"
     local short_indent = combined or mode == "indent"
     local markers = rich and rich_markers or short_indent and compact or mode == "mark" and marked
         or baseline_markers
