@@ -1,0 +1,73 @@
+{
+  "heading_cells": 32,
+  "track_cells": 12,
+  "title_foreground": "#F1F4F7",
+  "text": "Planning                      0%\nPlanning                     25%\nPlanning                     50%\nPlanning                     75%\nPlanning                    100%",
+  "vt": "<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;38;53;61mPlanning    <ESC>[0m                  0%\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;41;102;95mPla<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;38;53;61mnning    <ESC>[0m                 25%\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;41;102;95mPlanni<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;38;53;61mng    <ESC>[0m                 50%\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;41;102;95mPlanning <ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;38;53;61m   <ESC>[0m                 75%\n<ESC>[0m<ESC>[1m<ESC>[38;2;241;244;247m<ESC>[48;2;41;102;95mPlanning    <ESC>[0m                100%",
+  "rows": [
+    {
+      "percent": 0,
+      "background_runs": [
+        {
+          "color": "#26353D",
+          "cells": 12
+        }
+      ]
+    },
+    {
+      "percent": 25,
+      "background_runs": [
+        {
+          "color": "#29665F",
+          "cells": 3
+        },
+        {
+          "color": "#26353D",
+          "cells": 9
+        }
+      ]
+    },
+    {
+      "percent": 50,
+      "background_runs": [
+        {
+          "color": "#29665F",
+          "cells": 6
+        },
+        {
+          "color": "#26353D",
+          "cells": 6
+        }
+      ]
+    },
+    {
+      "percent": 75,
+      "background_runs": [
+        {
+          "color": "#29665F",
+          "cells": 9
+        },
+        {
+          "color": "#26353D",
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "percent": 100,
+      "background_runs": [
+        {
+          "color": "#29665F",
+          "cells": 12
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "plain_text_matches_vt": true,
+    "title_is_bold_rgb": true,
+    "percentage_is_right_aligned_and_unstyled": true,
+    "rgb_runs_match_expected_lengths": true,
+    "private_server_and_directory_removed": true
+  }
+}

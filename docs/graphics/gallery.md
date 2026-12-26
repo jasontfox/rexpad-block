@@ -98,6 +98,22 @@ Across 20, 32, 48, 80 and 120 columns, the revised headings matched Restrained a
 
 The existing treatment and client lifecycle suites hit three-second private Rex CLI timeouts when run concurrently. Serial retries with unchanged limits passed both treatment tests and all five client tests.
 
+## Progress behind the title
+
+![Rich title fill with five progress states](title-fill.png)
+
+The title doubles as a small progress bar. A muted teal fill advances across a fixed 12-cell track behind the label. This keeps the left edge aligned and leaves the exact percentage on the right. The fill takes up no extra rows. The active task keeps its amber-on-blue highlight.
+
+| Progress | 0% | 25% | 50% | 75% | 100% |
+|---|---:|---:|---:|---:|---:|
+| Filled cells | 0 | 3 | 6 | 9 | 12 |
+
+The samples use the same title so the width of the fill can be compared directly. The chosen title color `#F1F4F7` has calculated sRGB contrast ratios of 6.0 to 1 on the fill `#29665F` and 11.5 to 1 on the track `#26353D`. These are palette calculations. Client appearance and search emphasis over the fill still need checking.
+
+This is a standalone heading experiment. In a checklist, use the existing group progress calculation, keep the percentage visible when space is tight, and let the text continue past the track. A 12-cell bar changes in steps of about 8.3 percentage points. The numerical percentage remains useful between steps.
+
+Run `python3 tests/title_fill.py` to repeat the [isolated heading check](../../tests/title_fill.py). Two runs produced identical [text and VT captures](title-fill.json). All five color runs matched the table. The probe uses an ASCII title and a separate unstyled percentage in column-aligned 32-cell rows. The preview shows the five percentages below their swatches for comparison. A general implementation must respect display widths and avoid splitting multibyte characters. Rebuild with [comparison.go](comparison.go) using `--title-fill rich-titles.json title-fill.png` from the graphics directory, with the module setup in the file header. Both earlier comparison images reproduced byte for byte.
+
 ## Measurements
 
 The table counts only tasks whose entire label fits in the first twelve rows of the long list, including space reserved for overflow. The complete data includes both feeds, wrapped-label counts and continuation rows.

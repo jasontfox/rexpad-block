@@ -14,10 +14,13 @@
 // The temporary module is outside the repository.
 // To render the Rich title comparison, use rich-titles.png as the output
 // and pass rich-titles.json as the final argument.
+// To render the title progress preview, pass --title-fill before the input,
+// use rich-titles.json as the input, and use title-fill.png as the output.
 package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"image"
 	"image/color"
@@ -26,6 +29,7 @@ import (
 	"log"
 	"math"
 	"os"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -53,16 +57,18 @@ const (
 )
 
 var (
-	paper    = rgb(0xf3f0ea)
-	ink      = rgb(0x212b36)
-	subtle   = rgb(0x515965)
-	edge     = rgb(0x303942)
-	panel    = rgb(0x181e26)
-	text     = rgb(0xd5dce3)
-	strong   = rgb(0xf1f4f7)
-	dim      = rgb(0x8893a0)
-	activeFG = rgb(0xffcc33)
-	activeBG = rgb(0x204060)
+	paper      = rgb(0xf3f0ea)
+	ink        = rgb(0x212b36)
+	subtle     = rgb(0x515965)
+	edge       = rgb(0x303942)
+	panel      = rgb(0x181e26)
+	text       = rgb(0xd5dce3)
+	strong     = rgb(0xf1f4f7)
+	dim        = rgb(0x8893a0)
+	activeFG   = rgb(0xffcc33)
+	activeBG   = rgb(0x204060)
+	titleTrack = rgb(0x26353d)
+	titleFill  = rgb(0x29665f)
 )
 
 var circleFractions = map[rune]float64{'○': 0, '◔': 0.25, '◑': 0.5, '◕': 0.75, '●': 1}
@@ -175,7 +181,26 @@ func cells(line string) int {
 	return count
 }
 
-func (s sheet) renderPanel(left int, mode, label string, lines []string) {
+func (s sheet) renderTitleTrack(x, y, percent int) {
+	const trackCells = 12
+	s.rectangle(x, y-17, trackCells*cellWidth, rowHeight, titleTrack)
+	s.rectangle(x, y-17, trackCells*percent/100*cellWidth, rowHeight, titleFill)
+}
+
+func (s sheet) renderTitleExamples(left, y, width int) {
+	s.print(left, y-16, "Fill at each completion level", s.label, ink)
+	s.rectangle(left, y, width, 66, edge)
+	s.rectangle(left+1, y+1, width-2, 64, panel)
+	const exampleSpacing = 158
+	for i, percent := range []int{0, 25, 50, 75, 100} {
+		x, baseline := left+25+i*exampleSpacing, y+28
+		s.renderTitleTrack(x, baseline, percent)
+		s.print(x, baseline, "Planning", s.monoBold, strong)
+		s.print(x, baseline+26, fmt.Sprintf("%d%%", percent), s.mono, text)
+	}
+}
+
+func (s sheet) renderPanel(left int, mode, label string, lines []string, withTitleFill bool) {
 	s.print(left, panelTop-16, label, s.label, ink)
 	s.rectangle(left, panelTop, panelWidth, panelHeight, edge)
 	s.rectangle(left+1, panelTop+1, panelWidth-2, panelHeight-2, panel)
@@ -186,6 +211,13 @@ func (s sheet) renderPanel(left int, mode, label string, lines []string) {
 		switch {
 		case strings.HasSuffix(line, "%") || (mode == "baseline" && strings.Contains(line, "% [")):
 			f, fg = s.monoBold, strong
+			if withTitleFill {
+				value := strings.TrimSuffix(line, "%")
+				percent, err := strconv.Atoi(value[strings.LastIndexByte(value, ' ')+1:])
+				if err == nil && percent >= 0 && percent <= 100 {
+					s.renderTitleTrack(x, y, percent)
+				}
+			}
 		case strings.HasPrefix(line, "▶ "):
 			f, fg, bg = s.monoBold, activeFG, activeBG
 			s.rectangle(x, y-17, cellWidth*cells(line), 24, bg)
@@ -215,7 +247,7 @@ func readReport(input string) (report, error) {
 	return source, err
 }
 
-func run(input, output, revisedInput string) error {
+func run(input, output, revisedInput string, withTitleFill bool) error {
 	source, err := readReport(input)
 	if err != nil {
 		return err
@@ -223,18 +255,28 @@ func run(input, output, revisedInput string) error {
 	type panelEntry struct {
 		mode, label string
 		lines       []string
+		titleFill   bool
 	}
 	entry := func(source report, mode, label string) panelEntry {
-		return panelEntry{mode, label, source.Modes[mode].Short.Widths["32"].Lines}
+		return panelEntry{mode: mode, label: label, lines: source.Modes[mode].Short.Widths["32"].Lines}
 	}
 	title := "Checklist treatments"
-	width := canvasWidth
+	width, height := canvasWidth, canvasHeight
 	panels := []panelEntry{
 		entry(source, "baseline", "Current"),
 		entry(source, "restrained", "Restrained"),
 		entry(source, "rich", "Rich"),
 	}
-	if revisedInput != "" {
+	if withTitleFill {
+		title = "Progress behind the title"
+		width -= panelWidth + 21
+		height = 610
+		panels = []panelEntry{
+			entry(source, "rich_titles", "Percentage only"),
+			entry(source, "rich_titles", "Title progress"),
+		}
+		panels[1].titleFill = true
+	} else if revisedInput != "" {
 		revised, err := readReport(revisedInput)
 		if err != nil {
 			return err
@@ -248,7 +290,7 @@ func run(input, output, revisedInput string) error {
 	}
 
 	s := sheet{
-		canvas: image.NewRGBA(image.Rect(0, 0, width*scale, canvasHeight*scale)),
+		canvas: image.NewRGBA(image.Rect(0, 0, width*scale, height*scale)),
 		title:  face(gobold.TTF, 45), caption: face(goregular.TTF, 18), label: face(gobold.TTF, 20),
 		mono: face(gomono.TTF, 16), monoBold: face(gomonobold.TTF, 16),
 	}
@@ -257,7 +299,7 @@ func run(input, output, revisedInput string) error {
 	defer s.label.Close()
 	defer s.mono.Close()
 	defer s.monoBold.Close()
-	s.rectangle(0, 0, width, canvasHeight, paper)
+	s.rectangle(0, 0, width, height, paper)
 	s.print(42, 89, title, s.title, ink)
 	s.print(44, 122, "32 columns · simulated layout", s.caption, subtle)
 
@@ -271,10 +313,13 @@ func run(input, output, revisedInput string) error {
 				return fmt.Errorf("%s line exceeds 32 columns: %q", entry.mode, line)
 			}
 		}
-		s.renderPanel(42+i*(panelWidth+21), entry.mode, entry.label, lines)
+		s.renderPanel(42+i*(panelWidth+21), entry.mode, entry.label, lines, entry.titleFill)
+	}
+	if withTitleFill {
+		s.renderTitleExamples(42, 498, 2*panelWidth+21)
 	}
 
-	final := image.NewRGBA(image.Rect(0, 0, width, canvasHeight))
+	final := image.NewRGBA(image.Rect(0, 0, width, height))
 	xdraw.CatmullRom.Scale(final, final.Bounds(), s.canvas, s.canvas.Bounds(), draw.Src, nil)
 	file, err := os.Create(output)
 	if err != nil {
@@ -288,14 +333,16 @@ func run(input, output, revisedInput string) error {
 }
 
 func main() {
-	if len(os.Args) != 3 && len(os.Args) != 4 {
-		log.Fatal("usage: comparison treatments.json output.png [rich-titles.json]")
+	withTitleFill := flag.Bool("title-fill", false, "render the title progress preview")
+	flag.Parse()
+	if flag.NArg() != 2 && (flag.NArg() != 3 || *withTitleFill) {
+		log.Fatal("usage: comparison treatments.json output.png [rich-titles.json] or comparison --title-fill rich-titles.json output.png")
 	}
 	var revisedInput string
-	if len(os.Args) == 4 {
-		revisedInput = os.Args[3]
+	if flag.NArg() == 3 {
+		revisedInput = flag.Arg(2)
 	}
-	if err := run(os.Args[1], os.Args[2], revisedInput); err != nil {
+	if err := run(flag.Arg(0), flag.Arg(1), revisedInput, *withTitleFill); err != nil {
 		log.Fatal(err)
 	}
 }
