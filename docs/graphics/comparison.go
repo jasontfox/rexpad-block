@@ -54,21 +54,21 @@ const (
 	panelHeight  = 250
 	rowHeight    = 27
 	cellWidth    = 10
+	panelColumns = 32
 )
 
 var (
-	paper      = rgb(0xf3f0ea)
-	ink        = rgb(0x212b36)
-	subtle     = rgb(0x515965)
-	edge       = rgb(0x303942)
-	panel      = rgb(0x181e26)
-	text       = rgb(0xd5dce3)
-	strong     = rgb(0xf1f4f7)
-	dim        = rgb(0x8893a0)
-	activeFG   = rgb(0xffcc33)
-	activeBG   = rgb(0x204060)
-	titleTrack = rgb(0x26353d)
-	titleFill  = rgb(0x29665f)
+	paper     = rgb(0xf3f0ea)
+	ink       = rgb(0x212b36)
+	subtle    = rgb(0x515965)
+	edge      = rgb(0x303942)
+	panel     = rgb(0x181e26)
+	text      = rgb(0xd5dce3)
+	strong    = rgb(0xf1f4f7)
+	dim       = rgb(0x8893a0)
+	activeFG  = rgb(0xffcc33)
+	activeBG  = rgb(0x204060)
+	titleFill = rgb(0x234341)
 )
 
 var circleFractions = map[rune]float64{'○': 0, '◔': 0.25, '◑': 0.5, '◕': 0.75, '●': 1}
@@ -181,32 +181,18 @@ func cells(line string) int {
 	return count
 }
 
-func (s sheet) renderTitleTrack(x, y, percent int) {
-	const trackCells = 12
-	s.rectangle(x, y-17, trackCells*cellWidth, rowHeight, titleTrack)
-	s.rectangle(x, y-17, trackCells*percent/100*cellWidth, rowHeight, titleFill)
+func (s sheet) renderTitleFill(x, y, percent int) {
+	filledCells := (panelColumns*percent + 50) / 100
+	s.rectangle(x, y-17, filledCells*cellWidth, rowHeight, titleFill)
 }
 
-func (s sheet) renderTitleExamples(left, y, width int) {
-	s.print(left, y-16, "Fill at each completion level", s.label, ink)
-	s.rectangle(left, y, width, 66, edge)
-	s.rectangle(left+1, y+1, width-2, 64, panel)
-	const exampleSpacing = 158
-	for i, percent := range []int{0, 25, 50, 75, 100} {
-		x, baseline := left+25+i*exampleSpacing, y+28
-		s.renderTitleTrack(x, baseline, percent)
-		s.print(x, baseline, "Planning", s.monoBold, strong)
-		s.print(x, baseline+26, fmt.Sprintf("%d%%", percent), s.mono, text)
-	}
-}
-
-func (s sheet) renderPanel(left int, mode, label string, lines []string, withTitleFill bool) {
+func (s sheet) renderPanel(left int, mode, label string, lines []string, rowSpacing int, withTitleFill bool) {
 	s.print(left, panelTop-16, label, s.label, ink)
 	s.rectangle(left, panelTop, panelWidth, panelHeight, edge)
 	s.rectangle(left+1, panelTop+1, panelWidth-2, panelHeight-2, panel)
-	x := left + (panelWidth-32*cellWidth)/2
+	x := left + (panelWidth-panelColumns*cellWidth)/2
 	for i, line := range lines {
-		y := panelTop + 36 + i*rowHeight
+		y := panelTop + 36 + i*rowSpacing
 		f, fg, bg := s.mono, text, panel
 		switch {
 		case strings.HasSuffix(line, "%") || (mode == "baseline" && strings.Contains(line, "% [")):
@@ -215,7 +201,7 @@ func (s sheet) renderPanel(left int, mode, label string, lines []string, withTit
 				value := strings.TrimSuffix(line, "%")
 				percent, err := strconv.Atoi(value[strings.LastIndexByte(value, ' ')+1:])
 				if err == nil && percent >= 0 && percent <= 100 {
-					s.renderTitleTrack(x, y, percent)
+					s.renderTitleFill(x, y, percent)
 				}
 			}
 		case strings.HasPrefix(line, "▶ "):
@@ -255,10 +241,11 @@ func run(input, output, revisedInput string, withTitleFill bool) error {
 	type panelEntry struct {
 		mode, label string
 		lines       []string
+		rowSpacing  int
 		titleFill   bool
 	}
 	entry := func(source report, mode, label string) panelEntry {
-		return panelEntry{mode: mode, label: label, lines: source.Modes[mode].Short.Widths["32"].Lines}
+		return panelEntry{mode: mode, label: label, lines: source.Modes[mode].Short.Widths["32"].Lines, rowSpacing: rowHeight}
 	}
 	title := "Checklist treatments"
 	width, height := canvasWidth, canvasHeight
@@ -268,14 +255,19 @@ func run(input, output, revisedInput string, withTitleFill bool) error {
 		entry(source, "rich", "Rich"),
 	}
 	if withTitleFill {
-		title = "Progress behind the title"
+		title = "Full-width title progress"
 		width -= panelWidth + 21
-		height = 610
-		panels = []panelEntry{
-			entry(source, "rich_titles", "Percentage only"),
-			entry(source, "rich_titles", "Title progress"),
+		var states []string
+		const heading = "Planning"
+		for _, percent := range []int{0, 25, 50, 75, 100} {
+			value := fmt.Sprintf("%d%%", percent)
+			states = append(states, heading+strings.Repeat(" ", panelColumns-len(heading)-len(value))+value)
 		}
-		panels[1].titleFill = true
+		panels = []panelEntry{
+			entry(source, "rich_titles", "In the checklist"),
+			{mode: "progress states", label: "Progress states", lines: states, rowSpacing: 44, titleFill: true},
+		}
+		panels[0].titleFill = true
 	} else if revisedInput != "" {
 		revised, err := readReport(revisedInput)
 		if err != nil {
@@ -309,14 +301,11 @@ func run(input, output, revisedInput string, withTitleFill bool) error {
 			return fmt.Errorf("%s requires one to eight layout rows", entry.mode)
 		}
 		for _, line := range lines {
-			if cells(line) > 32 {
-				return fmt.Errorf("%s line exceeds 32 columns: %q", entry.mode, line)
+			if cells(line) > panelColumns {
+				return fmt.Errorf("%s line exceeds %d columns: %q", entry.mode, panelColumns, line)
 			}
 		}
-		s.renderPanel(42+i*(panelWidth+21), entry.mode, entry.label, lines, entry.titleFill)
-	}
-	if withTitleFill {
-		s.renderTitleExamples(42, 498, 2*panelWidth+21)
+		s.renderPanel(42+i*(panelWidth+21), entry.mode, entry.label, lines, entry.rowSpacing, entry.titleFill)
 	}
 
 	final := image.NewRGBA(image.Rect(0, 0, width, height))

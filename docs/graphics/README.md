@@ -143,7 +143,7 @@ The [gallery and interaction results](gallery.md) pair simulated phone-width lay
 
 ## 6 · Client checks awaiting app evidence
 
-The latest requested candidate is [Rich with percentage-only headings](gallery.md#rich-with-percentage-only-headings). Use the `rich_titles` variant for that comparison. The prior temporary session's Rich window used the original `rich` variant.
+The latest preview adds [full-width background progress](gallery.md#progress-behind-the-title) to [Rich with percentage-only headings](gallery.md#rich-with-percentage-only-headings). The `rich_titles` variant provides the text layout. The background is a separate heading probe. The prior temporary session's Rich window used the original `rich` variant.
 
 Start with the [trial register, findings and run status](client-results.md). Use the [client steps](client-checks.md) for desktop and iPhone evidence. Keep unobserved client behavior open.
 

@@ -1,4 +1,4 @@
-"""Capture five synthetic progress headings on a disposable Rex server."""
+"""Capture synthetic progress headings on a disposable Rex server."""
 
 from itertools import groupby
 import json
@@ -10,34 +10,34 @@ from smoke import KIND, Lab, until
 from treatments import capture_vt
 
 
-WIDTH = 32
-PERCENTAGES = (0, 25, 50, 75, 100)
-FILL = "#29665F"
-TRACK = "#26353D"
+WIDTHS = (32, 34)
+PERCENTAGES = (0, 25, 50, 75, 94, 100)
+FILL = "#234341"
 FOREGROUND = "#F1F4F7"
 
 MODULE = """
-local fill = rex.tui.style {bg = "#29665F", fg = "#F1F4F7", bold = true}
-local track = rex.tui.style {bg = "#26353D", fg = "#F1F4F7", bold = true}
-local title = "Planning    "
-local width = 32
+local fill = rex.tui.style {bg = "#234341", fg = "#F1F4F7", bold = true}
+local text = rex.tui.style {fg = "#F1F4F7", bold = true}
+local title = "Planning"
+local percentages = {0, 25, 50, 75, 94, 100}
 
 rex.block_type {
     name = "local.rexpad.tasks",
     title = "Title fill",
     options = {list = "string", state_home = "string"},
     draw = function(self, frame)
-        assert(frame.width >= width and frame.height >= 5)
-        for row, percent in ipairs({0, 25, 50, 75, 100}) do
-            local filled = math.floor(#title * percent / 100 + 0.5)
-            if filled > 0 then
-                frame:print(1, row, fill(title:sub(1, filled)))
-            end
-            if filled < #title then
-                frame:print(filled + 1, row, track(title:sub(filled + 1)))
-            end
+        local width = tonumber(self.options.list)
+        assert(frame.width >= width and frame.height >= #percentages)
+        for row, percent in ipairs(percentages) do
             local label = percent .. "%"
-            frame:print(width - #label + 1, row, label)
+            local heading = title .. string.rep(" ", width - #title - #label) .. label
+            local filled = math.floor(width * percent / 100 + 0.5)
+            if filled > 0 then
+                frame:print(1, row, fill(heading:sub(1, filled)))
+            end
+            if filled < width then
+                frame:print(filled + 1, row, text(heading:sub(filled + 1)))
+            end
         end
     end,
     key = function() end,
@@ -80,30 +80,30 @@ def styled_rows(vt):
         yield cells
 
 
-def verify(plain, vt):
+def verify(width, plain, vt):
     rows = plain.splitlines()
     styled = list(styled_rows(vt))
     assert len(rows) == len(styled) == len(PERCENTAGES)
     observations = []
     for percent, text, cells in zip(PERCENTAGES, rows, styled):
         label = f"{percent}%"
-        assert text == f"Planning{label:>{WIDTH - len('Planning')}}", text
+        assert text == f"Planning{label:>{width - len('Planning')}}", text
         assert "".join(cell[0] for cell in cells) == text
-        assert all((fg, bold) == (FOREGROUND, True) for _, fg, _, bold in cells[:8])
-        assert all((fg, bg, bold) == (None, None, False) for _, fg, bg, bold in cells[12:])
+        assert all((fg, bold) == (FOREGROUND, True) for _, fg, _, bold in cells)
         runs = [
             {"color": color, "cells": len(list(run))}
-            for color, run in groupby(cell[2] for cell in cells[:12])
+            for color, run in groupby(cell[2] for cell in cells)
         ]
-        filled = 12 * percent // 100
+        filled = (width * percent + 50) // 100
         expected = [{"color": color, "cells": count}
-                    for color, count in ((FILL, filled), (TRACK, 12 - filled)) if count]
-        assert runs == expected, (percent, runs)
+                    for color, count in ((FILL, filled), (None, width - filled)) if count]
+        assert runs == expected, (width, percent, runs)
         observations.append({"percent": percent, "background_runs": runs})
     return observations
 
 
 def run():
+    captures = {}
     with TemporaryDirectory(prefix="rexpad-title-fill-") as temp:
         root = Path(temp)
         lab = Lab(root)
@@ -113,28 +113,30 @@ def run():
             until("title fill block type", lambda: lab.rx("block", "types"),
                   lambda types: any(KIND in line and re.search(r"\bavailable\b", line)
                                     for line in types.splitlines()))
-            pane = lab.pane()
-            plain = until("five title-fill headings", lambda: lab.capture(pane),
-                          lambda capture: capture.endswith("100%"))
-            vt = capture_vt(lab, pane)
-            rows = verify(plain, vt)
+            for width in WIDTHS:
+                pane = lab.pane(key=str(width))
+                plain = until(f"{width}-cell title-fill headings", lambda: lab.capture(pane),
+                              lambda capture: capture.endswith("100%"))
+                vt = capture_vt(lab, pane)
+                captures[str(width)] = {
+                    "text": plain,
+                    "vt": vt.replace("\x1b", "<ESC>"),
+                    "rows": verify(width, plain, vt),
+                }
         finally:
             if hasattr(lab, "server"):
                 lab.stop()
                 assert lab.server.poll() is not None
     assert not root.exists()
     return {
-        "heading_cells": WIDTH,
-        "track_cells": 12,
+        "fill_background": FILL,
         "title_foreground": FOREGROUND,
-        "text": plain,
-        "vt": vt.replace("\x1b", "<ESC>"),
-        "rows": rows,
+        "widths": captures,
         "checks": {
             "plain_text_matches_vt": True,
             "title_is_bold_rgb": True,
-            "percentage_is_right_aligned_and_unstyled": True,
-            "rgb_runs_match_expected_lengths": True,
+            "percentage_is_right_aligned": True,
+            "background_matches_rounded_fill_and_default_remainder": True,
             "private_server_and_directory_removed": True,
         },
     }
