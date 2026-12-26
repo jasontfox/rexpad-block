@@ -24,3 +24,22 @@ The following grouped cases are **unknown** pending direct observation. Each app
 - Plan review required a common schema for six timing runs and per-device outcomes, explicit file boundaries and instrumenting both redraw sites in temporary copies. Lab refresh markers count Lua calls, not process launches. The restart pattern lives in tests/viewer.py.
 - Both installed and repository feed.bind reject a random state root. Use a unique mode 0600 fixture inside the verified canonical directory. An explicit Rex Lua query confirmed the home-directory fallback on this server. The folder is owner-controlled and resolves directly. The recovery manifest stays outside it.
 - The shared config check passed with an existing Leaf warning about the absent 0.20.2 executable. The shell reports Leaf 0.22.1. Leave the separate installation untouched. Reject additional warnings.
+
+## Reproducing the measurements
+
+Use the Linux [controls environment](README.md) with the same Rex server and helper. Run from the repository root with assertions enabled. Write fresh measurements outside the repository first so a failed run preserves prior evidence.
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1
+run_dir=$(mktemp -d)
+python3 tests/client_perf.py > "$run_dir/client-perf.json"
+python3 -m json.tool "$run_dir/client-perf.json" >/dev/null
+python3 tests/test_clients.py
+python3 tests/viewer.py
+```
+
+The independent summary tests read the checked-in JSON. To verify a replacement, copy a successful run to docs/graphics/client-perf.json in a scratch worktree and repeat the tests there. Compare the six conditions separately. Match the Rex versions, fixture source and polling configuration before comparing across runs.
+
+Each condition starts a fresh private server. The first pane has two independent observers. One polls the info change counter and the other checks the updated label in a plain frame. All other panes must show the update before the next write. The clock starts before the atomic write. CLI startup, observer traffic and scheduling all contribute. A matching frame can be observed before the RPC poll returns. A VT sample is the size of one capture after convergence. Network bytes and remote write-to-display latency remain unknown.
+
+The runner counts explicit redraw requests in temporary copies of the polling and input functions. CPU seconds come from Linux process counters. Server descendants can include temporary sleep anchors as well as helpers. Sampling can miss short-lived processes and final CPU time. Summed RSS can double-count shared pages. Three one-second post-close samples can flag growth for investigation but cannot establish a leak.
