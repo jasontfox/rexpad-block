@@ -52,10 +52,7 @@ local function style_pair(options)
 end
 
 return function(base, mode)
-    if mode == "baseline" then
-        return base
-    end
-
+    -- Default treatment options reproduce the historical comparison baseline.
     local rich = mode == "rich"
     local combined = rich or mode == "restrained"
     local quiet = combined or mode == "quiet"

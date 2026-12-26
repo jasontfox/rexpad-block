@@ -352,7 +352,7 @@ def highlighted(lab, pane):
 
 
 def number_range(value):
-    numbers = [int(num) for num in re.findall(r"\[[ ~]\] Task (\d\d)", value)]
+    numbers = [int(num) for num in re.findall(r"[○▶] Task (\d\d)", value)]
     return (numbers[0], numbers[-1]) if numbers else (None, None)
 
 
@@ -366,7 +366,7 @@ def movement(lab, pane):
         return screen(lab, pane, label, lambda value: number_range(value) == (first, last))
 
     write(1)
-    initial = has(lab, pane, "Navigation", "[~] Task 01", "...")
+    initial = has(lab, pane, "Navigation", "▶ Task 01", "...")
     first, last = number_range(initial)
     assert first == 1 and 2 <= last < 58, initial
     keypress(lab, pane, "j", "down")
@@ -389,27 +389,27 @@ def movement(lab, pane):
     rows("Page Up restores beginning", 1, last)
 
     keypress(lab, pane, "end")
-    bottom = has(lab, pane, "[ ] Task 60", absent=("...", "Navigation"))
+    bottom = has(lab, pane, "○ Task 60", absent=("...", "Navigation"))
     keypress(lab, pane, "g")
     rows("g restores beginning", 1, last)
     keypress(lab, pane, "shift+g")
     rows("G jumps to end", *number_range(bottom))
 
     write(30)
-    has(lab, pane, "[~] Task 30")
+    has(lab, pane, "▶ Task 30")
     keypress(lab, pane, "home")
     rows("manual scroll suspends follow", 1, last)
     keypress(lab, pane, "f")
-    has(lab, pane, "[~] Task 30")
+    has(lab, pane, "▶ Task 30")
     keypress(lab, pane, "home")
     rows("manual scroll suspends follow again", 1, last)
     write(55)
-    has(lab, pane, "[~] Task 55", absent=("Task 01",))
+    has(lab, pane, "▶ Task 55", absent=("Task 01",))
     keypress(lab, pane, "home", "[Slash]")
     paste(lab, pane, "task 42")
-    has(lab, pane, "[ ] Task 42", "1/1 task 42", absent=("Task 41",))
+    has(lab, pane, "○ Task 42", "1/1 task 42", absent=("Task 41",))
     keypress(lab, pane, "escape")
-    has(lab, pane, "[ ] Task 42", "[ ] Task 43", absent=("1/1 task 42", "Task 01"))
+    has(lab, pane, "○ Task 42", "○ Task 43", absent=("1/1 task 42", "Task 01"))
 
 
 def search(lab, pane):
@@ -426,8 +426,9 @@ def search(lab, pane):
     has(lab, pane, "Build Alpha", absent=("0/0", "No matches"))
     keypress(lab, pane, "ctrl+f")
     paste(lab, pane, "bld")
-    has(lab, pane, "1/3 bld", "17%", "Release Queue", "Build Alpha", "build bravo", "Build Charlie",
-        absent=("CAFÉ",))
+    filtered = has(lab, pane, "1/3 bld", "17%", "Release Queue", "Build Alpha",
+                   "build bravo", "Build Charlie", absent=("CAFÉ",))
+    assert re.fullmatch(r"Release Queue +17%", filtered.splitlines()[0]), filtered
     assert "Bld" in highlighted(lab, pane), highlighted(lab, pane)
     keypress(lab, pane, "ctrl+n")
     has(lab, pane, "2/3 bld")
@@ -479,7 +480,7 @@ def search(lab, pane):
 
     keypress(lab, pane, "ctrl+u")
     paste(lab, pane, "azulu")
-    has(lab, pane, "1/1 azulu", "[x] A", "Zulu")
+    has(lab, pane, "1/1 azulu", "✓ A", "Zulu")
     assert "AZulu" in highlighted(lab, pane), highlighted(lab, pane)
 
     keypress(lab, pane, "ctrl+u")
@@ -499,31 +500,67 @@ def search(lab, pane):
     has(lab, pane, "2/2 bld", absent=("Build Charlie",))
     keypress(lab, pane, "escape")
     has(lab, pane, "Build Alpha", absent=("1/2 bld", "2/2 bld"))
-    lab.write(snapshot("Reload", ("Build Charlie",)))
-    keypress(lab, pane, "[Slash]")
-    paste(lab, pane, "charlie")
-    has(lab, pane, "1/1 charlie")
 
 
 def reload_and_restore(lab, pane):
+    def write(title, prefix):
+        lab.write(snapshot(title, tuple(f"{prefix} Task {i:02}" for i in range(1, 61))))
+
+    def scroll_with_query(prefix):
+        keypress(lab, pane, "[Slash]")
+        paste(lab, pane, "task")
+        has(lab, pane, "1/60 task")
+        keypress(lab, pane, "enter", "end")
+        has(lab, pane, f"○ {prefix} Task 60", "1/60 task", absent=(f"{prefix} Task 01",))
+
+    def restored(title, prefix, stale_prefix):
+        capture = has(lab, pane, title, f"○ {prefix} Task 01",
+                      absent=("1/60 task", f"{prefix} Task 60", f"{stale_prefix} Task"))
+        first, second, *_ = capture.splitlines()
+        assert first.startswith(title) and second == f"○ {prefix} Task 01", capture
+
+    write("Before reload", "Live")
+    has(lab, pane, "Before reload")
+    scroll_with_query("Live")
     with lab.module.open("a") as module:
         module.write("\n-- viewer reload\n")
+    write("After reload", "Reloaded")
     lab.rx("config", "reload")
-    has(lab, pane, "Build Charlie", absent=("1/1 charlie",))
+    restored("After reload", "Reloaded", "Live")
     assert lab.info(pane)["anchor"] == pane[1]
-    keypress(lab, pane, "[Slash]")
-    paste(lab, pane, "charlie")
-    has(lab, pane, "1/1 charlie")
+    scroll_with_query("Reloaded")
 
     lab.stop()
     check_log(lab)
-    lab.write(snapshot("After restart", ("Offline newest text",)))
+    write("After restart", "Offline")
     on_start(lab)
-    has(lab, pane, "Offline newest text", absent=("charlie",))
+    restored("After restart", "Offline", "Reloaded")
     info = lab.info(pane)
     assert info["anchor"] == pane[1] and info["list"] == "alpha", info
     assert info["state_home"] == str(lab.writer), info
     assert manage(lab, pane[:2]) == pane[2]
+
+    session, original, ident = pane
+    wrong_bindings = set()
+    for key, root in (("beta", lab.writer), ("alpha", lab.wrong_root)):
+        binding = {"anchor": original, "list": key, "state_home": str(root)}
+        block = lab.rx("block", "new", "-s", session, "-b", original, KIND, json.dumps(binding))
+        wrong_bindings.add(block)
+    assert manage(lab, pane[:2]) == ident
+    assert viewers(lab, pane[:2]) == wrong_bindings | {ident}
+
+    replacement = lab.rx("split", "-s", session, "-b", original, "--split=below", "--shell=none",
+                         "--", "/bin/sleep", "600")
+    lab.rx("block", "close", "-s", session, original)
+    original_viewers = viewers(lab, pane[:2])
+    assert original_viewers == wrong_bindings | {ident}
+    for action in ("show", "hide"):
+        assert "anchor is missing" in manage(lab, pane[:2], action, ok=False)
+        assert viewers(lab, pane[:2]) == original_viewers
+    new = manage(lab, (session, replacement))
+    assert new not in original_viewers
+    assert lab.info((session, replacement, new))["anchor"] == replacement
+    assert viewers(lab, pane[:2]) == original_viewers | {new}
 
 
 TINY_FRAME = """

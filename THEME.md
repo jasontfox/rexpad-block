@@ -1,6 +1,6 @@
 # Research and initial implementation
 
-**Native rexpad for Rex.** The [research](docs/research.md), [design](docs/design.md) and [live block](docs/plan.md) are complete. Graphical client verification is a release gate. The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
+**Native rexpad for Rex.** The [research](docs/research.md), [design](docs/design.md) and [live block](docs/plan.md) are complete. The v0.1.0 Rich checklist passed the observed desktop and iPhone checks. See the [verification results](docs/graphics/rich-results.md) and [release decision](docs/graphics/rich-release.md). The goal is a live rexpad checklist in a Rex Lua block with no shell, PTY or terminal viewer in the pane. Keep the existing agent commands and retain Kitty graphics wherever the native interface permits.
 
 **Selected feed.** Let the existing rexpad CLI own the list. Bind one native viewer to that same list and read it directly. This lets agents write before the pane opens, keep working while it is closed, and resume without a new service or migration.
 
@@ -15,12 +15,12 @@
 
 | Increment | Depends on | Completion evidence |
 | --- | --- | --- |
-| 1. Prove graphics | Execution requested | Styled cells approved. Client evidence due before release |
+| 1. Prove graphics | Execution requested | Styled cells approved and observed on macOS and iPhone |
 | 2. Prove the feed | Same as 1, run alongside it | Verified through isolated trials |
 | 3. Decide the design | Both trials | Approved styled cells and existing JSON feed |
 | 4. Build the live block | Accepted design in 3 | Verified through the isolated smoke suite |
 | 5. Integrate the viewer | Passing 4 | Verified ownership, input, search, reload and graceful restoration in isolated suites |
-| 6. Validate and deliver | Passing 5 | Pending graphical client verification and release |
+| 6. Validate and deliver | Passing 5 | Client review complete for v0.1.0 with the documented scope and limitations |
 
 ### 1. Prove graphics
 
@@ -67,4 +67,4 @@ Provide an explicit session and anchor aware open, reuse and close workflow. Kee
 
 ### 6. Validate and deliver
 
-In future execution, follow the working agreements for reviewed designs and implementation plans, independent builders and testers, and protected PRs. Verify the repository and release conventions before delivery. Keep the research results and decision record ahead of implementation. Rehearse installation and rollback on a clean disposable server, document supported versions, permissions, limitations and troubleshooting, and rerun the full test matrix. After required checks pass, follow the agreed merge and semantic release process, verify the remote revision and release contents, and smoke-test the released files. Record the version and any unverified client coverage.
+The v0.1.0 [release plan](docs/graphics/rich-release-plan.md) covers regression checks, a clean install and rollback rehearsal, release verification and deployment. The [installation guide](README.md) lists the supported builds, upgrade and rollback steps, troubleshooting and untested client scenarios. The release accepts the capture-only p95 miss under sequential observation. App timing remains unmeasured. See the [verification results](docs/graphics/rich-results.md) and [release decision](docs/graphics/rich-release.md).
