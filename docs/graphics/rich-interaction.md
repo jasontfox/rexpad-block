@@ -15,3 +15,5 @@ Deriving matches from rendered rows would include decorative text and lose trunc
 ## Acceptance
 
 Check widths 1–8, 20, 32, 34, 48, 80 and 120 in both directions. Include long and clipped headings, wrapped labels, mixed scripts, emoji, controls, multiple active tasks, search across both sides of a fill and recovery from unavailable data. Keep empty, invalid binding, independent list, ownership, close, reopen, reload and graceful restart checks passing. Only intentional visual expectations change. Record commands and failed trials before client validation.
+
+Require the full viewer contract suite, including line, page, wheel and end navigation, term ordering and case, editing, Enter, slash, n/N and arrow cycling, no-match feedback, live result identity and fallback, and byte and term limits. Reload and restart must discard transient query and scroll, rebind to the latest snapshot including downtime writes, and reject stale anchors or mismatched ownership.
