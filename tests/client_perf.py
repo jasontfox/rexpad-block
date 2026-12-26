@@ -61,20 +61,19 @@ def stat(pid):
 
 
 def descendants(pid):
+    # Linux builds can omit /proc/<pid>/task/<tid>/children.
+    children = {}
+    for entry in PROC.iterdir():
+        if entry.name.isdecimal() and (sample := stat(int(entry.name))):
+            children.setdefault(sample["parent"], []).append(sample)
     pending = [pid]
     found = {}
     while pending:
-        parent = pending.pop()
-        for task in (PROC / str(parent) / "task").glob("*"):
-            try:
-                children = (task / "children").read_text().split()
-            except (FileNotFoundError, ProcessLookupError):
-                continue
-            for child in map(int, children):
-                sample = stat(child)
-                if sample and sample["parent"] == parent and sample["key"] not in found:
-                    found[sample["key"]] = sample
-                    pending.append(child)
+        for child in children.get(pending.pop(), ()):
+            identity = child["key"]
+            if identity not in found:
+                found[identity] = child
+                pending.append(identity[0])
     return found
 
 
@@ -222,9 +221,11 @@ def changes(before, after, field):
 
 def measure(lab, count, process):
     phases, flags = {}, []
+    started = monotonic()
 
     def phase(name):
         phases[name], keys = process.phase()
+        phases[name]["elapsed_seconds"] = monotonic() - started
         return keys
 
     baseline_helpers = phase("before_open")
@@ -323,8 +324,8 @@ def run():
         "resource_sampling": {
             "interval_seconds_after_sample": CADENCE,
             "method": (
-                "Walk private server descendant trees via /proc task children and read /proc "
-                "stat for user plus system CPU and resident pages. Phase readings are "
+                "Build the private server descendant tree from /proc stat parent IDs and record "
+                "user plus system CPU and resident pages for those processes. Phase readings are "
                 "instantaneous and gathered in sequence. Helpers comprise process descendants "
                 "including temporary pane anchors or Rex infrastructure. CLI probes run outside "
                 "the server tree. A distinct sampled PID and start time counts once toward the "
