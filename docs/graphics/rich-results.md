@@ -18,3 +18,12 @@ The [comparison](rich-comparison.png) reconstructs 32-column VT using a dark pal
 ## Interaction and recovery
 
 See the [contract](rich-interaction.md) and [test plan](rich-interaction-plan.md). Review added explicit recovery assertions, a same-pane resize method and concrete fixtures. Rechecks passed at d17b76c and 6472f14.
+
+| Private command | Revision | Outcome |
+| --- | --- | --- |
+| `python3 tests/rich.py` | c52ef53 | Passed again alongside smoke |
+| `python3 tests/smoke.py` | 58315a4 | First capture showed the expected update after the one-second deadline. Unchanged retry passed at 957 ms, including recovery and lifecycle. |
+| `python3 tests/viewer.py` | 4059788 | Passed before and after strengthening reload, scroll, downtime data and ownership assertions. |
+| `python3 tests/rich_interaction.py` | 02dc149 | Two final passes for resize, styled search, Escape, multiple active tasks, follow, wheel and warning priority. |
+
+Rex reserves resize for screen blocks. The temporary harness switched to set_geometry and declared integer arguments after an untyped attempt dropped the dimensions. Corrected fixture expectations for width 20 padding, wrapping at 34 and empty lines above the footer. The same pane traversed widths 1–8, 20, 32, 34, 48, 80 and 120 in both directions. Its physical server grid was 80 × 24. At 120 the adapter checked full Lua rows and coordinates and clipped native output. Styled interaction captures used 32 columns. This simulates dimensions without exercising app-driven resizing. The private suites stopped their servers and used temporary data roots. See [validation gates](rich-validation.md).
