@@ -14,3 +14,11 @@ Join on python3 tests/rich.py passing against production Lua. Save synthetic evi
 ## Subsequent gates
 
 Keep this change in draft. Next review and run interaction and recovery tests including intentional baseline updates to tests/smoke.py and tests/viewer.py. Then run isolated performance controls and authorized dual-client checks. Keep delivery blocked until those gates pass. Revert the viewer change to restore the old appearance without migrating data.
+
+## Test boundaries
+
+Leave all three reference files untouched. The tester writes tests/rich.py and docs/graphics/rich-capture.json with plain and escaped VT rows for both widths. In the private copy of rexpad.lua wrap nav.draw with a Lua table exposing the target width and actual height. Forward print calls to the native frame after checking coordinates. Use one fresh pane per width and wait for the last heading before capturing. A comparison worker uses this JSON to create docs/graphics/rich-comparison.png with the existing Go gallery tooling in a temporary module. Keep test instrumentation out of production.
+
+In the same private harness check a matched e followed by a combining acute (both underlined together), a matched 東京 with the fill ending inside 東 (whole first glyph filled, second unfilled), and a hit solely in a clipped title suffix (no underline on padding or percentage). Use synthetic byte hit tables on layout inputs and assert resulting VT. Full input-driven checks follow in increment two.
+
+Modify only rexpad_view.lua in production. Create the three test and evidence files above. For each glyph cluster starting at one-based row byte b, map each constituent byte to first_byte + b − 1 − prefix_bytes, advancing b per byte. Ignore prefix, suffix and bytes outside first_byte through last_byte. Underline the whole cluster if any mapped byte hits. Choose the base style from status or the first display cell's fill, then replace with default reverse (retaining bold) when selected and apply underline last. Move to the next column by cluster display width.
