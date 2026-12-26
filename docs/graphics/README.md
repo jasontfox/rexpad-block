@@ -141,6 +141,8 @@ See the [gallery, timings and style verdicts](cells-results.md) and [machine-rea
 
 The [gallery and interaction results](gallery.md) pair simulated phone-width layouts with real server captures. [All ten modes](treatments.json) include both synthetic feeds. The richer layout needs client contrast and glyph checks. No desktop or iOS approval is implied.
 
-## 6 · Client checks in progress
+## 6 · Client checks awaiting app evidence
 
 Start with the [trial register, findings and run status](client-results.md). Use the [client steps](client-checks.md) for desktop and iPhone evidence. Keep unobserved client behavior open.
+
+The temporary registration was removed and restoration verified. [The cadence control](client-results.md#observer-effect-and-repeat-closes) shows capture-only p95 above one second despite the faster combined probes. [Shared connection evidence](client-results.md#shared-connection-evidence) covers both clients. No app screenshots or recordings are on file.
