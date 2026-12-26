@@ -124,3 +124,9 @@ Concurrent info calls coincided with lower capture latency. Adding VT alone left
 python3 tests/client_cadence.py > "$run_dir/client-cadence.json"
 python3 tests/client_close.py > "$run_dir/client-close.json"
 ```
+
+## Shared connection evidence
+
+On December 25, 2026 at 7:25 PM EST, a session-scoped client listing confirmed macOS 1.0.2 and iOS 1.0.4-preview.2506 connected simultaneously. Both records included the disposable session in session_ids. Only the desktop appeared in the earlier review-session snapshot. To repeat locally, filter `rex client ls -s "$review_session" --json` for membership of the full manifest session ID and retain only platform, version and connection state. Keep the raw listing private.
+
+At 7:26 PM EST all six server grids reported 80 × 24. Text, VT and HTML matched [startup](client-frames.json) byte for byte, with SHA-256 f47a2f4b8a36afe41814d40b8b827e9e7b1aa112c8f236dfd75151828b6815ce for the combined JSON. Session membership establishes simultaneous connection only. The selected pane, device viewport, rendered pixels and user interactions remain unverified without direct app evidence.
