@@ -10,7 +10,7 @@ Validate the restrained ASCII treatment as the portable candidate. Compare the c
 
 ## Proposed architecture
 
-Use an independently named Lua flavor in a disposable Rex session with four full-width windows, Current, Restrained, Rich and Plain, and a narrow split. Use only synthetic data in a private temporary writer directory and the existing read-only feed and navigation. Switch windows to test fallback without changing client settings. Request test-window-only captures and observations from the user. No changes to the shared server beyond temporary registration, reload and isolated test session management.
+Use an independently named Lua flavor in a disposable Rex session with four full-width windows, Current, Restrained, Rich and Plain, and a narrow split. Use only synthetic data in a unique owner-only temporary file under the canonical writer directory and the existing read-only feed and navigation. Switch windows to test fallback without changing client settings. Request test-window-only captures and observations from the user. No changes to the shared server beyond temporary registration, reload and isolated test session management.
 
 Test light and dark, default and larger text where offered, splits and full width, iOS portrait and landscape, switching clients and simultaneous viewing. Record builds, transport if known, viewport, theme, first paint, active changes, warning and recovery, scroll, follow, search emphasis, resize, reconnect, plugin reload, selection, copy, assistive technology, touch and software keyboard. Test graceful restart and restoration only on an isolated server. Collect real text, VT and HTML from the test block for diagnosis. Mark absent measurements unknown and keep missing app trials open.
 
