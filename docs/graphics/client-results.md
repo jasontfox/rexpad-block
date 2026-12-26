@@ -43,3 +43,30 @@ The independent summary tests read the checked-in JSON. To verify a replacement,
 Each condition starts a fresh private server. The first pane has two independent observers. One polls the info change counter and the other checks the updated label in a plain frame. All other panes must show the update before the next write. The clock starts before the atomic write. CLI startup, observer traffic and scheduling all contribute. A matching frame can be observed before the RPC poll returns. A VT sample is the size of one capture after convergence. Network bytes and remote write-to-display latency remain unknown.
 
 The runner counts explicit redraw requests in temporary copies of the polling and input functions. CPU seconds come from Linux process counters. Server descendants can include temporary sleep anchors as well as helpers. Sampling can miss short-lived processes and final CPU time. Summed RSS can double-count shared pages. Three one-second post-close samples can flag growth for investigation but cannot establish a leak.
+
+## Failures and recovery
+
+The first 180-write pass using 381f80b passed the timing checks but recorded zero helpers despite a visible Lua subprocess. This kernel lacks the per-thread children file. Discard those resource counts. The preliminary p95 server captures in milliseconds were 548 and 423 for baseline, 537 and 506 for restrained, 533 and 187 for rich (one and eight panes respectively). The corrected runner builds the descendant tree from parent IDs and records elapsed phase times. A child-process control verified discovery. Use only the corrected run for resource comparisons.
+
+The private Lab passed lifecycle and collision checks. An injected post-registration failure verified rollback while preserving a concurrent config comment, file mode 0640 and original reference navigation. A real setup then exposed a difference between Lab and Live. The keypress helper requires a target method. The registration rolled back and the config reloaded, but the recovery reference check encountered the same missing method. Commit 57f666e reuses the existing explicit session and block target and adds a regression using the actual Live command adapter against a private socket.
+
+The original session and block identities were verified after the first rollback. The test session, module and fixture were removed and reference search passed. The revised adapter passed a full private setup, all three data transitions, collection and cleanup. A further injected reference-input failure unwound all owned changes. The retry on the shared server passed registration, reference search and cycle, startup marker checks in all six panes, and the 30-second identity and diagnostic checks. [Initial server frames](client-frames.json) contain only synthetic text, escaped VT and HTML. The two Split captures exactly match their full-window counterparts at startup. They do not establish actual narrow-window reflow on a phone.
+
+## Thirty updates per condition
+
+[Raw measurements and sampling method](client-perf.json) · [Runner](../../tests/client_perf.py) · [Independent checks](../../tests/test_clients.py)
+
+Each timing cell gives median / nearest-rank p95 / maximum, in milliseconds rounded to the nearest integer. Each row covers 30 writes, with all panes checked before advancing. The CPU column gives server / sampled descendant CPU seconds over the active interval, including observer traffic.
+
+| Layout | Panes | RPC | Plain capture | VT bytes | Active seconds | Active CPU seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Current | 1 | 466 / 506 / 524 | 486 / 520 / 550 | 202–203 | 15.06 | 5.03 / 0.34 |
+| Current | 8 | 403 / 501 / 523 | 428 / 520 / 563 | 202–203 | 15.42 | 13.59 / 0.87 |
+| Restrained | 1 | 465 / 513 / 526 | 486 / 547 / 557 | 331–332 | 15.12 | 5.27 / 0.32 |
+| Restrained | 8 | 104 / 175 / 179 | 128 / 208 / 226 | 331–332 | 15.18 | 13.17 / 0.87 |
+| Rich | 1 | 465 / 504 / 520 | 494 / 520 / 543 | 377–378 | 15.03 | 5.22 / 0.34 |
+| Rich | 8 | 234 / 389 / 443 | 248 / 422 / 484 | 377–378 | 15.53 | 13.18 / 0.87 |
+
+All 360 observations were below one second in this run. All panes had zero explicit redraws during three idle seconds and 30 during updates. Each condition showed one descendant at idle and active endpoints, and no additional survivors after closing. Observed launch lower bounds for the full runs in table order were 5, 26, 6, 27, 7 and 28, including temporary anchors. Idle server CPU deltas were 0–0.01 seconds and descendant deltas 0–0.02. See resources.phases for the per-process-group RSS snapshots. Restrained with eight panes flagged successive post-close server RSS of 58.9, 65.3 and 65.4 MiB.
+
+The full batch took roughly 142 seconds. All Labs exited and were removed. All five client suite tests and the existing viewer suite passed. The timing test independently recomputed all 12 summaries. The variation between preliminary and repeated eight-pane timings makes a speed ranking unreliable. The shortest first-pane timings still occurred in runs taking about 15 seconds to converge across 30 writes.

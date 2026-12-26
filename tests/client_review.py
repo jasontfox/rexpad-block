@@ -256,32 +256,42 @@ def new_block(lab, m, label, flavor, anchor, ratio=50):
                                 "--focus=false", "--ratio", str(ratio), flavor, options(lab, m))
     m["pending"] = None
     save(lab, m)
-    block = m["blocks"][label]
-    keypress(lab, (m["session"], anchor, block), "r")
-    return block
+    return m["blocks"][label]
 
 
 def close_block(lab, m, block):
     lab.rx("block", "close", "-s", m["session"], block)
 
 
+def close_reference(lab, m):
+    if "Reference check" not in m["windows"]:
+        return
+    check_owned(lab, m)
+    actual = placements(lab, m["session"])
+    for block in (m["blocks"].get("Reference"), m["anchors"]["Reference check"]):
+        if block in actual:
+            close_block(lab, m, block)
+    m["blocks"].pop("Reference", None)
+    del m["anchors"]["Reference check"], m["windows"]["Reference check"]
+    save(lab, m)
+
+
 def reference(lab, m):
     # The production flavor is exercised only with the same synthetic review list.
+    close_reference(lab, m)
     new_window(lab, m, "Reference check")
     anchor = m["anchors"]["Reference check"]
-    block = new_block(lab, m, "Reference", KIND, anchor, ratio=75)
-    pane = m["session"], anchor, block
     try:
+        block = new_block(lab, m, "Reference", KIND, anchor, ratio=75)
+        pane = m["session"], anchor, block
+        keypress(lab, pane, "r")
         expect_text(lab, m, block, "Read notes")
         keypress(lab, pane, "ctrl+f", "n", "o", "t", "e", "s", "enter")
         expect_text(lab, m, block, "1/32 notes")
         keypress(lab, pane, "n")
         expect_text(lab, m, block, "2/32 notes")
     finally:
-        close_block(lab, m, block)
-        close_block(lab, m, anchor)
-        del m["blocks"]["Reference"], m["anchors"]["Reference check"], m["windows"]["Reference check"]
-        save(lab, m)
+        close_reference(lab, m)
 
 
 def owned_placements(m):
@@ -405,6 +415,7 @@ def setup(lab):
             close_block(lab, m, anchor)
         check_owned(lab, m, complete=True)
         for label in BLOCK_MODES:
+            keypress(lab, (m["session"], None, m["blocks"][label]), "r")
             expect_text(lab, m, m["blocks"][label], INITIAL)
         m["phase"] = "ready"
         save(lab, m)
